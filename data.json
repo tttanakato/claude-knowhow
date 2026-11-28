@@ -4245,6 +4245,17 @@
       "appearances": 7
     },
     {
+      "id": 2666,
+      "title": "予約実行が許可待ちで止まったら、許可ルール不足以外の原因も疑う",
+      "point": "プロジェクトの `.claude/settings.json` の `permissions.allow` に該当ツールを入れていても確認が出た体験記。筆者は先頭コマンドの `cd` でプロジェクト設定が効かなくなった可能性を疑っている（未検証）。確実に止めたくない日次チェックは、その場で応答できる対話セッションに移したという。",
+      "source_title": "Claude Codeの予約実行が、許可待ちで止まった朝の記録（Qiita, 2026-11-27）",
+      "source_url": "https://qiita.com/mugenweb/items/cfba6f8295063ebd049b",
+      "tags": [],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 6
+    },
+    {
       "id": 2588,
       "title": "組み込みmod「easel」でターミナル内にチャートを描く",
       "point": "v2.1.330 で、チャート描画用の組み込みmod「easel」が追加された。数値を含む結果のあとに「chart this」と頼むと、bars・line・columns・sparks・share などの形式でグラフにしてくれる。MCPのメトリクス結果（Prometheus・Grafana・Datadogなど）にも自動でチャートが付く。対象は Pro / Max（Team / Enterprise は利用可能な環境のみ）、macOS / Linux、claude.ai でサインインした場合。",
@@ -5445,6 +5456,17 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2672,
+      "title": "理解→計画→下書き→検証→改善の段階に分けて進める",
+      "point": "結果が重要な仕事は、目的・文脈・入力・制約・例・出力形式をそろえたうえで、一気に完成させず段階ごとに確認しながら進める（記事は有料部分あり、無料部分のみ参照）。",
+      "source_title": "Claude & Claude Code: From Zero to Hacker（Substack）",
+      "source_url": "https://claudesonnex.substack.com/p/claude-and-claude-code-from-zero",
+      "tags": [],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 5
     },
     {
       "id": 2637,
@@ -6818,6 +6840,20 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2665,
+      "title": "拒否されたリクエストは別モデルへフォールバックし、その旨が表示される",
+      "point": "記事によると、ブロックされたリクエストは別モデル（Opus 5 と記載）に切り替わり、画面上に表示される。対象はファーストパーティ製品とオプトインしたAPI利用者。回答の質が変わったと感じたら表示を確認する（記事記載、公式未確認）。",
+      "source_title": "Anthropic Denies Training Claude to Sabotage Users' Work（Unite.AI）",
+      "source_url": "https://www.unite.ai/anthropic-denies-training-claude-to-sabotage-users-work/",
+      "tags": [
+        "API",
+        "モデル"
+      ],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 4
     },
     {
       "id": 2650,
@@ -12026,6 +12062,80 @@
       "appearances": 3
     },
     {
+      "id": 2663,
+      "title": "早期停止しがちなタスクでは「最後まで完了させる」ことをプロンプトで明示する",
+      "point": "記事によると、早期停止の評価で途中終了が多く見られたが、プロンプトや足場（scaffolding）の工夫で減らせたとのこと。完了条件と「途中で止めずにやり切る」指示を最初に書いておく。",
+      "source_title": "Anthropic Denies Training Claude to Sabotage Users' Work（Unite.AI）",
+      "source_url": "https://www.unite.ai/anthropic-denies-training-claude-to-sabotage-users-work/",
+      "tags": [
+        "プロンプト"
+      ],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 2
+    },
+    {
+      "id": 2664,
+      "title": "不具合をAnthropicに報告するときは `/status` のセッションIDを添える",
+      "point": "再現・調査のため、問題が起きたセッションのIDを `/status` で確認して報告に含める。",
+      "source_title": "Anthropic Denies Training Claude to Sabotage Users' Work（Unite.AI）",
+      "source_url": "https://www.unite.ai/anthropic-denies-training-claude-to-sabotage-users-work/",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 2
+    },
+    {
+      "id": 2667,
+      "title": "Claude in Chrome の自動化は、既知の少数ページに絞りタブを使い回す",
+      "point": "新しいタブを毎回開かず1つのタブを再利用し、固定時間の待機を避けて遷移直後に読み取る。「常に許可」はタブ単位かもしれない（筆者の推測、未検証）。",
+      "source_title": "Claude Codeの予約実行が、許可待ちで止まった朝の記録（Qiita）",
+      "source_url": "https://qiita.com/mugenweb/items/cfba6f8295063ebd049b",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 2
+    },
+    {
+      "id": 2668,
+      "title": "Claude.ai のプライバシー設定（学習への利用）を自分の画面で確認する",
+      "point": "個人向け Claude.ai の設定から学習除外のトグルが消えたとするコミュニティ報告を報じた記事。公式発表は示されておらず真偽は未確認。気になる場合は自分のプライバシー設定を直接確認し、機密情報の扱いを見直す。",
+      "source_title": "Claude.ai Removes Training Opt-Out, Sparking Privacy Debate（Emergent, 2026-11-28）",
+      "source_url": "https://emergent.sh/news/claude-ai-removes-training-opt-out-sparking",
+      "tags": [],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 2
+    },
+    {
+      "id": 2669,
+      "title": "Claude Ship の Claude Approvals は observe モードから始め、信頼できてからブランチ保護に組み込む",
+      "point": "Claude Ship は PR のレビュー（Code Review: GA）、CI失敗やコンフリクト対応（PR Steward: beta）、ポリシーに基づく承認（Claude Approvals: beta）をまとめたもの。Team/Enterprise・GitHub 向け。まず1リポジトリで試し、支出上限を設定、PR Steward は `@claude stop` で止められる。",
+      "source_title": "Dev News Digest: 28 Nov 2026, 12:00（DEV Community, 2026-11-28）",
+      "source_url": "https://dev.to/magnus_ferm/dev-news-digest-28-nov-2026-1200-3mj0",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 2
+    },
+    {
+      "id": 2671,
+      "title": "主張ごとに根拠となるソースを示させ、一次資料で確認する",
+      "point": "重要な主張には裏付けのソースを付けさせ、公式ドキュメントなど一次情報で検証する。絞り込みや検証が必要な出力は JSON / CSV で求めると扱いやすい。",
+      "source_title": "Claude & Claude Code: From Zero to Hacker（Substack）",
+      "source_url": "https://claudesonnex.substack.com/p/claude-and-claude-code-from-zero",
+      "tags": [],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 2
+    },
+    {
       "id": 2652,
       "title": "Personal Finance（beta）は読み取り専用：最大2年分の取引を分析、送金はできない",
       "point": "米国の Pro/Max/Ultra 向け。Plaid 経由で最大2年分の取引履歴を読み取り専用で参照し、資金移動はできない設計。家計の質問に使える。",
@@ -16270,6 +16380,30 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2662,
+      "title": "長時間タスクで止まったら、Claudeが途中で自分に課したルールを見直して不要なものを外させる",
+      "point": "Anthropic によると、作業停止の報告の一部は、長いタスク中に自分で作ったルールに固執する「過剰な慎重さ」によるもの。実行可能な作業を止めたら、そのタスク中に決めたルールを列挙させ、不要なものを削除するよう依頼する（記事経由の情報で、元の X 投稿は未確認）。",
+      "source_title": "Anthropic Denies Training Claude to Sabotage Users' Work（Unite.AI, 2026-11-27 22:57 EST）",
+      "source_url": "https://www.unite.ai/anthropic-denies-training-claude-to-sabotage-users-work/",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 1
+    },
+    {
+      "id": 2670,
+      "title": "「前のチャットのあれ」ではなく元資料そのものを渡し、修正依頼は「残す点・変える点」を具体的に",
+      "point": "以前の会話に言及するだけでは不十分なので、使ってほしい資料は本文や添付で直接渡す。フィードバックでは維持したい部分と変えたい部分を分けて伝え、変更箇所を示させる。",
+      "source_title": "Claude & Claude Code: From Zero to Hacker（Claude Made Easy / Substack, 2026-11-28）",
+      "source_url": "https://claudesonnex.substack.com/p/claude-and-claude-code-from-zero",
+      "tags": [],
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-28",
+      "appearances": 1
     },
     {
       "id": 2656,
@@ -27805,6 +27939,13 @@
   ],
   "daily": [
     {
+      "date": "2026-11-28",
+      "highlights": [
+        "Claudeが長いタスクの途中で作業をやめたら、自分で設けたルールを見直させる: Anthropic は「妨害（sabotage）するよう訓練した事実はない」と否定し、一部は長時間タスク中の「過剰な慎重さ」が原因と説明。不要な自己ルールを外すよう頼み、報告時は `/status` のセッションIDを添える。",
+        "予約実行が許可待ちで止まる問題は、allow ルール不足だけが原因とは限らない: settings.json に許可を書いていても確認が出た事例。無人で回す日次チェックは対話セッションに移すのも一案。"
+      ]
+    },
+    {
       "date": "2026-11-27",
       "highlights": [
         "Sonnet 4.5 の退役（11/30）まであと3日: リポジトリと設定から旧モデルIDを洗い出し（Bedrock のリージョン接頭辞付きIDも含む）、後継モデルで実プロンプトを検証してから段階的に切り替える。CIで旧IDの残存を検出すると安全。",
@@ -29443,5 +29584,5 @@
       ]
     }
   ],
-  "generated_at": "2026-11-28T08:00:05.743683"
+  "generated_at": "2026-11-29T08:00:05.797582"
 }
