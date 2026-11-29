@@ -2469,6 +2469,34 @@
       "appearances": 10
     },
     {
+      "id": 2682,
+      "title": "サブエージェントに重い作業を任せ、短い結果だけを返させる",
+      "point": "サブエージェントは独自のコンテキスト・システムプロンプト・権限を持つ。テストログやファイル読み込みなどメイン会話を汚す作業を任せ、報告の長さに上限を設ける（長い報告ではノイズを移しただけになる）。",
+      "source_title": "Claude Code Subagents: 4 Practical Examples You Can Copy Today（DEV Community, 11/27）",
+      "source_url": "https://dev.to/mrnapier/claude-code-subagents-4-practical-examples-you-can-copy-today-33a7",
+      "tags": [
+        "Claude Code",
+        "プロンプト",
+        "エージェント"
+      ],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 9
+    },
+    {
+      "id": 2684,
+      "title": "レビュー用サブエージェントは tools を読み取り専用に絞る",
+      "point": "Edit や Write を外しておけば、レビュー担当が勝手に修正することを防げる。",
+      "source_title": "Claude Code Subagents: 4 Practical Examples（DEV Community）",
+      "source_url": "https://dev.to/mrnapier/claude-code-subagents-4-practical-examples-you-can-copy-today-33a7",
+      "tags": [
+        "エージェント"
+      ],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 9
+    },
+    {
       "id": 2612,
       "title": "Claude Code の /advisor で重要判断だけ上位モデルに相談させる",
       "point": "通常のモデルで作業を進め、設計判断など重要な場面だけ上位モデルを呼ぶ。枠の消費を抑える使い方として紹介。数値効果は記事内でも伝聞扱いなので、自分の環境で /usage を見て確認するのが安全。",
@@ -5456,6 +5484,20 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2685,
+      "title": "テスト実行や探索など単純作業のサブエージェントは model を haiku にする",
+      "point": "定型作業は安く速いモデルで回し、判断の重い作業だけ sonnet / opus に残す。",
+      "source_title": "Claude Code Subagents: 4 Practical Examples（DEV Community）",
+      "source_url": "https://dev.to/mrnapier/claude-code-subagents-4-practical-examples-you-can-copy-today-33a7",
+      "tags": [
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 5
     },
     {
       "id": 2672,
@@ -8875,6 +8917,30 @@
       "appearances": 4
     },
     {
+      "id": 2677,
+      "title": "実行前に整理・変更の提案を見せてもらってから実行させる",
+      "point": "ファイルのカテゴリ分け・重複候補・リネーム案などをまず一覧で出させ、内容を確認してから実行に移す。",
+      "source_title": "7 things you can do with Claude Code...（Tom's Guide）",
+      "source_url": "https://www.tomsguide.com/ai/claude/7-things-you-can-do-with-claude-code-that-have-nothing-to-do-with-coding",
+      "tags": [],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 3
+    },
+    {
+      "id": 2683,
+      "title": "サブエージェントの description には「いつ使うか」を具体的に書く",
+      "point": "`.claude/agents/<name>.md` の YAML frontmatter（name・description・tools・model）で定義する。description は委譲の判断材料なので「コード変更の後に使う」のように具体的に。チーム共有はプロジェクト側、個人用は `~/.claude/agents/` に置く。",
+      "source_title": "Claude Code Subagents: 4 Practical Examples（DEV Community）",
+      "source_url": "https://dev.to/mrnapier/claude-code-subagents-4-practical-examples-you-can-copy-today-33a7",
+      "tags": [
+        "エージェント"
+      ],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 3
+    },
+    {
       "id": 2655,
       "title": "機密性の高い相談は、最初のメッセージ前にメモリをオフにするかインコグニトチャットで",
       "point": "メモリに残したくない話題は、会話を始める前にメモリを切るかインコグニトチャットを使う。途中で切り替えるより確実。",
@@ -12060,6 +12126,30 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2680,
+      "title": "メールやPDFから日付・締切を抜き出し、取り込める .ics ファイルにする",
+      "point": "学校の連絡などの書類から日付・場所を抽出させ、カレンダーにインポートできる .ics を生成させる。",
+      "source_title": "7 things you can do with Claude Code...（Tom's Guide）",
+      "source_url": "https://www.tomsguide.com/ai/claude/7-things-you-can-do-with-claude-code-that-have-nothing-to-do-with-coding",
+      "tags": [],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 2
+    },
+    {
+      "id": 2686,
+      "title": "委譲の指示にはファイル名・エラー文・試したことを必ず含める",
+      "point": "サブエージェントはメインの会話を見られないため、必要な文脈を指示に書き込む。記事は「サブエージェントは別のサブエージェントを起動できない」とも述べるが、過去にネスト型を紹介した情報もあり、現行仕様は未確認（不確か）。",
+      "source_title": "Claude Code Subagents: 4 Practical Examples（DEV Community）",
+      "source_url": "https://dev.to/mrnapier/claude-code-subagents-4-practical-examples-you-can-copy-today-33a7",
+      "tags": [
+        "エージェント"
+      ],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 2
     },
     {
       "id": 2663,
@@ -16380,6 +16470,53 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2676,
+      "title": "整理系の依頼では「削除・上書き禁止」を毎回明記し、コピーした専用フォルダで試す",
+      "point": "Downloads・写真・ストレージ整理などをClaude Codeに任せるときは、元ファイルを消したり書き換えたりしないルールをプロンプトごとに書き、最初は少量のコピーで試す。",
+      "source_title": "7 things you can do with Claude Code that have nothing to do with coding（Tom's Guide, 2026-11-28）",
+      "source_url": "https://www.tomsguide.com/ai/claude/7-things-you-can-do-with-claude-code-that-have-nothing-to-do-with-coding",
+      "tags": [
+        "Claude Code",
+        "プロンプト"
+      ],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 1
+    },
+    {
+      "id": 2678,
+      "title": "明細CSVは個人情報を消してから渡し、支出分類・サブスク洗い出しを依頼する",
+      "point": "銀行の取引CSVから口座番号などを除いたうえで、支出の分類、定期購読の抽出、異常な出費のフラグ付けを頼む。元ファイルは変更しないと明記する。",
+      "source_title": "7 things you can do with Claude Code...（Tom's Guide）",
+      "source_url": "https://www.tomsguide.com/ai/claude/7-things-you-can-do-with-claude-code-that-have-nothing-to-do-with-coding",
+      "tags": [],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 1
+    },
+    {
+      "id": 2679,
+      "title": "不明な情報は推測で埋めさせず「フラグ」や「欠落」として示させる",
+      "point": "日付不明の写真、曖昧な締切、欠けたレシピ情報などは、Claudeに補完させず確認用リストとして出させる。誤った自動補完を防げる。",
+      "source_title": "7 things you can do with Claude Code...（Tom's Guide）",
+      "source_url": "https://www.tomsguide.com/ai/claude/7-things-you-can-do-with-claude-code-that-have-nothing-to-do-with-coding",
+      "tags": [],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 1
+    },
+    {
+      "id": 2681,
+      "title": "ストレージ調査は「読み取り専用の監査レポート」に留め、削除は自分で判断する",
+      "point": "大きいファイルや重複を探させる場合も、Claudeにはレポート作成までを任せ、実際の削除は人が決める。",
+      "source_title": "7 things you can do with Claude Code...（Tom's Guide）",
+      "source_url": "https://www.tomsguide.com/ai/claude/7-things-you-can-do-with-claude-code-that-have-nothing-to-do-with-coding",
+      "tags": [],
+      "first_date": "2026-11-29",
+      "last_date": "2026-11-29",
+      "appearances": 1
     },
     {
       "id": 2662,
@@ -27939,6 +28076,13 @@
   ],
   "daily": [
     {
+      "date": "2026-11-29",
+      "highlights": [
+        "ファイル整理など「非コーディング」用途では、毎回「元ファイルを削除・変更しない」と明記し、コピーした専用フォルダで始める: 実行前に提案を見せさせ、不明な点は推測せずフラグを立てさせるのが安全運用のコツ。",
+        "サブエージェントは「重い作業を任せて短い結果だけ返させる」ために使い、description に「いつ使うか」を具体的に書く: 呼ばれるかどうかは description 次第。"
+      ]
+    },
+    {
       "date": "2026-11-28",
       "highlights": [
         "Claudeが長いタスクの途中で作業をやめたら、自分で設けたルールを見直させる: Anthropic は「妨害（sabotage）するよう訓練した事実はない」と否定し、一部は長時間タスク中の「過剰な慎重さ」が原因と説明。不要な自己ルールを外すよう頼み、報告時は `/status` のセッションIDを添える。",
@@ -29584,5 +29728,5 @@
       ]
     }
   ],
-  "generated_at": "2026-11-29T08:00:05.797582"
+  "generated_at": "2026-11-30T08:00:05.764506"
 }
