@@ -687,6 +687,17 @@
       "appearances": 25
     },
     {
+      "id": 2698,
+      "title": "話題が変わったら新しいチャットにし、要点だけを引き継ぐ",
+      "point": "長い議論は Claude に要点をまとめさせ、そのまとめを次のチャットや Project に移します。履歴が長くなりすぎて精度とトークンを無駄にするのを防げます。",
+      "source_title": "【Claude 入門 第3回】チャット版Claudeを業務で使い倒す - Qiita",
+      "source_url": "https://qiita.com/cuongtv/items/0c16c7730c614d04d7ab",
+      "tags": [],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 24
+    },
+    {
       "id": 1188,
       "title": "Dynamic Workflowsで最大1000サブエージェントを並列fan-out",
       "point": "リードエージェントが計画を立て、数十〜数百のサブエージェントを1セッションで並列展開できる。さらにClaudeがJavaScriptのオーケストレーションスクリプトを書くと、バックグラウンドランタイムが最大1000のサブエージェントにfan-outし、中間状態をコンテキスト窓の外（スクリプト変数）に保持する。通常タスクの実用的な同時実行数は3〜5が最適。",
@@ -783,6 +794,21 @@
       "first_date": "2026-06-26",
       "last_date": "2026-06-26",
       "appearances": 23
+    },
+    {
+      "id": 2699,
+      "title": "モデル廃止の前に、旧モデルIDを洗い出して段階的に移行する",
+      "point": "Sonnet 4.5 の API 提供終了（2026/11/30）に向けたチェックリストです。リポジトリと設定（Bedrock形式のIDを含む）から旧IDを検索し、固定したプロンプトのセットで後継モデルのツール呼び出しと構造化出力を確かめます。切り替えは 1%→10%→50%→100% と段階的に進め、model-not-found（404）の監視と、旧IDが残っていたら CI を落とすチェックを入れます。※本ページの表示上の公開日は11/6で、最終更新のメタ情報が11/29です。",
+      "source_title": "What to Do Before Claude Sonnet 4.5 Shuts Down on November 30, 2026 - DEV Community",
+      "source_url": "https://dev.to/aideprecations/what-to-do-before-claude-sonnet-45-shuts-down-on-november-30-2026-55g4",
+      "tags": [
+        "API",
+        "プロンプト",
+        "モデル"
+      ],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 21
     },
     {
       "id": 2548,
@@ -1694,6 +1720,17 @@
       "appearances": 13
     },
     {
+      "id": 2695,
+      "title": "権限モードを調査は Plan、実装は Accept edits と使い分ける",
+      "point": "調査や設計は Plan モードで、ファイルを変えずに計画だけ出させます。実装に入ったら Manual か Accept edits に切り替えます（CLI では Shift+Tab）。初めての人は、デスクトップアプリの Code タブから始めると、差分・ターミナル・プレビューを1画面で使えます。",
+      "source_title": "【Claude 入門 第4回】Claude Code入門 - Qiita",
+      "source_url": "https://qiita.com/cuongtv/items/cbb961f0ea21a42c4725",
+      "tags": [],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 12
+    },
+    {
       "id": 2591,
       "title": "`/loop`・スケジュールタスクは最長30日に。古いタスクは作り直す",
       "point": "`/loop` とスケジュールタスクの実行期間の上限が7日から30日に延びた。ただし、v2.1.330 より前に作ったタスクは7日で終了するため、長く回したい場合は作り直す。v2.1.329 からは `/tasks` で予定中のタスクを一覧表示し、`x` キーで停止できる。",
@@ -1888,6 +1925,17 @@
       "first_date": "2026-04-01",
       "last_date": "2026-04-01",
       "appearances": 12
+    },
+    {
+      "id": 2693,
+      "title": "/permissions のルールはツール名付きで書く",
+      "point": "権限ルールは `Bash(...)` のようにツール名を付けて書きます。ツール名のないルールは受け付けられなくなったと報告されています。",
+      "source_title": "What's New in Claude Code This Week (Nov 23-29, 2026) - AI Parabellum",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-nov-23-29/",
+      "tags": [],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 11
     },
     {
       "id": 2658,
@@ -2961,6 +3009,21 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 9
+    },
+    {
+      "id": 2690,
+      "title": "PreSkillShellCommandフックでスキルのシェル実行をガードする",
+      "point": "Claude Code に、スキルがシェルコマンドを実行する直前に動く新しいフックが追加されました。既存の PreToolUse ガード用スクリプトを同じように登録しておくと、スキル経由のコマンドも同じ基準で止められます。`claude doctor` で API 接続（プロキシ・証明書）を切り分けられることも紹介されています。",
+      "source_title": "What's New in Claude Code This Week (Nov 23-29, 2026) - AI Parabellum",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-nov-23-29/",
+      "tags": [
+        "Claude Code",
+        "API",
+        "自動化"
+      ],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 8
     },
     {
       "id": 2649,
@@ -5486,6 +5549,19 @@
       "appearances": 6
     },
     {
+      "id": 2691,
+      "title": "PreToolUseフックで機密ファイルと危険コマンドをブロックする",
+      "point": "`.env` や認証情報の読み取り、`rm -rf` のような破壊的なコマンドを PreToolUse フックで実行前に拒否します（記事の例ではブロック時に終了コード2を返す）。CLAUDE.md の「触らないで」に頼るより確実です。※終了コードなどの細部は記事の記述で、公式仕様とは照合していません。",
+      "source_title": "Claude Code Mastery: The Developer's Automation Arsenal - Bright Coding",
+      "source_url": "https://www.blog.brightcoding.dev/2026/11/30/claude-code-mastery-the-developers-automation-arsenal",
+      "tags": [
+        "CLAUDE.md"
+      ],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 5
+    },
+    {
       "id": 2685,
       "title": "テスト実行や探索など単純作業のサブエージェントは model を haiku にする",
       "point": "定型作業は安く速いモデルで回し、判断の重い作業だけ sonnet / opus に残す。",
@@ -6882,6 +6958,17 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2700,
+      "title": "案に反論を10個出させて見落としを洗い出す",
+      "point": "自分の案に対して、反論や懸念を多く挙げさせて弱点を見つけます。依頼があいまいなときは、書き始める前に必要な情報を Claude に質問させます。長い資料は「要約→箇条書き→ToDo」の3段階で依頼します。※初出は7月の記事で、本日分は更新です。",
+      "source_title": "Claudeの裏技10選｜業務効率化プロンプト術 - GENAI",
+      "source_url": "https://genai-ai.co.jp/ai-kanri/blog/cc-claude-work-hacks/",
+      "tags": [],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 4
     },
     {
       "id": 2665,
@@ -8915,6 +9002,17 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2697,
+      "title": "Project のナレッジには最新版だけを置く",
+      "point": "設計書や規約は Project のナレッジとカスタム指示に入れます。古い版が混ざると回答の精度が落ちるため、最新版だけを置きます。最新のライブラリ情報は、Web検索で公式ドキュメントを調べさせ、出典を付けさせます。",
+      "source_title": "【Claude 入門 第3回】チャット版Claudeを業務で使い倒す - Qiita",
+      "source_url": "https://qiita.com/cuongtv/items/0c16c7730c614d04d7ab",
+      "tags": [],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 3
     },
     {
       "id": 2677,
@@ -16470,6 +16568,52 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2692,
+      "title": "PostToolUseフックで編集後の自動整形を回す",
+      "point": "ファイル編集の直後に prettier や black などを実行するフックを置き、整形をClaudeに頼まなくてもよくします。繰り返す手順は SKILL.md として Skill にまとめ、「1タスク1チャット」を基本にする運用も勧めています。",
+      "source_title": "Claude Code Mastery: The Developer's Automation Arsenal - Bright Coding",
+      "source_url": "https://www.blog.brightcoding.dev/2026/11/30/claude-code-mastery-the-developers-automation-arsenal",
+      "tags": [],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 1
+    },
+    {
+      "id": 2694,
+      "title": "@file の行範囲指定でコンテキストを節約する",
+      "point": "`@file#10-12` のように行範囲を指定して参照すると、大きなファイル全体を読み込まずに済み、コンテキストとコストを抑えられます。",
+      "source_title": "What's New in Claude Code This Week (Nov 23-29, 2026) - AI Parabellum",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-nov-23-29/",
+      "tags": [],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 1
+    },
+    {
+      "id": 2696,
+      "title": "差分ビューの行コメントで修正を頼む",
+      "point": "デスクトップアプリの差分ビューで、該当行にコメントを付けて送ると、Claude がその箇所を直します。タスクが変わったら新しいセッションを始め、長くなったら指示付きの `/compact` で要約します。",
+      "source_title": "【Claude 入門 第4回】Claude Code入門 - Qiita",
+      "source_url": "https://qiita.com/cuongtv/items/cbb961f0ea21a42c4725",
+      "tags": [],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 1
+    },
+    {
+      "id": 2701,
+      "title": "図はスキルパック（diagram-design など）に任せる",
+      "point": "GitHub の日次トレンドで、Claude Code 向けのスキルパックが急増しています。そのひとつ diagram-design は、29種類のテンプレートから単一の HTML+SVG で図を出力します。セキュリティ監査系のスキルパックは、許可された範囲でのみ使う前提です。",
+      "source_title": "GitHub Daily · November 30: Agent Skill Packs Explode - KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/github-daily-november-30-agent-skill-packs-explode-claude-code-becomes-the-new-battleground",
+      "tags": [
+        "Claude Code"
+      ],
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "appearances": 1
     },
     {
       "id": 2676,
@@ -28076,6 +28220,13 @@
   ],
   "daily": [
     {
+      "date": "2026-11-30",
+      "highlights": [
+        "フックで「指示」ではなく「仕組み」で守る：PreToolUse / 新しい PreSkillShellCommand フックで、機密ファイルへのアクセスや危険なコマンドを実行前に止める流れが、週次まとめと個人ブログの両方で取り上げられました。CLAUDE.md に書くだけより確実です。",
+        "Sonnet 4.5 の API 提供は本日（11/30）で終了：コードと設定に旧モデルIDが残っていないか、今日のうちに確認しましょう。"
+      ]
+    },
+    {
       "date": "2026-11-29",
       "highlights": [
         "ファイル整理など「非コーディング」用途では、毎回「元ファイルを削除・変更しない」と明記し、コピーした専用フォルダで始める: 実行前に提案を見せさせ、不明な点は推測せずフラグを立てさせるのが安全運用のコツ。",
@@ -29728,5 +29879,5 @@
       ]
     }
   ],
-  "generated_at": "2026-11-30T08:00:05.764506"
+  "generated_at": "2026-12-01T08:00:05.893686"
 }
