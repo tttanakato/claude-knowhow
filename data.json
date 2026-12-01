@@ -184,6 +184,17 @@
       "appearances": 39
     },
     {
+      "id": 2714,
+      "title": "`/sandbox` を有効にしたら、通信や書き込みが「失敗すること」を確かめる",
+      "point": "有効化しただけで安心せず、制限されているはずの操作をわざと実行して、実際に拒否されることを検証する。",
+      "source_title": "Claudeのセキュリティ設定（SOUZOH）",
+      "source_url": "https://media.souzoh-official.com/claude-code-security/",
+      "tags": [],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 36
+    },
+    {
       "id": 1165,
       "title": "Managed Agents をスケジュール実行＋Vaultで認証する",
       "point": "マネージドエージェントをcronスケジュールで自動実行でき、夜間データ同期・週次コンプライアンススキャン・日次ダイジェストなどを自前のスケジューラなしで運用可能。Vaultに環境変数を保存し、CLIへキー本体を渡さず安全に認証できる。",
@@ -1429,6 +1440,17 @@
       "appearances": 15
     },
     {
+      "id": 2715,
+      "title": "`/code-review` はリポジトリ直下の REVIEW.md に従う：レビュー観点をそこに書いておく",
+      "point": "v2.1.333 でローカルレビューがデフォルトブランチの REVIEW.md に従うようになった。チーム共通の観点を REVIEW.md にまとめておくとレビューが揃う。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 14
+    },
+    {
       "id": 1827,
       "title": "セッション間メッセージングが Bedrock / Vertex / Foundry でも使える",
       "point": "`SendMessage` / `ListAgents` による同一マシン上のセッション間メッセージングが、Bedrock・Vertex・Foundry 経由およびテレメトリ無効環境でも利用可能に。受信側のピアメッセージは既定で `Message from @<送信者>: <1行目>` に折りたたまれ、Ctrl+O で全文展開する。サブエージェントから他セッションへ送った場合、返信は親セッションの会話に届く点に注意。",
@@ -1560,6 +1582,19 @@
       "first_date": "2026-05-22",
       "last_date": "2026-05-22",
       "appearances": 14
+    },
+    {
+      "id": 2709,
+      "title": "作業ごとにモデルの階層を決める",
+      "point": "大量処理は軽量モデル、日常業務は中位モデル、難しい判断は最上位モデル、のように用途で割り当てるとコストと品質のバランスが取れる。",
+      "source_title": "Anthropic Claude News | December, 2026（Mean CEO）",
+      "source_url": "https://blog.mean.ceo/anthropic-claude-news-december-2026/",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 13
     },
     {
       "id": 2418,
@@ -5549,6 +5584,32 @@
       "appearances": 6
     },
     {
+      "id": 2705,
+      "title": "新しい Projects（ベータ）では大きな仕事を1つの会話で渡し、並行スレッドに分けさせる",
+      "point": "提案書作成やコード移行のような大きな仕事を1つの会話に渡すと、Claude が複数のスレッドに分けて並行して進める。Team / Enterprise プランで、組織オーナーが組織設定から有効化する。",
+      "source_title": "Claude、新しいProjectsをTeam向けにベータ公開（AB通信）",
+      "source_url": "https://markenote.jp/article/11236",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 5
+    },
+    {
+      "id": 2708,
+      "title": "実際の依頼10件ほどのテストセットを作り、新モデルが出るたびに同じ依頼で比較する",
+      "point": "自社の典型的な依頼を固定のテストセットにしておけば、モデル更新時に品質の変化を同じ条件で確かめられる。",
+      "source_title": "Anthropic Claude News | December, 2026（Mean CEO）",
+      "source_url": "https://blog.mean.ceo/anthropic-claude-news-december-2026/",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 5
+    },
+    {
       "id": 2691,
       "title": "PreToolUseフックで機密ファイルと危険コマンドをブロックする",
       "point": "`.env` や認証情報の読み取り、`rm -rf` のような破壊的なコマンドを PreToolUse フックで実行前に拒否します（記事の例ではブロック時に終了コード2を返す）。CLAUDE.md の「触らないで」に頼るより確実です。※終了コードなどの細部は記事の記述で、公式仕様とは照合していません。",
@@ -9004,6 +9065,19 @@
       "appearances": 4
     },
     {
+      "id": 2712,
+      "title": "`permissions.deny` で `.env` などの読み取りを拒否し、サンドボックスと併用する",
+      "point": "`Read(./.env)` や認証情報ファイルを deny に入れる。ただしスクリプト経由の読み取りなどは防げないため、`/sandbox` との併用が前提。",
+      "source_title": "Claudeのセキュリティ設定（SOUZOH）",
+      "source_url": "https://media.souzoh-official.com/claude-code-security/",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 3
+    },
+    {
       "id": 2697,
       "title": "Project のナレッジには最新版だけを置く",
       "point": "設計書や規約は Project のナレッジとカスタム指示に入れます。古い版が混ざると回答の精度が落ちるため、最新版だけを置きます。最新のライブラリ情報は、Web検索で公式ドキュメントを調べさせ、出典を付けさせます。",
@@ -12224,6 +12298,54 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2706,
+      "title": "新しい Projects は作成者専用。共有が必要な仕事は従来の Projects を使う",
+      "point": "新しい Projects は作成者だけが使え、メンバーと共有できない。また複数スレッドが同時に動くため、通常のチャットより使用量の減りが早い点に注意。",
+      "source_title": "Claude、新しいProjectsをTeam向けにベータ公開（AB通信）",
+      "source_url": "https://markenote.jp/article/11236",
+      "tags": [],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 2
+    },
+    {
+      "id": 2710,
+      "title": "モデル名はコードに直書きせず設定値にして差し替えやすくする",
+      "point": "モデルIDを設定ファイルや環境変数に置いておけば、新モデルへの移行や旧モデル退役時の対応が設定変更だけで済む。",
+      "source_title": "Anthropic Claude News | December, 2026（Mean CEO）",
+      "source_url": "https://blog.mean.ceo/anthropic-claude-news-december-2026/",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 2
+    },
+    {
+      "id": 2711,
+      "title": "公開物・法務・金融・医療に関わる出力は人間が確認してから使う",
+      "point": "影響の大きい分野の出力は、そのまま外に出さず必ず人のレビューを挟む。",
+      "source_title": "Anthropic Claude News | December, 2026（Mean CEO）",
+      "source_url": "https://blog.mean.ceo/anthropic-claude-news-december-2026/",
+      "tags": [],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 2
+    },
+    {
+      "id": 2716,
+      "title": "`--allowedTools` / `--tools` は1つの値にまとめて渡す",
+      "point": "例：`--allowedTools \"Read,Edit,Write\"`。複数の値に分けると起動が止まる場合があったため。ほか、ワークフロー内の1エージェントだけを停止可能に、Artifact のアセット上限が 32 MiB に拡大など（v2.1.333）。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "エージェント"
+      ],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 2
     },
     {
       "id": 2680,
@@ -16568,6 +16690,28 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2707,
+      "title": "Team 組織の管理者は12月9日の自動有効化までに「Keep disabled」の要否を決める",
+      "point": "対象の Team 組織では12月9日から新しい Projects が既定で有効になる。無効のままにしたい場合は、オーナーがそれまでに設定で「Keep disabled」を選ぶ。",
+      "source_title": "Release notes（Claude Help Center）",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "tags": [],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 1
+    },
+    {
+      "id": 2713,
+      "title": "`permissions.ask` に `Bash(git push *)` を入れ、push の前に毎回確認させる",
+      "point": "auto モードでは作業中ブランチへの push が通ってしまうため、push だけは明示的に確認を挟む。",
+      "source_title": "Claudeのセキュリティ設定（SOUZOH）",
+      "source_url": "https://media.souzoh-official.com/claude-code-security/",
+      "tags": [],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "appearances": 1
     },
     {
       "id": 2692,
@@ -28220,6 +28364,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-02",
+      "highlights": [
+        "新しい Projects（ベータ）が Team / Enterprise に登場：大きな仕事を1つ渡すと、Claude が並行スレッドに分けて進める。Team 組織では12月9日から既定で有効になるため、管理者は事前に方針を決めておく。",
+        "Claude Code のセキュリティ設定を見直す：`permissions.deny` で `.env` を読ませない、`git push` は `ask` にする、`/sandbox` は「失敗することを確かめる」コマンドで検証する。"
+      ]
+    },
+    {
       "date": "2026-11-30",
       "highlights": [
         "フックで「指示」ではなく「仕組み」で守る：PreToolUse / 新しい PreSkillShellCommand フックで、機密ファイルへのアクセスや危険なコマンドを実行前に止める流れが、週次まとめと個人ブログの両方で取り上げられました。CLAUDE.md に書くだけより確実です。",
@@ -29879,5 +30030,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-01T08:00:05.893686"
+  "generated_at": "2026-12-02T08:00:05.885608"
 }
