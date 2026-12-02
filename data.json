@@ -807,6 +807,19 @@
       "appearances": 23
     },
     {
+      "id": 2724,
+      "title": "worktree 利用者は v2.1.334 へ更新し、再開前に push しておく",
+      "point": "誤ったブランチから worktree が作られる問題と、再開時に未プッシュのコミットが消える問題が修正された。既に失われたコミットは戻らないため、重要な作業はこまめに push する。",
+      "source_title": "Claude Code 2.1.334（Claude Hub）",
+      "source_url": "https://www.claudehub.fr/en/blog/claude-code-2-1-334-autocompact-400k-worktrees-reliability/",
+      "tags": [
+        "Claude Code"
+      ],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 21
+    },
+    {
       "id": 2699,
       "title": "モデル廃止の前に、旧モデルIDを洗い出して段階的に移行する",
       "point": "Sonnet 4.5 の API 提供終了（2026/11/30）に向けたチェックリストです。リポジトリと設定（Bedrock形式のIDを含む）から旧IDを検索し、固定したプロンプトのセットで後継モデルのツール呼び出しと構造化出力を確かめます。切り替えは 1%→10%→50%→100% と段階的に進め、model-not-found（404）の監視と、旧IDが残っていたら CI を落とすチェックを入れます。※本ページの表示上の公開日は11/6で、最終更新のメタ情報が11/29です。",
@@ -1331,6 +1344,17 @@
       "appearances": 16
     },
     {
+      "id": 2725,
+      "title": "`/code-review` 用の REVIEW.md はフォルダ単位でも置ける",
+      "point": "v2.1.333 のルート直下に加え、v2.1.334 からはフォルダごとの REVIEW.md も読むようになった。モジュールごとに異なるレビュー観点（例：安全系コンポーネントだけ厳しく）を書き分けられる。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 15
+    },
+    {
       "id": 2602,
       "title": "権限ルールは deny → ask → allow の順で判定。秘密ファイルはdenyに入れる",
       "point": "最初に一致したルールが適用されるため、allowルールでdenyルールを上書きすることはできません。`Read(./.env)` や `Read(./secrets/**)` をdenyに入れて、認証情報を読ませないようにします。`git push` などはaskルールに入れておくと、auto modeでも確認を求められます。",
@@ -1438,6 +1462,19 @@
       "first_date": "2026-05-21",
       "last_date": "2026-05-21",
       "appearances": 15
+    },
+    {
+      "id": 2727,
+      "title": "ゲートウェイ設定は `claude gateway --config <file> --check config` で起動前に検証する",
+      "point": "設定ファイルの誤りを、ゲートウェイを起動せずに確認できる。あわせて `pricing.overrides` に `cache_write_5m` / `cache_write_1h` / `long_prompt` が追加された（旧キーも利用可）。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "プロンプト"
+      ],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 14
     },
     {
       "id": 2715,
@@ -3046,6 +3083,19 @@
       "appearances": 9
     },
     {
+      "id": 2726,
+      "title": "`/model` はモデル一覧が多いとき検索欄で絞り込む",
+      "point": "モデルが25件を超えると検索欄が表示される。↓キーで一覧に移ってから文字キーや数字キーで選ぶ。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 8
+    },
+    {
       "id": 2690,
       "title": "PreSkillShellCommandフックでスキルのシェル実行をガードする",
       "point": "Claude Code に、スキルがシェルコマンドを実行する直前に動く新しいフックが追加されました。既存の PreToolUse ガード用スクリプトを同じように登録しておくと、スキル経由のコマンドも同じ基準で止められます。`claude doctor` で API 接続（プロキシ・証明書）を切り分けられることも紹介されています。",
@@ -4369,6 +4419,17 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 7
+    },
+    {
+      "id": 2720,
+      "title": "自動圧縮のしきい値は `/autocompact` と `/config` の「Auto-compact window」で確認・変更する",
+      "point": "引数なしの `/autocompact` で現在値を確認し、`/autocompact 1M` で従来の約1Mに戻せる。`/config` にも Auto-compact window の行が追加された。早めに圧縮されると困る長時間作業の前に確認しておく。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 6
     },
     {
       "id": 2666,
@@ -12300,6 +12361,30 @@
       "appearances": 3
     },
     {
+      "id": 2722,
+      "title": "組織で揃えるなら管理設定 `modelSettings` でモデルごとに `autoCompactWindow` を指定する",
+      "point": "例：`{\"modelSettings\": {\"claude-opus-5-5\": {\"autoCompactWindow\": 1000000}}}`。個人ごとの設定に頼らず、モデル単位で既定値を統一できる。",
+      "source_title": "Claude Code v2.1.334 解説（claude-media）",
+      "source_url": "https://claude-media.com/articles/claude-code-v2-1-334",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 2
+    },
+    {
+      "id": 2728,
+      "title": "連続した依頼は同じ会話で連鎖させ、新しいチャットでは決めた内容を貼り直す",
+      "point": "ニッチ選定→チャンネル設計→企画→台本→計画のように段階的に依頼すると前段の決定が引き継がれる。チャットを分けた場合は決定事項を最初に貼る。",
+      "source_title": "5 Claude Prompts for a Faceless YouTube Channel（Digital Zoom Studio）",
+      "source_url": "https://digitalzoomstudio.net/2026/12/5-claude-prompts-for-a-faceless-youtube-channel-niche-branding-ideas-scripts-and-a-60-day-plan/",
+      "tags": [],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 2
+    },
+    {
       "id": 2706,
       "title": "新しい Projects は作成者専用。共有が必要な仕事は従来の Projects を使う",
       "point": "新しい Projects は作成者だけが使え、メンバーと共有できない。また複数スレッドが同時に動くため、通常のチャットより使用量の減りが早い点に注意。",
@@ -16690,6 +16775,43 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2721,
+      "title": "スクリプト・クラウド実行では環境変数 `CLAUDE_CODE_AUTO_COMPACT_WINDOW` で圧縮ウィンドウを固定する",
+      "point": "対話できない実行では、起動元の環境に `CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000` のように設定する。解説記事によると環境変数の値はトークン数そのもの（`200` は200トークン）なので、桁を省略せずに書く。",
+      "source_title": "Claude Code 2.1.334: auto-compact drops to 400K（Claude Hub）",
+      "source_url": "https://www.claudehub.fr/en/blog/claude-code-2-1-334-autocompact-400k-worktrees-reliability/",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 1
+    },
+    {
+      "id": 2723,
+      "title": "既定が切り替わらないケースを把握しておく",
+      "point": "Desktop・クラウドの予約タスク、セルフホスト環境のセッション、400Kを超えた状態で再開した会話（次の圧縮まで）は新しい既定がすぐには適用されない。挙動が違うと感じたら実行環境を確認する。",
+      "source_title": "Claude Code 2.1.334: auto-compact drops to 400K（Claude Hub）",
+      "source_url": "https://www.claudehub.fr/en/blog/claude-code-2-1-334-autocompact-400k-worktrees-reliability/",
+      "tags": [
+        "製品機能"
+      ],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 1
+    },
+    {
+      "id": 2729,
+      "title": "Claude は検索ボリュームや実際の数値を持たない前提で、候補は自分で裏取りする",
+      "point": "市場規模や名前の重複などは、Claude の提案をたたき台にして実際のサービス上で確認する。",
+      "source_title": "5 Claude Prompts for a Faceless YouTube Channel（Digital Zoom Studio）",
+      "source_url": "https://digitalzoomstudio.net/2026/12/5-claude-prompts-for-a-faceless-youtube-channel-niche-branding-ideas-scripts-and-a-60-day-plan/",
+      "tags": [],
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "appearances": 1
     },
     {
       "id": 2707,
@@ -28364,6 +28486,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-03",
+      "highlights": [
+        "Claude Code v2.1.334 で自動圧縮の既定が約400Kトークンに：1Mコンテキストのモデルでも、既定では約400K付近で圧縮が走るようになった（段階的に展開、`-p` と SDK も対象）。長いセッションで1Mを使い切りたい場合は `/autocompact 1M` などで戻す。",
+        "worktree の不具合修正：再開時に未プッシュのコミットが消える問題が直ったため、worktree を使っている人は早めに更新する（既に消えたコミットは戻らない）。"
+      ]
+    },
+    {
       "date": "2026-12-02",
       "highlights": [
         "新しい Projects（ベータ）が Team / Enterprise に登場：大きな仕事を1つ渡すと、Claude が並行スレッドに分けて進める。Team 組織では12月9日から既定で有効になるため、管理者は事前に方針を決めておく。",
@@ -30030,5 +30159,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-02T08:00:05.885608"
+  "generated_at": "2026-12-03T08:00:05.981401"
 }
