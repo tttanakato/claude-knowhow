@@ -2169,6 +2169,17 @@
       "appearances": 11
     },
     {
+      "id": 2739,
+      "title": "Computer use の承認は時間で切れる前提で作業を組む",
+      "point": "未使用2時間（クリップボード・システムショートカットは30分）で承認が切れ、承認から24時間で必ず失効する。長時間の自動作業では再承認が必要になる場面を想定しておく。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 10
+    },
+    {
       "id": 2438,
       "title": "`permissions.blockWritesOutsideWorkingDirectories`で作業ディレクトリ外への書き込みを全モードで禁止する（v2.1.314）",
       "point": "Write/Edit/NotebookEditが作業ディレクトリ外へ書き込むのを、すべての権限モードで拒否できる設定が追加された。Auto Modeやバイパスモード運用時の安全策として使える。",
@@ -3081,6 +3092,19 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 9
+    },
+    {
+      "id": 2738,
+      "title": "組織利用ではローカルMCPが許可リストにあるか更新前に確認する",
+      "point": "「Allow local MCP servers」がオフの組織では、管理者の許可リストにないローカルMCPが停止されるようになった。`/mcp disable` などを名前なしで実行するとMCP画面が開き、`all` で全サーバーをまとめて切り替えられる。プラグインのフックで `../` を使うものはクラウドセッションで動かない点にも注意。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 8
     },
     {
       "id": 2726,
@@ -5645,6 +5669,19 @@
       "appearances": 6
     },
     {
+      "id": 2733,
+      "title": "`claude mcp add --web` でリモートMCPサーバーを claude.ai コネクタとして追加する",
+      "point": "例：`claude mcp add --web notion https://mcp.notion.com/mcp`。claude.ai にログインしている必要があり、有料プラン向け。コネクタのディレクトリにないURLを指定するとエラーになる。追加後は `claude mcp list` で確認。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 5
+    },
+    {
       "id": 2705,
       "title": "新しい Projects（ベータ）では大きな仕事を1つの会話で渡し、並行スレッドに分けさせる",
       "point": "提案書作成やコード移行のような大きな仕事を1つの会話に渡すと、Claude が複数のスレッドに分けて並行して進める。Team / Enterprise プランで、組織オーナーが組織設定から有効化する。",
@@ -7080,6 +7117,17 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2740,
+      "title": "クレジットの有効期限（12/7 購入分から12か月）に合わせて自動リロード額を見直す",
+      "point": "12/7 以降に購入した単発購入・利用バンドル・自動リロードのクレジットは購入から12か月で失効（それ以前の購入分は失効しない、国により条件差あり）。自動リロード額は1年分ではなく1か月分程度に。失効前の通知メールの宛先も確認。",
+      "source_title": "Claude Credits Start Expiring Dec 7（Automation Labs）",
+      "source_url": "https://automationlabs.substack.com/p/claude-credits-start-expiring-dec",
+      "tags": [],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 4
     },
     {
       "id": 2700,
@@ -9124,6 +9172,19 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2741,
+      "title": "Team プランの新しい Projects は 12/9 に既定オン、止めたいなら事前に「Keep disabled」",
+      "point": "新しい Projects を当面使わない場合は、期日前に管理画面で「Keep disabled」を押す必要があるとのこと。12/1 にはチャットと Cowork の統合も行われている。",
+      "source_title": "Claude Credits Start Expiring Dec 7（Automation Labs）",
+      "source_url": "https://automationlabs.substack.com/p/claude-credits-start-expiring-dec",
+      "tags": [
+        "製品機能"
+      ],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 3
     },
     {
       "id": 2712,
@@ -12359,6 +12420,35 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2736,
+      "title": "`/claude-api harness-audit` で旧モデル向けに書いたエージェント実装を点検する",
+      "point": "古いモデル前提で書かれたエージェントのハーネスコードを見つけ、修正案を diff で提案してくれる。自作エージェントを新モデルに移行するときの最初の確認に使える。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "API",
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 2
+    },
+    {
+      "id": 2742,
+      "title": "Bedrock 上の Managed Agents では、お金や顧客データに触るツールに `always_ask` を明示する",
+      "point": "権限ポリシーのないツールセットは既定で `auto` 承認になり、後からMCPサーバーが追加したツールも承認なしで動き得る。ツール単位のポリシーがツールセットより優先されるので、各エントリも確認する。Bedrock 版はプレビューで、IAM ロールの認証情報のみ受け付け、Web検索・Webフェッチは使えない。",
+      "source_title": "Automation Labs",
+      "source_url": "https://automationlabs.substack.com/p/claude-credits-start-expiring-dec",
+      "tags": [
+        "エージェント",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 2
     },
     {
       "id": 2722,
@@ -16775,6 +16865,41 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2734,
+      "title": "`/model` `/effort` `/mcp` などの引数は Tab で補完する",
+      "point": "`/model`・`/effort`・`/mcp`・`/advisor`・`/tui`・`/color` の引数が Tab 補完に対応。これらのメニューと `/plugin`・`/config` では、矢印キーで行を選ばない限り Enter で入力した内容がそのまま実行される。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 1
+    },
+    {
+      "id": 2735,
+      "title": "返答中のファイルパスをクリックして、チャットの横に該当行を開く",
+      "point": "フルスクリーン表示（VS Code 外）・git リポジトリ内・ウィンドウ幅110列以上のとき、返答やツール行のファイルパスをクリックすると、その行でファイルが横に開く。レビュー時の行き来が減る。",
+      "source_title": "Claude Code changelog",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 1
+    },
+    {
+      "id": 2737,
+      "title": "新しい `Interrupt` フックで「誰が中断したか」を監査ログに残す",
+      "point": "ターンが中断されたときに発火し、人・別セッション・システムのどれが止めたかが分かる。人の Esc とシステム停止を区別したい監査用途に向く。ただし公開のフック仕様書にはまだ記載がないとの指摘あり。",
+      "source_title": "Claude Code 2.1.335: Interrupt hook, MCP tokens, org MCP policy（DEV Community）",
+      "source_url": "https://dev.to/madebybrain/claude-code-21335-interrupt-hook-mcp-tokens-org-mcp-policy-47me",
+      "tags": [],
+      "first_date": "2026-12-04",
+      "last_date": "2026-12-04",
+      "appearances": 1
     },
     {
       "id": 2721,
@@ -28486,6 +28611,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-04",
+      "highlights": [
+        "Claude Code v2.1.335 で `claude mcp add --web` が追加：ターミナルからリモートMCPサーバーを claude.ai のコネクタとして登録できる（有料プラン）。あわせて企業向けに「ローカルMCPの許可リスト外は停止」という挙動が入ったため、更新前に自分が使うローカルMCPが許可リストにあるか確認しておく。",
+        "Claude のクレジットは 12/7 購入分から有効期限12か月に：自動リロードの金額を「1か月分の超過分」程度に見直し、期限通知メールが予算担当者に届くか確認する。"
+      ]
+    },
+    {
       "date": "2026-12-03",
       "highlights": [
         "Claude Code v2.1.334 で自動圧縮の既定が約400Kトークンに：1Mコンテキストのモデルでも、既定では約400K付近で圧縮が走るようになった（段階的に展開、`-p` と SDK も対象）。長いセッションで1Mを使い切りたい場合は `/autocompact 1M` などで戻す。",
@@ -30159,5 +30291,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-03T08:00:05.981401"
+  "generated_at": "2026-12-04T08:00:04.979700"
 }
