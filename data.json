@@ -1792,6 +1792,20 @@
       "appearances": 13
     },
     {
+      "id": 2753,
+      "title": "Remote Control からエージェントチームの権限確認に応答できる",
+      "point": "同一プロセス内のチームメイトが出した権限確認に、Remote Control（スマホ・ブラウザ）から答えられるようになった。席を外してもチーム実行が承認待ちで止まりにくい。",
+      "source_title": "KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-336-update-full-breakdown-enterprise-controls-strengthened-multi-platform-connectivity-upgraded",
+      "tags": [
+        "エージェント",
+        "製品機能"
+      ],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 12
+    },
+    {
       "id": 2695,
       "title": "権限モードを調査は Plan、実装は Accept edits と使い分ける",
       "point": "調査や設計は Plan モードで、ファイルを変えずに計画だけ出させます。実装に入ったら Manual か Accept edits に切り替えます（CLI では Shift+Tab）。初めての人は、デスクトップアプリの Code タブから始めると、差分・ターミナル・プレビューを1画面で使えます。",
@@ -2167,6 +2181,20 @@
       "first_date": "2026-05-04",
       "last_date": "2026-05-04",
       "appearances": 11
+    },
+    {
+      "id": 2748,
+      "title": "無人実行ではサブエージェントの使用量上限待ちに上限時間を設ける",
+      "point": "環境変数 `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` で、無人リトライ時にサブエージェントが使用量上限で待つ最大時間を指定できる。Agent SDK・クラウドセッションではバックグラウンドシェルの既定タイムアウトを `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` で指定（フォアグラウンドは変更なし）。夜間バッチの「止まったまま」を防ぐ。",
+      "source_title": "Claude Code v2.1.336 Update Full Breakdown（KongchangAI）",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-336-update-full-breakdown-enterprise-controls-strengthened-multi-platform-connectivity-upgraded",
+      "tags": [
+        "API",
+        "エージェント"
+      ],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 10
     },
     {
       "id": 2739,
@@ -3092,6 +3120,19 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 9
+    },
+    {
+      "id": 2751,
+      "title": "組織配布は `allowedAdminConsoleOrgUUIDs` で管理コンソール設定を適用する",
+      "point": "新しい管理設定 `allowedAdminConsoleOrgUUIDs` はログイン後に管理コンソールの設定（フック・ステータスバー等）を配布する。`forceLoginOrgUUID` と違い API キーやトークンでの利用も許す。Bedrock・Google Cloud・Microsoft Foundry の Base URL も管理側で指定でき、Bedrock のプロキシ IdP ログインは管理者が `/gateway-sign-in/callback` を登録し利用者が `/login`。`/status` で AWS プロファイルも確認できる。",
+      "source_title": "KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-336-update-full-breakdown-enterprise-controls-strengthened-multi-platform-connectivity-upgraded",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 8
     },
     {
       "id": 2738,
@@ -4445,6 +4486,19 @@
       "appearances": 7
     },
     {
+      "id": 2749,
+      "title": "WebFetch は30秒無応答で打ち切られる。長いページは `CLAUDE_CODE_WEBFETCH_SILENCE_MS` で調整",
+      "point": "既定では応答が30秒途切れると WebFetch が諦める。0 を指定すると無効化。遅いサイトを読ませる自動化では値を確認しておく。",
+      "source_title": "KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-336-update-full-breakdown-enterprise-controls-strengthened-multi-platform-connectivity-upgraded",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 6
+    },
+    {
       "id": 2720,
       "title": "自動圧縮のしきい値は `/autocompact` と `/config` の「Auto-compact window」で確認・変更する",
       "point": "引数なしの `/autocompact` で現在値を確認し、`/autocompact 1M` で従来の約1Mに戻せる。`/config` にも Auto-compact window の行が追加された。早めに圧縮されると困る長時間作業の前に確認しておく。",
@@ -5667,6 +5721,20 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2755,
+      "title": "自動メモリは MEMORY.md の先頭200行・25KBまで読む前提でまとめる",
+      "point": "入門解説記事によると、自動メモリは MEMORY.md の先頭200行または25KBを読み込む。重要事項は先頭に置き、ルールは CLAUDE.md、試行は手動承認モードのサンドボックスフォルダで始めるのが安全。モデル切替は `/model` か `claude --model <name>`。",
+      "source_title": "Claude Code News December 2026（Mean CEO）",
+      "source_url": "https://blog.mean.ceo/claude-code-news-december-2026/",
+      "tags": [
+        "CLAUDE.md",
+        "モデル"
+      ],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 5
     },
     {
       "id": 2733,
@@ -7117,6 +7185,19 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2750,
+      "title": "Glob はフォルダ付きパターンで探索範囲を絞ると速い",
+      "point": "`src/**/*.ts` のようにフォルダを含むパターンは、そのフォルダ内だけを探索するようになり高速化。大きなリポジトリでは CLAUDE.md などで「検索対象のフォルダ」を明示しておくと効く。",
+      "source_title": "KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-336-update-full-breakdown-enterprise-controls-strengthened-multi-platform-connectivity-upgraded",
+      "tags": [
+        "CLAUDE.md"
+      ],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 4
     },
     {
       "id": 2740,
@@ -9172,6 +9253,41 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2747,
+      "title": "2.1.336 へ上げる前に更新チャンネル（stable / latest）を確認する",
+      "point": "12/4 時点で npm の `latest`・`next` は 2.1.336、`stable` は 2.1.332。`autoUpdatesChannel` に `stable` か `latest` を設定でき、`/config` から変更可能。更新後は `claude --version` と `claude doctor` で確認する。なお npm インストールは非推奨とする情報（公式インストーラ＋`claude update` 推奨）もあるので、自分の導入方法に合わせる。",
+      "source_title": "Claude Code 2.1.336: Stop Fixes, Sessions and Release Channels（Spaziocrypto）",
+      "source_url": "https://en.spaziocrypto.com/energy/claude-code-2-1-336-stop-fixes-sessions-release-channels/",
+      "tags": [],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 3
+    },
+    {
+      "id": 2752,
+      "title": "プラグインは `claude plugin validate --strict` で `bin/` 警告も確認する",
+      "point": "`claude plugin validate` が `bin/` フォルダについて警告し、`--strict` でエラー扱いにできる。GitHub 上のプラグインは SSH 未設定でも `claude plugin update` が HTTPS で更新するようになった。",
+      "source_title": "KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-336-update-full-breakdown-enterprise-controls-strengthened-multi-platform-connectivity-upgraded",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 3
+    },
+    {
+      "id": 2754,
+      "title": "`/schedule` のクラウドタスクの夏時間ずれと「送信直後の停止」不具合が修正",
+      "point": "`/schedule` で作ったクラウドタスクが夏時間の切替で1時間ずれる問題、「Send now」直後の Stop/Esc でプロセスが残る問題、再起動後にバックグラウンドセッションが作業を繰り返す問題が修正。定期実行を使う人は更新対象。",
+      "source_title": "Spaziocrypto",
+      "source_url": "https://en.spaziocrypto.com/energy/claude-code-2-1-336-stop-fixes-sessions-release-channels/",
+      "tags": [],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 3
     },
     {
       "id": 2741,
@@ -16865,6 +16981,20 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2746,
+      "title": "Web版の「新しい見た目」ベータを試し、合わなければ旧表示に戻す",
+      "point": "「Welcome to the new look」の案内から「Try it out」か「Revert to old experience」を選べ、選択はアカウントに保存。旧表示へはアカウントメニューから戻せる。Recents は直近1日か3件のみ表示し、「Show All」で Library（アーティファクトと古いチャット）へ。Work・Ideas などカスタムセクションを作れ、Scheduled も独立してピン留めされる。プラグインとコネクタは Explore 配下に移動。",
+      "source_title": "Anthropic rolling out a new look for Claude on the web（TestingCatalog）",
+      "source_url": "https://testingcatalog.com/anthropic-rolling-out-a-new-look-for-claude-on-the-web",
+      "tags": [
+        "新機能",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-05",
+      "last_date": "2026-12-05",
+      "appearances": 1
     },
     {
       "id": 2734,
@@ -28611,6 +28741,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-05",
+      "highlights": [
+        "Claude Code 2.1.336（182件の変更）が公開：無人実行・企業向け設定・安定性の改善が中心。npm の `stable` はまだ 2.1.332 のため、業務環境は `autoUpdatesChannel` で `stable` に留めるか判断してから更新する。",
+        "Claude の Web/デスクトップで「新しい見た目」（サイドバー刷新）のベータが開始：試してから「旧表示に戻す」も選べる。Recents・Library・カスタムセクションでチャットを整理できる。"
+      ]
+    },
+    {
       "date": "2026-12-04",
       "highlights": [
         "Claude Code v2.1.335 で `claude mcp add --web` が追加：ターミナルからリモートMCPサーバーを claude.ai のコネクタとして登録できる（有料プラン）。あわせて企業向けに「ローカルMCPの許可リスト外は停止」という挙動が入ったため、更新前に自分が使うローカルMCPが許可リストにあるか確認しておく。",
@@ -30291,5 +30428,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-04T08:00:04.979700"
+  "generated_at": "2026-12-05T08:00:05.840816"
 }
