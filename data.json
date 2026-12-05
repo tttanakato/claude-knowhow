@@ -3122,6 +3122,19 @@
       "appearances": 9
     },
     {
+      "id": 2763,
+      "title": "`/plugin` 画面で同梱スキルのコンテキスト消費量の見積もりを確認する",
+      "point": "プラグインに含まれるスキルと、それがどれだけコンテキストを使うかの見積もりが `/plugin` に表示されるようになった。入れすぎでコンテキストが圧迫されていないか点検できる。",
+      "source_title": "KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-337-update-major-upgrades-to-plugin-marketplace-and-terminal-experience",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 8
+    },
+    {
       "id": 2751,
       "title": "組織配布は `allowedAdminConsoleOrgUUIDs` で管理コンソール設定を適用する",
       "point": "新しい管理設定 `allowedAdminConsoleOrgUUIDs` はログイン後に管理コンソールの設定（フック・ステータスバー等）を配布する。`forceLoginOrgUUID` と違い API キーやトークンでの利用も許す。Bedrock・Google Cloud・Microsoft Foundry の Base URL も管理側で指定でき、Bedrock のプロキシ IdP ログインは管理者が `/gateway-sign-in/callback` を登録し利用者が `/login`。`/status` で AWS プロファイルも確認できる。",
@@ -5721,6 +5734,20 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2760,
+      "title": "入れる前に `plugin details` / `plugin validate` で中身を確認する",
+      "point": "`claude --plugin-dir ./<dir> plugin details <name>` で構成要素を一覧し、`claude plugin validate ./<dir>` でフックなどを確認。特に `hooks/hooks.json`・`.mcp.json`・`bin/` は実行されるものなので目を通す。業務PCでは組織がブロックしたプラグインは設定オプション自体が出なくなった。",
+      "source_title": "Pasquale Pillitteri",
+      "source_url": "https://pasqualepillitteri.it/en/news/39259/claude-code-2-1-337-plugin-install-from-github",
+      "tags": [
+        "自動化",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 5
     },
     {
       "id": 2755,
@@ -9255,6 +9282,47 @@
       "appearances": 4
     },
     {
+      "id": 2761,
+      "title": "別ターミナルで入れたプラグインは `/reload-plugins` なしで既存セッションに反映",
+      "point": "別ターミナルの `claude plugin install` や SessionStart フックでインストールしたプラグインが、開いているセッションに自動で読み込まれるようになった。",
+      "source_title": "Claude Code v2.1.337 Update（KongchangAI）",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-337-update-major-upgrades-to-plugin-marketplace-and-terminal-experience",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 3
+    },
+    {
+      "id": 2765,
+      "title": "MCP ツールを傍受するフックでは `built_in` フィールドで組み込みサーバーを見分ける",
+      "point": "フックに渡る JSON に `built_in` が追加され、Claude Desktop は自身のサーバーにこれを設定する。例として `PreToolUse` の matcher を `mcp__.*` にし、`jq -c '.mcp_server'` でログに出して中身を確認できる。また `allowedMcpServers` が組み込み Artifacts サーバーをブロックしなくなった（`deniedMcpServers` は有効）。",
+      "source_title": "Pasquale Pillitteri",
+      "source_url": "https://pasqualepillitteri.it/en/news/39259/claude-code-2-1-337-plugin-install-from-github",
+      "tags": [
+        "MCP/プラグイン",
+        "製品機能"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 3
+    },
+    {
+      "id": 2767,
+      "title": "`/diff` の \"No diff content\"、`!` の二重実行、fork 後の `/loop` 二重発火が修正",
+      "point": "git の color 設定が `always` のときの `/diff` 表示不具合、`!` コマンドの二重実行、開いたセッションを fork した後にセッション内スケジュール（`/loop` 等）が二重に動く問題、worktree で `tests/eval` を含むパスのコマンドが拒否される問題が修正。警告・エラー・確認には先頭に `∷` が付き、Claude の返答と区別しやすくなった。更新は `claude update`、確認は `claude --version`。",
+      "source_title": "Pasquale Pillitteri",
+      "source_url": "https://pasqualepillitteri.it/en/news/39259/claude-code-2-1-337-plugin-install-from-github",
+      "tags": [
+        "Claude Code",
+        "自動化"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 3
+    },
+    {
       "id": 2747,
       "title": "2.1.336 へ上げる前に更新チャンネル（stable / latest）を確認する",
       "point": "12/4 時点で npm の `latest`・`next` は 2.1.336、`stable` は 2.1.332。`autoUpdatesChannel` に `stable` か `latest` を設定でき、`/config` から変更可能。更新後は `claude --version` と `claude doctor` で確認する。なお npm インストールは非推奨とする情報（公式インストーラ＋`claude update` 推奨）もあるので、自分の導入方法に合わせる。",
@@ -12536,6 +12604,33 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2759,
+      "title": "`/plugin install` に git アドレスを直接渡して1手でインストール",
+      "point": "`/plugin install owner/repo`、`https://…/repo.git`、`git@host:path` の3形式に対応し、インストール後すぐ有効になる。プライベートリポジトリは既存の git 認証（HTTPS は `gh auth login` などの credential helper、SSH はパスフレーズなし鍵と `known_hosts` 登録）を使う。`owner/repo` 形式は SSH で認証できなければ HTTPS にフォールバックする（記事の説明）。",
+      "source_title": "Claude Code 2.1.337 brings plugin installs straight from GitHub（Pasquale Pillitteri）",
+      "source_url": "https://pasqualepillitteri.it/en/news/39259/claude-code-2-1-337-plugin-install-from-github",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 2
+    },
+    {
+      "id": 2768,
+      "title": "Enterprise 向け Inference hooks「File checks」（ベータ）でアップロードファイルを保存前に審査",
+      "point": "組織の AI セキュリティサーバーが、メンバーが claude.ai にアップロードしたファイルを保存前に許可・拒否できる。機密文書の持ち込み制御を検討している管理者向け（12/4 公式リリースノート）。",
+      "source_title": "Claude Platform release notes（Anthropic 公式）",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "tags": [
+        "自動化",
+        "新機能"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 2
     },
     {
       "id": 2736,
@@ -16981,6 +17076,44 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2762,
+      "title": "スキルは `background: false` で会話内実行に固定できる",
+      "point": "「Run in background」は Desktop・クラウド・Remote Control セッションで使える（サードパーティプロバイダでは不可）。`context: fork` のスキルは既定でバックグラウンド実行。frontmatter に `background: false` を書けばフォアグラウンドのまま。バックグラウンドでの編集は `/rewind` 対象外なので、取り消しは git で行う。",
+      "source_title": "Pasquale Pillitteri",
+      "source_url": "https://pasqualepillitteri.it/en/news/39259/claude-code-2-1-337-plugin-install-from-github",
+      "tags": [
+        "製品機能"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 1
+    },
+    {
+      "id": 2764,
+      "title": "`claude -p`・SDK の auto mode は「確認できなかった操作」で終了コード1になる",
+      "point": "auto mode で操作の安全確認ができなかった場合、`is_error: true` で終了コード1を返すようになった。CI やスケジュール実行のスクリプトは失敗扱いになる可能性があるため挙動を確認する。従来どおりにしたい場合は `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`。",
+      "source_title": "KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-337-update-major-upgrades-to-plugin-marketplace-and-terminal-experience",
+      "tags": [
+        "API",
+        "自動化"
+      ],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 1
+    },
+    {
+      "id": 2766,
+      "title": "圧縮（compaction）後に git ブランチ・ステータスが消える問題が修正",
+      "point": "`git status` が遅い大きなリポジトリで、圧縮後に git 情報が失われていた問題が直った。長時間セッションで「今どのブランチか」を見失っていた人は更新対象。",
+      "source_title": "KongchangAI",
+      "source_url": "https://kongchang.com/en/articles/claude-code-v2-1-337-update-major-upgrades-to-plugin-marketplace-and-terminal-experience",
+      "tags": [],
+      "first_date": "2026-12-06",
+      "last_date": "2026-12-06",
+      "appearances": 1
     },
     {
       "id": 2746,
@@ -28741,6 +28874,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-06",
+      "highlights": [
+        "Claude Code 2.1.337 が公開（CLI 変更120件・フラグ変更30件）：`/plugin install` に GitHub などの git アドレスを直接渡して、インストールから有効化まで1手で済むようになった。",
+        "スキルの「バックグラウンド実行」が Desktop・クラウド・Remote Control で利用可能に：ただしバックグラウンドのスキルが行った編集は `/rewind` で戻せないため、git でコミットしてから使う。"
+      ]
+    },
+    {
       "date": "2026-12-05",
       "highlights": [
         "Claude Code 2.1.336（182件の変更）が公開：無人実行・企業向け設定・安定性の改善が中心。npm の `stable` はまだ 2.1.332 のため、業務環境は `autoUpdatesChannel` で `stable` に留めるか判断してから更新する。",
@@ -30428,5 +30568,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-05T08:00:05.840816"
+  "generated_at": "2026-12-06T08:00:06.049484"
 }
