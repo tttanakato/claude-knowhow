@@ -28,6 +28,19 @@
       "appearances": 51
     },
     {
+      "id": 2773,
+      "title": "エージェント運用は Claude Managed Agents（プレビュー）の状況を確認する",
+      "point": "サーバー側でサンドボックス付きエージェントを動かす Claude Managed Agents はプレビュー段階と整理されている。本番導入前に提供条件を公式で確認する。",
+      "source_title": "LLM Meter — Week of Dec 5, 2026（implicator.ai）",
+      "source_url": "https://www.implicator.ai/llm-meter-week-of-dec-5-2026/",
+      "tags": [
+        "エージェント"
+      ],
+      "first_date": "2026-12-07",
+      "last_date": "2026-12-07",
+      "appearances": 48
+    },
+    {
       "id": 2272,
       "title": "`/claude-api managed-agents-onboard`でManaged Agentsの導入パターンを対話的にセットアップ（2.1.290）",
       "point": "Managed Agentsの初期設定を支援するコマンドが追加。詳細な挙動は未確認（変更履歴の一行記述のみ）。",
@@ -1790,6 +1803,17 @@
       "first_date": "2026-05-27",
       "last_date": "2026-05-27",
       "appearances": 13
+    },
+    {
+      "id": 2775,
+      "title": "作ったツールはアーティファクトとして共有して公開する（例: Claude Wrapped 2026）",
+      "point": "個人プロジェクト「Claude Wrapped 2026」が claude.ai のアーティファクトとして共有され、Show HN に登場。ちょっとしたツールはアーティファクトの共有リンクだけで公開できる好例（記事自体は機能詳細は不明としている）。",
+      "source_title": "Claude Wrapped 2026 Appears on Show HN as Claude Artifact（emergent.sh）",
+      "source_url": "https://emergent.sh/news/claude-wrapped-2026-appears-show-hn-claude",
+      "tags": [],
+      "first_date": "2026-12-07",
+      "last_date": "2026-12-07",
+      "appearances": 12
     },
     {
       "id": 2753,
@@ -17078,6 +17102,30 @@
       "appearances": 2
     },
     {
+      "id": 2772,
+      "title": "データを外に出せない業務は AWS AI Factories 経由の Claude 配置を検討する",
+      "point": "12/1 から AWS AI Factories により、Claude を顧客のデータセンター内に置けるようになったと週間まとめで紹介。機密データの持ち出し制約がある組織での導入検討材料になる。",
+      "source_title": "LLM Meter — Week of Dec 5, 2026（implicator.ai）",
+      "source_url": "https://www.implicator.ai/llm-meter-week-of-dec-5-2026/",
+      "tags": [],
+      "first_date": "2026-12-07",
+      "last_date": "2026-12-07",
+      "appearances": 1
+    },
+    {
+      "id": 2774,
+      "title": "ZDR 契約の組織は Enterprise Frontier Safeguards（ベータ）を確認する",
+      "point": "Enterprise Frontier Safeguards が ZDR（Zero Data Retention）対応のベータとして紹介されている。データ保持ゼロの契約下で安全機能をどう使えるか、管理者向けの確認事項。",
+      "source_title": "LLM Meter — Week of Dec 5, 2026（implicator.ai）",
+      "source_url": "https://www.implicator.ai/llm-meter-week-of-dec-5-2026/",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-07",
+      "last_date": "2026-12-07",
+      "appearances": 1
+    },
+    {
       "id": 2762,
       "title": "スキルは `background: false` で会話内実行に固定できる",
       "point": "「Run in background」は Desktop・クラウド・Remote Control セッションで使える（サードパーティプロバイダでは不可）。`context: fork` のスキルは既定でバックグラウンド実行。frontmatter に `background: false` を書けばフォアグラウンドのまま。バックグラウンドでの編集は `/rewind` 対象外なので、取り消しは git で行う。",
@@ -28874,6 +28922,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-07",
+      "highlights": [
+        "AWS AI Factories で Claude を自社データセンター内に配置可能に：データを社外に出せない業務での Claude 利用の選択肢が広がった（週間まとめ記事で整理）。",
+        "【範囲外だが本日期限】Claude Dispatch は 12/7 から段階的に終了：Settings > Desktop app の「Copy to project」または「Download files」で、通知バナーから30日以内にデータを退避する（詳細は備考）。"
+      ]
+    },
+    {
       "date": "2026-12-06",
       "highlights": [
         "Claude Code 2.1.337 が公開（CLI 変更120件・フラグ変更30件）：`/plugin install` に GitHub などの git アドレスを直接渡して、インストールから有効化まで1手で済むようになった。",
@@ -30568,5 +30623,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-06T08:00:06.049484"
+  "generated_at": "2026-12-07T08:00:05.733722"
 }
