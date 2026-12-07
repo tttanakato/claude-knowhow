@@ -2207,6 +2207,19 @@
       "appearances": 11
     },
     {
+      "id": 2782,
+      "title": "`/autocompact` で自動コンパクトのサイズを確認・変更する",
+      "point": "1M コンテキストのモデルの多くは、2.1.334 から約400Kトークンで自動コンパクトするようになった。`/autocompact` で値を確認・変更でき、環境変数 `CLAUDE_CODE_AUTO_COMPACT_WINDOW` で固定できるとされる（`/config` の該当行は記事間で食い違いあり）。",
+      "source_title": "What's New in Claude Code This Week (Nov 30 – Dec 6)（aiparabellum）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-nov-30-dec-6/",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 10
+    },
+    {
       "id": 2748,
       "title": "無人実行ではサブエージェントの使用量上限待ちに上限時間を設ける",
       "point": "環境変数 `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` で、無人リトライ時にサブエージェントが使用量上限で待つ最大時間を指定できる。Agent SDK・クラウドセッションではバックグラウンドシェルの既定タイムアウトを `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` で指定（フォアグラウンドは変更なし）。夜間バッチの「止まったまま」を防ぐ。",
@@ -3866,6 +3879,19 @@
       "appearances": 8
     },
     {
+      "id": 2784,
+      "title": "プラグインは `/plugin install owner/repo` でターミナルから直接入れる",
+      "point": "2.1.337 から、`owner/repo` や https・`git@` 形式のアドレスを指定してプラグインを入れられる。記事は信頼できるリポジトリだけを入れるよう注意している。",
+      "source_title": "What's New in Claude Code This Week（aiparabellum）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-nov-30-dec-6/",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 7
+    },
+    {
       "id": 2653,
       "title": "Claude Data（旧 Dashboards）がベータを卒業し有料プランで利用可能に",
       "point": "ダッシュボード機能が「Claude Data」に名称変更され正式提供。数値を継続的に見る用途に使える。なお同記事は有料プランの主力モデルを「Fable 5.2」としているが、公式では未確認（不確か）。",
@@ -4521,6 +4547,17 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 7
+    },
+    {
+      "id": 2788,
+      "title": "Claude 認定試験は 12/7 以降の受験なら「Updated Dec 7」版の試験ガイドで学習する",
+      "point": "3つの試験が 12/7 から70問（採点対象60問＋採点対象外10問）に変わった。時間・合格点・受験料は変わらない。Developer Foundations は「Eval, Testing, and Debugging」の比率が 2.6% から 10% に上がるなど、配分の変化が大きい。",
+      "source_title": "3 Claude Certification Exams Change Dec 7, 2026（HowTo AI）",
+      "source_url": "https://howtoai.com/claude-exam-guides-update-december-7/",
+      "tags": [],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 6
     },
     {
       "id": 2749,
@@ -7238,6 +7275,17 @@
       "appearances": 5
     },
     {
+      "id": 2787,
+      "title": "`/code-review` のルールは REVIEW.md に書く",
+      "point": "`/code-review` は既定ブランチのルートと、変更のあるフォルダより上の階層にある REVIEW.md を読む（2.1.333〜2.1.334）。チーム共通のレビュー観点をリポジトリに置いておける。",
+      "source_title": "Veille Claude — semaine du 2026-12-07（GitHub Issue）",
+      "source_url": "https://github.com/Sylad/cadence/issues/79",
+      "tags": [],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 4
+    },
+    {
       "id": 2750,
       "title": "Glob はフォルダ付きパターンで探索範囲を絞ると速い",
       "point": "`src/**/*.ts` のようにフォルダを含むパターンは、そのフォルダ内だけを探索するようになり高速化。大きなリポジトリでは CLAUDE.md などで「検索対象のフォルダ」を明示しておくと効く。",
@@ -9304,6 +9352,17 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2786,
+      "title": "`--allowedTools` はカンマ区切りの1つの値で渡し、`claude update` で最新化する",
+      "point": "`--allowedTools \"Read,Edit,Write\"` のように1つの値で渡す。複数の値で渡すと 2.1.333 で起動に失敗する不具合があり、2.1.337 で修正済み。`claude update` のあと `claude --version` で版を確認する。",
+      "source_title": "What's New in Claude Code This Week（aiparabellum）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-nov-30-dec-6/",
+      "tags": [],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 3
     },
     {
       "id": 2761,
@@ -12628,6 +12687,59 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2780,
+      "title": "チャットで練ったアイデアから仕様を書かせ、それをコーディングエージェントに渡す",
+      "point": "まずチャットでアイデアを壁打ちし、会話から Claude に仕様（プロンプト）をまとめさせ、それを Claude Code に渡すという流れ。仕様を作る段階と実装の段階を分けることで、依頼の質が安定する。",
+      "source_title": "AIにより、探すより作る方が早くなってしまった（大西ブログ）",
+      "source_url": "https://onishi.hatenablog.com/entry/2026/12/07/001855",
+      "tags": [
+        "Claude Code",
+        "プロンプト",
+        "エージェント"
+      ],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 2
+    },
+    {
+      "id": 2781,
+      "title": "クラウド環境からデプロイするなら、ネットワーク許可と API トークンを設定しておく",
+      "point": "Claude Code のクラウド環境から Cloudflare にデプロイするには、環境のネットワーク許可に workers.dev と Cloudflare API を加え、Cloudflare の API トークンを用意する必要があった、という実例。",
+      "source_title": "AIにより、探すより作る方が早くなってしまった（大西ブログ）",
+      "source_url": "https://onishi.hatenablog.com/entry/2026/12/07/001855",
+      "tags": [
+        "Claude Code",
+        "API"
+      ],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 2
+    },
+    {
+      "id": 2783,
+      "title": "CI の `claude -p` は auto mode で確認できない操作があると exit 1 になる点に備える",
+      "point": "2.1.337 から、`claude -p` と SDK の実行は、auto mode が操作を確認できないと `is_error: true` で exit 1 になる。従来の動きに戻すには `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` を設定する（公式 changelog でも確認済み）。",
+      "source_title": "Veille Claude — semaine du 2026-12-07（GitHub Issue）",
+      "source_url": "https://github.com/Sylad/cadence/issues/79",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 2
+    },
+    {
+      "id": 2785,
+      "title": "中断を検知する `Interrupt` フックで、止めた理由を記録する",
+      "point": "2.1.335 で追加された `Interrupt` フックは `.claude/settings.json` に設定する。記事では入力をログに書くフックを試し、入力に `source`・`reason`・`via` が含まれることを確認している。",
+      "source_title": "What's New in Claude Code This Week（aiparabellum）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-nov-30-dec-6/",
+      "tags": [],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 2
     },
     {
       "id": 2759,
@@ -17100,6 +17212,21 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2779,
+      "title": "スマホからは `claude.ai/code?prompt=…` のディープリンクで Claude Code を起動する",
+      "point": "`https://claude.ai/code?prompt=<依頼文>&repositories=<リポジトリ>&environment=<環境>` の形式で、内容入りのセッションを開ける。筆者はモバイルで使い、ブラウザ版テトリスを約2分で作ってデプロイまで終えたと紹介。",
+      "source_title": "AIにより、探すより作る方が早くなってしまった（大西ブログ）",
+      "source_url": "https://onishi.hatenablog.com/entry/2026/12/07/001855",
+      "tags": [
+        "Claude Code",
+        "プロンプト",
+        "製品機能"
+      ],
+      "first_date": "2026-12-08",
+      "last_date": "2026-12-08",
+      "appearances": 1
     },
     {
       "id": 2772,
@@ -28922,6 +29049,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-08",
+      "highlights": [
+        "スマホから `claude.ai/code?prompt=...` のディープリンクで Claude Code セッションを即起動：チャットで固めた仕様をそのまま渡せば、外出先でも作ってデプロイまでできる（大西ブログ）。",
+        "CI で `claude -p` を使っているなら終了コードの変更を確認：2.1.337 から、auto mode が操作を確認できないときは exit 1（`is_error: true`）で終わる。"
+      ]
+    },
+    {
       "date": "2026-12-07",
       "highlights": [
         "AWS AI Factories で Claude を自社データセンター内に配置可能に：データを社外に出せない業務での Claude 利用の選択肢が広がった（週間まとめ記事で整理）。",
@@ -30623,5 +30757,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-07T08:00:05.733722"
+  "generated_at": "2026-12-08T08:00:05.738673"
 }
