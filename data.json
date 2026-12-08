@@ -1477,6 +1477,20 @@
       "appearances": 15
     },
     {
+      "id": 2792,
+      "title": "Code Modeは「MCP呼び出しが多い作業」でオン、単純なコード検索ではオフ",
+      "point": "環境変数 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`（セッション単位またはユーザー設定）で有効化。Claudeが短いJavaScriptでツール呼び出しを連結し、必要な結果だけを返す。筆者の単独テスト（Opus 5.5 / Pro）では、MCPを18回呼ぶ作業で約18%、27回で約30%のコスト減。一方、llama.cppのコード検索では約10%増えた。Windowsでは Git for Windows が必要。実験機能のため、更新のたびに測り直すこと。",
+      "source_title": "I switched on Claude Code's hidden experimental mode…（KhanList / XDA, 2026-12-08）",
+      "source_url": "https://khanlist.com/story/i-switched-on-claude-codes-hidden-experimental-mode-and-my-e82a3d78",
+      "tags": [
+        "モデル",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 14
+    },
+    {
       "id": 2727,
       "title": "ゲートウェイ設定は `claude gateway --config <file> --check config` で起動前に検証する",
       "point": "設定ファイルの誤りを、ゲートウェイを起動せずに確認できる。あわせて `pricing.overrides` に `cache_write_5m` / `cache_write_1h` / `long_prompt` が追加された（旧キーも利用可）。",
@@ -9354,6 +9368,28 @@
       "appearances": 4
     },
     {
+      "id": 2797,
+      "title": "WebFetchの30秒無応答打ち切りは `CLAUDE_CODE_WEBFETCH_SILENCE_MS=0` で無効化",
+      "point": "応答の遅いページを読ませたいときに使う。ただし無効化すると止まったサーバーで待ち続けるため、必要な場面に限る。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 3
+    },
+    {
+      "id": 2799,
+      "title": "`Interrupt` フックで「誰がターンを止めたか」を記録する",
+      "point": "人・別セッション・システムのどれが中断したかを取得できる。監査ログや中断後の後処理に使える。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 3
+    },
+    {
       "id": 2786,
       "title": "`--allowedTools` はカンマ区切りの1つの値で渡し、`claude update` で最新化する",
       "point": "`--allowedTools \"Read,Edit,Write\"` のように1つの値で渡す。複数の値で渡すと 2.1.333 で起動に失敗する不具合があり、2.1.337 で修正済み。`claude update` のあと `claude --version` で版を確認する。",
@@ -12687,6 +12723,31 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2800,
+      "title": "SendFeedbackの下書きは自分で送るまで届かない：止めるなら `feedbackDrafts: \"off\"`",
+      "point": "Claudeが作る不具合レポートは `~/.claude/feedback/drafts/` にローカル保存されるだけ。不要なら `/config` でオフ、1セッションだけなら `CLAUDE_CODE_SEND_FEEDBACK=0`。送信時は会話履歴（transcript）を添付するかを確認する。`DISABLE_TELEMETRY=1` は他機能に影響し得るため、こちらを優先するのが記事の推奨。",
+      "source_title": "Claude Code SendFeedback: Does Claude File Bug Reports on Its Own?（TurboAI, 2026-12-07）",
+      "source_url": "https://www.turboai.dev/blog/claude-code-sendfeedback-guide",
+      "tags": [],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 2
+    },
+    {
+      "id": 2801,
+      "title": "Team プランの Projects は本日12/9から既定オン",
+      "point": "対象のTeam組織では、オーナーが「Keep disabled」を選んでいなければ本日から有効になる。あわせて Sonnet 4.6 は12/8でモデル選択肢から外れ、API の Sonnet 4.5 は廃止済みのため Sonnet 5.5 への移行を確認する。",
+      "source_title": "Claude Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude",
+      "tags": [
+        "API",
+        "モデル"
+      ],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 2
     },
     {
       "id": 2780,
@@ -17212,6 +17273,76 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2793,
+      "title": "Claude Code 2.1.339：Bedrock/Vertex/Foundryの `/model` に Haiku 5.5 が追加",
+      "point": "クラウドプロバイダー経由で使っている場合、`/model` から Haiku 5.5 を選べるようになった。分類・要約・サブエージェントなど大量処理の低コスト化に。利用中のプラットフォームで表示されるか確認する。",
+      "source_title": "Claude Code Changelog（gradually.ai, v2.1.339 = 2026-12-07）",
+      "source_url": "https://www.gradually.ai/en/changelogs/claude-code/",
+      "tags": [
+        "Claude Code",
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 1
+    },
+    {
+      "id": 2794,
+      "title": "権限プロンプトは未送信メッセージがあると待つ：送信・クリア・Ctrl+S（スタッシュ）してから応答",
+      "point": "2.1.339から、入力欄に書きかけのメッセージがある間は権限確認が待機する。「止まって見える」ときは入力欄を確認する。",
+      "source_title": "Claude Code Changelog（gradually.ai）",
+      "source_url": "https://www.gradually.ai/en/changelogs/claude-code/",
+      "tags": [
+        "プロンプト"
+      ],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 1
+    },
+    {
+      "id": 2795,
+      "title": "数値の環境変数の書式を見直す（`64k` は64000、`60s` は無視）",
+      "point": "2.1.339で数値環境変数の解釈が変わった。単位付きで書いている既存設定（タイムアウト等）が意図どおりか確認する。あわせて、Remote Controlは起動時に端末で確認するようになり、以前オフにした設定を戻すには `disableRemoteControl: true` を削除する。",
+      "source_title": "Claude Code Changelog（gradually.ai）",
+      "source_url": "https://www.gradually.ai/en/changelogs/claude-code/",
+      "tags": [
+        "製品機能"
+      ],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 1
+    },
+    {
+      "id": 2796,
+      "title": "長いバックグラウンドコマンドが切られるなら `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` を設定",
+      "point": "2.1.336（Releasebot上の更新 12/8）。Agent SDK やクラウドセッションで長時間のビルド・テストが途中で打ち切られる場合に指定する。APIキー併用のチームでは `forceLoginOrgUUID` の代わりに `allowedAdminConsoleOrgUUIDs` を使う、という変更も同版に含まれる。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "API",
+        "エージェント",
+        "新機能"
+      ],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 1
+    },
+    {
+      "id": 2798,
+      "title": "`/mcp enable all` / `/mcp disable all` で全MCPサーバーを一括切替",
+      "point": "2.1.335（Releasebot上の更新 12/7）。トークン節約のために一旦すべて止め、必要なものだけ戻す運用がしやすくなった。`claude mcp add --web` でリモートMCPサーバーを claude.ai コネクタとして追加することも可能（有料プラン）。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "新機能",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-09",
+      "appearances": 1
     },
     {
       "id": 2779,
@@ -29049,6 +29180,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-09",
+      "highlights": [
+        "Claude Codeの実験的「Code Mode」の実測レビュー（XDA, 12/8）：MCPを多く呼ぶ作業では最大約30%コスト減、単純なコード検索では逆に約10%増。使いどころを選ぶのが鍵。",
+        "Team プランの Projects が本日（12/9）から既定でオン：止めたい組織は「Keep disabled」の選択が必要。"
+      ]
+    },
+    {
       "date": "2026-12-08",
       "highlights": [
         "スマホから `claude.ai/code?prompt=...` のディープリンクで Claude Code セッションを即起動：チャットで固めた仕様をそのまま渡せば、外出先でも作ってデプロイまでできる（大西ブログ）。",
@@ -30757,5 +30895,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-08T08:00:05.738673"
+  "generated_at": "2026-12-09T08:00:04.979750"
 }
