@@ -5811,6 +5811,33 @@
       "appearances": 6
     },
     {
+      "id": 2806,
+      "title": "管理者は `lockedEffortLevel` で組織のeffortレベルを固定できる",
+      "point": "v2.1.340で管理設定に追加。`maxEffortLevel`・`forceLoginMethod` のタイプミスは無視されず警告が出るようになったので、警告が出たら設定を修正。Team/Enterpriseのログイン切れで自動化が止まりやすくなった点にも備え、再ログイン手順を用意しておく。",
+      "source_title": "Claude Code Changelog（gradually.ai, v2.1.340 = 2026-12-08）",
+      "source_url": "https://www.gradually.ai/en/changelogs/claude-code/",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 5
+    },
+    {
+      "id": 2809,
+      "title": "新Projects（ベータ）は「毎月の定型業務1つ」で1週間試す",
+      "point": "12/9からTeamの対象組織で既定オン（Enterpriseはオーナーが有効化するまでオフ）。コーディネーターのチャットが作業を並列スレッドに分割し、スレッドはプロジェクトの指示とメモリを引き継ぐ。単発チャットより利用枠を速く消費するので、月次レポート等1件で使用量を測ってから広げる。既存プロジェクトは「classic」として残り、移行は作成者のみ可能。ZDR・CMEK・Bedrock等では使えない。",
+      "source_title": "Claude projects now in beta for Team and Enterprise（Hello AI）",
+      "source_url": "https://hello-ai.eu/en/claude-projects-team-enterprise-december-9/",
+      "tags": [
+        "新機能",
+        "生産性"
+      ],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 5
+    },
+    {
       "id": 2760,
       "title": "入れる前に `plugin details` / `plugin validate` で中身を確認する",
       "point": "`claude --plugin-dir ./<dir> plugin details <name>` で構成要素を一覧し、`claude plugin validate ./<dir>` でフックなどを確認。特に `hooks/hooks.json`・`.mcp.json`・`bin/` は実行されるものなので目を通す。業務PCでは組織がブロックしたプラグインは設定オプション自体が出なくなった。",
@@ -7287,6 +7314,17 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2813,
+      "title": "ステータスラインの使用率は「Auto-compact window」基準に変わった",
+      "point": "2.1.336で `used_percentage` / `remaining_percentage` が自動圧縮の窓に対する割合になった。自作ステータスラインのしきい値表示を見直す。窓の大きさは `/config` の「Auto-compact window」行で確認・変更できる（2.1.334）。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 4
     },
     {
       "id": 2787,
@@ -9366,6 +9404,19 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2811,
+      "title": "`/plugin install` に git アドレスを直接渡す",
+      "point": "2.1.337で `git@`・`https://`・`owner/repo` 形式を受け付ける。マーケットプレイス登録なしに社内リポジトリのプラグインを試せる。配布側は `claude plugin validate --strict` で `bin/` 内ファイルの警告を事前に潰しておく。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 3
     },
     {
       "id": 2797,
@@ -12723,6 +12774,60 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2808,
+      "title": "暗号「破り」の研究はClaudeでは不可に：実装の修正・強化は引き続き可能",
+      "point": "12/9のUsage Policy更新で、広く使われる暗号（耐量子暗号含む）を破る新手法の開発がOpus 5.5 / Fable 5.2 / Mythos 5.2で制限された。暗号の組み込み、暗号コードのバグ発見、古い暗号スイートの置換、弱い乱数シードの修正などは対象外。影響はOpusセッションの10万件中6件未満とされる。誤ってブロックされたらClaude Codeで `/feedback` を使って報告する。",
+      "source_title": "Anthropic Expands Claude AI Cyber Safeguards（GBHackers, 2026-12-09）",
+      "source_url": "https://gbhackers.com/anthropic-expands-claude-ai-cyber-safeguards/",
+      "tags": [
+        "Claude Code",
+        "モデル"
+      ],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 2
+    },
+    {
+      "id": 2810,
+      "title": "長いスキルは「Run in background」で裏で走らせる",
+      "point": "Claude Code 2.1.337（Releasebot更新 12/9）で、Desktop・クラウド・Remote Control セッションでスキルをバックグラウンド実行できる。会話内に留めたいスキルはフロントマターに `background: false` を書く。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "Claude Code",
+        "新機能",
+        "製品機能"
+      ],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 2
+    },
+    {
+      "id": 2812,
+      "title": "`/model` の一覧が25件超なら検索ボックスでモデル名・IDを絞り込む",
+      "point": "2.1.334（Releasebot更新 12/9）。プロバイダー経由で多数のモデルが並ぶ環境で便利。退役モデルは使用中のもの以外一覧から消える（2.1.336）。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "モデル",
+        "新機能"
+      ],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 2
+    },
+    {
+      "id": 2814,
+      "title": "`/code-review` はフォルダ単位の REVIEW.md にも従う",
+      "point": "2.1.334。モノレポではパッケージごとに REVIEW.md を置き、領域別のレビュー観点（安全規格、命名規則など）を書き分けられる。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 2
     },
     {
       "id": 2800,
@@ -17273,6 +17378,32 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2805,
+      "title": "accept editsで無人実行するなら `mv` の許可ルールを狭く追加する",
+      "point": "v2.1.340（12/8）から accept edits モードでも `mv` の前に確認が入る。ヘッドレス・バックグラウンド・スケジュール実行は止まるため、`permissions.allow` に `Bash(mv ./output/*)` のように移動先を絞ったルールを追加する。`Bash(mv *)` は範囲が広すぎるので注意。",
+      "source_title": "Claude Code v2.1.340 — mvは確認制に（Claude Media, 2026-12-08）",
+      "source_url": "https://claude-media.com/articles/claude-code-v2-1-340",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 1
+    },
+    {
+      "id": 2807,
+      "title": "Claude Desktopの一部設定（`chatTabEnabled` など）は12/17に受け付け終了",
+      "point": "記事によれば12月17日以降は無効になる。管理配布している設定ファイルに該当キーがないか事前に確認する（公式原文は未確認）。あわせて、Windowsではバックスラッシュの扱いがGit Bash準拠になったため、`\\\\` を含むスキルやコマンドの動作を再確認。",
+      "source_title": "Claude Code v2.1.340 解説（Claude Media, 2026-12-08）",
+      "source_url": "https://claude-media.com/articles/claude-code-v2-1-340",
+      "tags": [
+        "製品機能"
+      ],
+      "first_date": "2026-12-10",
+      "last_date": "2026-12-10",
+      "appearances": 1
     },
     {
       "id": 2793,
@@ -29180,6 +29311,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-10",
+      "highlights": [
+        "Claude Code v2.1.340：accept editsモードで `mv` が毎回確認制に。無人・スケジュール実行は許可ルール（例 `Bash(mv ./output/*)`）を足さないと止まる。",
+        "Anthropicが暗号破りの新手法開発への利用を禁止（12/9）。実装のバグ修正や暗号スイート更新は引き続きOK。誤ブロックはClaude Codeの `/feedback` で報告。"
+      ]
+    },
+    {
       "date": "2026-12-09",
       "highlights": [
         "Claude Codeの実験的「Code Mode」の実測レビュー（XDA, 12/8）：MCPを多く呼ぶ作業では最大約30%コスト減、単純なコード検索では逆に約10%増。使いどころを選ぶのが鍵。",
@@ -30895,5 +31033,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-09T08:00:04.979750"
+  "generated_at": "2026-12-10T08:00:06.819443"
 }
