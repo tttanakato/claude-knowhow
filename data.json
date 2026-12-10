@@ -1,6 +1,17 @@
 {
   "tips": [
     {
+      "id": 2823,
+      "title": "出力が浅いときは指示を足す前にeffortを上げ、実際の時間・トークン上限を伝える",
+      "point": "同じ記事の推奨。作業が浅いと感じたら、まずeffortを上げる。時間やトークンの上限は隠さずに伝え、「早く終える」か「使える分を使う」かを明示する。少なすぎる上限（例：12件に6,000トークン）は解決率を大きく下げた。無人実行では、ファイルがない・認証が切れたなどの問題を報告する手段を渡しておく。",
+      "source_title": "Unhobbling agent harnesses（claude.dev Blog, 2026-12-08）",
+      "source_url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "tags": [],
+      "first_date": "2026-12-11",
+      "last_date": "2026-12-11",
+      "appearances": 61
+    },
+    {
       "id": 2101,
       "title": "サブエージェントは「コンテキスト隔離」の道具として使う",
       "point": "無関係な詳細（検索結果、ファイル内容、中間推論）で文脈が埋まるとモデルの注意が散り品質が落ちる。30ファイルをメインスレッドに読み込む代わりに「loadUserを呼ぶ箇所を全て探して要約せよ」とサブエージェントに委譲すれば、重い読み込みは別コンテキストで行われ、戻るのは短い要約だけ。汎用の「QA」「バックエンド担当」より機能別に絞った方がツール選択も文脈も締まる。ただしトークン消費は単一スレッドの約7倍になる点に注意。",
@@ -2219,6 +2230,22 @@
       "first_date": "2026-05-04",
       "last_date": "2026-05-04",
       "appearances": 11
+    },
+    {
+      "id": 2822,
+      "title": "「ダブルチェックして」「IMPORTANT/MUST」は消し、`/doctor prompt-audit` で棚卸しする",
+      "point": "Anthropicの Lance Martin 氏のブログ（12/8公開、12/10のAIニュースで話題）。記事内のサンプル評価では、確認の儀式で約23%、全ステップのレビュアーで約89%、強調語で約11%コストが増え、正答率は上がらなかった。Claude Codeはシステムプロンプトの80%超を削っても評価が下がらなかったという。残すルールには「いつ・なぜ適用するか」を書く。CLAUDE.mdやスキルは `/doctor prompt-audit`、自作ハーネスは `/claude-api prompt-audit` と `harness-audit` で点検できる。",
+      "source_title": "Unhobbling agent harnesses（claude.dev Blog, 2026-12-08）",
+      "source_url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "tags": [
+        "CLAUDE.md",
+        "Claude Code",
+        "API",
+        "プロンプト"
+      ],
+      "first_date": "2026-12-11",
+      "last_date": "2026-12-11",
+      "appearances": 10
     },
     {
       "id": 2782,
@@ -5809,6 +5836,33 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2818,
+      "title": "sandboxでaws・sshを使うなら `sandbox.filesystem.allowRead` で必要なパスだけ許可する",
+      "point": "v2.1.341（12/9公開）から、sandbox内のコマンドは保存済みのSSH・AWS・gcloudなどのログイン情報を既定で読めない。必要なものだけ `sandbox.filesystem.allowRead` に `~/.aws` のように追加する。全部読ませる `sandbox.credentials.preset: \"none\"` は範囲が広すぎるので最後の手段にする。Desktopの管理者は managed settings に `\"parentSettingsBehavior\": \"merge\"` があるかも確認する。",
+      "source_title": "Claude Code v2.1.341 の主要アップデート（DevelopersIO, 2026-12-10）",
+      "source_url": "https://dev.classmethod.jp/articles/20261210-cc-updates-v2-1-341/",
+      "tags": [
+        "製品機能"
+      ],
+      "first_date": "2026-12-11",
+      "last_date": "2026-12-11",
+      "appearances": 5
+    },
+    {
+      "id": 2825,
+      "title": "同僚のアーティファクトはExploreで探し「Make your own」で自分用に直す",
+      "point": "12/9にベータ開始（Web・Desktop、モバイル不可）。claude.ai/explore で社内共有のダッシュボードや計算ツールを探し、「Make your own」で非公開コピーを作ってClaudeに変更点を伝える。コピーに元の保存データは含まれない。自分の作品を載せたくなければ共有時の「Show on Explore」をオフにする。Teamは既定オン、Enterpriseはオーナーが有効化するまでオフ。公開ページはEU・英国では使えない。",
+      "source_title": "Claude Explore: what it shows and who can see your artifacts（Stacktree）",
+      "source_url": "https://stacktr.ee/blog/what-is-claude-explore",
+      "tags": [
+        "新機能",
+        "製品機能"
+      ],
+      "first_date": "2026-12-11",
+      "last_date": "2026-12-11",
+      "appearances": 5
     },
     {
       "id": 2806,
@@ -12776,6 +12830,19 @@
       "appearances": 3
     },
     {
+      "id": 2820,
+      "title": "Windowsでバックスラッシュを二重化するPreToolUseフックは削除する",
+      "point": "2.1.340以降はこのフックが不要になった。v2.1.341ではBashがその大半を拒否し、`rm` が別のファイルを消す原因にもなりうる。あわせて、スクリプトでダイアログの大文字の文言を検索している場合は、大文字小文字を区別しない検索に直す。",
+      "source_title": "Claude Code v2.1.341の破壊的変更まとめと対応方法（Qiita, 2026-12-10）",
+      "source_url": "https://qiita.com/picnic/items/35f36de70833a17d4223",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-11",
+      "last_date": "2026-12-11",
+      "appearances": 2
+    },
+    {
       "id": 2808,
       "title": "暗号「破り」の研究はClaudeでは不可に：実装の修正・強化は引き続き可能",
       "point": "12/9のUsage Policy更新で、広く使われる暗号（耐量子暗号含む）を破る新手法の開発がOpus 5.5 / Fable 5.2 / Mythos 5.2で制限された。暗号の組み込み、暗号コードのバグ発見、古い暗号スイートの置換、弱い乱数シードの修正などは対象外。影響はOpusセッションの10万件中6件未満とされる。誤ってブロックされたらClaude Codeで `/feedback` を使って報告する。",
@@ -17378,6 +17445,47 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2819,
+      "title": "`claude -p` で別アカウントのセッションを再開するジョブは `--allow-account-switch` を明示する",
+      "point": "v2.1.341から、`claude -p` は別のアカウントやAPIキーで始めたセッションを続ける前に止まる（段階的に展開中のため、環境によって動作が違う場合あり）。意図した切り替えだけ `--allow-account-switch` を付けるか、環境変数 `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` で許可する。複数キーを順番に使うCIは要確認。",
+      "source_title": "Claude Code v2.1.341の破壊的変更まとめと対応方法（Qiita, 2026-12-10）",
+      "source_url": "https://qiita.com/picnic/items/35f36de70833a17d4223",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-12-11",
+      "last_date": "2026-12-11",
+      "appearances": 1
+    },
+    {
+      "id": 2821,
+      "title": "短命トークンが必要な社内ゲートウェイには `customHeadersHelper` を使う",
+      "point": "v2.1.341で追加。指定したコマンドの出力が、モデルへのリクエストのHTTPヘッダーとして付く。ユーザー設定と managed settings のどちらにも書ける。あわせて `\"defaultMode\": \"default\"` なのにauto modeで始まる不具合も直ったので、手動承認のつもりだった環境は挙動を再確認する。",
+      "source_title": "Claude Code v2.1.341 adds customHeadersHelper（AI Agent News）",
+      "source_url": "https://aiagentnews.io/stories/claude-code-v2-1-341-adds-customheadershelper-and-changes-sandbox-credential",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-11",
+      "last_date": "2026-12-11",
+      "appearances": 1
+    },
+    {
+      "id": 2824,
+      "title": "数分かかるツールはasync toolsにして、Claudeを待たせない",
+      "point": "12/9にMessages APIで提供開始（Managed Agentsはベータ）。遅いツール呼び出しに `status: \"running\"` の tool_result をすぐ返し、`wait` ツールを宣言しておき、完了後に同じ `tool_use_id` で本当の結果を送る。テストスイートやデータ取り込みなど分単位の処理向けで、数秒で終わるツールは通常の結果のほうが単純で安い。遅れて届いた結果も信頼できない入力として扱う。",
+      "source_title": "Claude's async tools keep Claude talking while a slow tool runs（Sulat, 2026-12-10）",
+      "source_url": "https://news.sulat.com/2026/12/10/claude-async-tools/",
+      "tags": [
+        "API",
+        "エージェント",
+        "新機能"
+      ],
+      "first_date": "2026-12-11",
+      "last_date": "2026-12-11",
+      "appearances": 1
     },
     {
       "id": 2805,
@@ -29311,6 +29419,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-11",
+      "highlights": [
+        "Claude Code v2.1.341：sandbox内のコマンドが `~/.ssh` や `~/.aws` などの保存済みログイン情報を既定で読めなくなった。sandbox内で aws・git(ssh) を使う自動化は、アップデート前に `sandbox.filesystem.allowRead` の追加が必要。",
+        "Anthropic公式「古いプロンプトのルールは消す」：「ダブルチェックして」や IMPORTANT/MUST の強調は、新しいモデルではコストが増えるだけになりやすい。`/doctor prompt-audit` で棚卸しできる。"
+      ]
+    },
+    {
       "date": "2026-12-10",
       "highlights": [
         "Claude Code v2.1.340：accept editsモードで `mv` が毎回確認制に。無人・スケジュール実行は許可ルール（例 `Bash(mv ./output/*)`）を足さないと止まる。",
@@ -31033,5 +31148,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-10T08:00:06.819443"
+  "generated_at": "2026-12-11T08:00:05.893565"
 }
