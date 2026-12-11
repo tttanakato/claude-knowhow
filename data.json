@@ -3920,6 +3920,20 @@
       "appearances": 8
     },
     {
+      "id": 2829,
+      "title": "auto mode の自動承認をフックや sandbox 設定に頼っているなら、許可ルールに移す",
+      "point": "v2.1.345 から、auto mode ではスキル・コマンド・エージェントに書いたフックの承認が無視される（設定ファイルとプラグインのフックは引き続き有効）。sandbox 内の Bash も他のコマンドと同じくチェックされ、`sandbox.autoAllowBashIfSandboxed` では承認されなくなった。自動で通したい操作は settings の許可ルールに書き直す。",
+      "source_title": "Claude Code v2.1.345 の主要アップデート（DevelopersIO, 2026-12-11）",
+      "source_url": "https://dev.classmethod.jp/articles/20261211-cc-updates-v2-1-345/",
+      "tags": [
+        "エージェント",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-12",
+      "last_date": "2026-12-12",
+      "appearances": 7
+    },
+    {
       "id": 2784,
       "title": "プラグインは `/plugin install owner/repo` でターミナルから直接入れる",
       "point": "2.1.337 から、`owner/repo` や https・`git@` 形式のアドレスを指定してプラグインを入れられる。記事は信頼できるリポジトリだけを入れるよう注意している。",
@@ -9460,6 +9474,36 @@
       "appearances": 4
     },
     {
+      "id": 2830,
+      "title": "失敗・停止したワークフローは `/workflows` で `p` を押して途中から再開する",
+      "point": "v2.1.345 で追加。完了済みのエージェントは再実行されないので、長い並列処理が途中で落ちても最初からやり直さずに済む。あわせて `/release-notes` は `/changelog` に改名（旧名も使える）。",
+      "source_title": "Claude Code v2.1.345 の主要アップデート（DevelopersIO, 2026-12-11）",
+      "source_url": "https://dev.classmethod.jp/articles/20261211-cc-updates-v2-1-345/",
+      "tags": [
+        "エージェント",
+        "新機能",
+        "生産性"
+      ],
+      "first_date": "2026-12-12",
+      "last_date": "2026-12-12",
+      "appearances": 3
+    },
+    {
+      "id": 2831,
+      "title": "`--system-prompt` の挙動変更に注意し、置き換えたいときは `--system-prompt-file` を使う",
+      "point": "DevelopersIO の記事によると、v2.1.345 で `--system-prompt` はテキストを追加する挙動になり、置き換えるには `--system-prompt-file ./prompt.txt` を使う。`claude -p` のスクリプトでシステムプロンプトを丸ごと差し替えていた場合は確認が必要（公式CHANGELOG原文での細かい条件までは未確認）。",
+      "source_title": "Claude Code v2.1.345 の主要アップデート（DevelopersIO, 2026-12-11）",
+      "source_url": "https://dev.classmethod.jp/articles/20261211-cc-updates-v2-1-345/",
+      "tags": [
+        "Claude Code",
+        "プロンプト",
+        "自動化"
+      ],
+      "first_date": "2026-12-12",
+      "last_date": "2026-12-12",
+      "appearances": 3
+    },
+    {
       "id": 2811,
       "title": "`/plugin install` に git アドレスを直接渡す",
       "point": "2.1.337で `git@`・`https://`・`owner/repo` 形式を受け付ける。マーケットプレイス登録なしに社内リポジトリのプラグインを試せる。配布側は `claude plugin validate --strict` で `bin/` 内ファイルの警告を事前に潰しておく。",
@@ -12828,6 +12872,31 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2833,
+      "title": "Duet には低リスクな操作だけ「常設ルール」で許可し、承認の手間を減らす",
+      "point": "正式版の Duet は、メール・カレンダー・文書作業で確認を求める回数が約3分の1減り、判断ごとに推奨も添える。「この Slack チャンネルへの投稿は確認不要」のような常設ルールを設定でき、支払いや削除などは引き続き確認される。最初は1つのタスクと1つのルールから始め、Tasks タブで進み具合を見るのが公式の勧め。",
+      "source_title": "Work has a new rhythm with Claude Duet（Anthropic, 2026-12-10）",
+      "source_url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "tags": [],
+      "first_date": "2026-12-12",
+      "last_date": "2026-12-12",
+      "appearances": 2
+    },
+    {
+      "id": 2835,
+      "title": "Duet の朝のまとめと定期チェックは週の上限を使うので、要らなければ切る。Team オーナーは 12/17 までに方針を決める",
+      "point": "Duet に追加料金はなく、Claude・Claude Code と同じ上限を使う。朝のまとめと定期チェックは週の上限に数えられる（5時間の上限には数えない）。上限に達するとまとめとチェックは止まる。Team は 12/17 に自動で有効になるため、止めるなら Organization settings > Products > Claude Duet で「Keep disabled」を選ぶ（OpenTools のまとめによる。Anthropic 原文との照合はしていない）。",
+      "source_title": "Claude Duet is out of research preview（OpenTools, 2026-12-10）",
+      "source_url": "https://opentools.ai/news/claude-duet-out-of-research-preview-no-waitlist-availability-limits-guide",
+      "tags": [
+        "Claude Code",
+        "API"
+      ],
+      "first_date": "2026-12-12",
+      "last_date": "2026-12-12",
+      "appearances": 2
     },
     {
       "id": 2820,
@@ -17445,6 +17514,43 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2832,
+      "title": "管理者は更新前に `claude doctor` で managed の sandbox 設定を点検する",
+      "point": "v2.1.345 から、無効な値を含む managed `sandbox` 設定は無視されず、コマンド制限や起動停止の原因になりうる。Workforce Identity（Vertex AI）でサインインさせる場合は、`/gateway-sign-in/callback` で終わるリダイレクト先をIDプロバイダーに先に登録する。TLSプロキシ環境では `GIT_SSL_NO_VERIFY` ではなく `GIT_SSL_CAINFO` でCA証明書を指定する。",
+      "source_title": "Claude Code v2.1.345 の主要アップデート（DevelopersIO, 2026-12-11）",
+      "source_url": "https://dev.classmethod.jp/articles/20261211-cc-updates-v2-1-345/",
+      "tags": [],
+      "first_date": "2026-12-12",
+      "last_date": "2026-12-12",
+      "appearances": 1
+    },
+    {
+      "id": 2834,
+      "title": "Duet から Claude Code のセッションを始め、メインチャットから指示を送る",
+      "point": "Duet のサイドバー「セッション」→「Claude Code のセッションを開始」→場所に「クラウド」を選び、リポジトリを指定して開始する。以後はメインチャットで「〇〇のセッションに…と伝えて」と頼む。公式は毎回の許可カードは不要としているが、DevelopersIO の検証では初回に確認カードが出た。セッションの入力欄から同じ依頼を送ると Claude Code が自分宛てと判断して転送しない点にも注意。",
+      "source_title": "Claude Code v2.1.345 の主要アップデート（DevelopersIO, 2026-12-11）",
+      "source_url": "https://dev.classmethod.jp/articles/20261211-cc-updates-v2-1-345/",
+      "tags": [
+        "Claude Code"
+      ],
+      "first_date": "2026-12-12",
+      "last_date": "2026-12-12",
+      "appearances": 1
+    },
+    {
+      "id": 2836,
+      "title": "別のメールアドレス宛てのアーティファクト招待も、普段のアカウントで受け取れる",
+      "point": "12/10 のアップデートで、Claude で使っていないアドレスに届いたアーティファクトの招待を、既存の Claude アカウントで受けられるようになった。社用・私用でアドレスが分かれていても、アカウントを作り直す必要はない。",
+      "source_title": "Releasebot: Claude Updates（2026-12-10）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-12",
+      "last_date": "2026-12-12",
+      "appearances": 1
     },
     {
       "id": 2819,
@@ -29419,6 +29525,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-12",
+      "highlights": [
+        "Claude Code v2.1.345：auto mode でスキル・コマンド・エージェントのフックによる承認が無視され、sandbox 内の Bash も自動承認されなくなった。auto mode の自動化がフックや `sandbox.autoAllowBashIfSandboxed` 頼みなら、更新前に許可ルールを見直す。",
+        "Claude Duet がリサーチプレビュー終了（12/10）：Pro・Max・Ultra・Team で待ちなしに使える（EEA・英国・スイスを除く）。Team は 12/17 に自動で有効になるので、止めたいオーナーはそれまでに設定が必要。"
+      ]
+    },
+    {
       "date": "2026-12-11",
       "highlights": [
         "Claude Code v2.1.341：sandbox内のコマンドが `~/.ssh` や `~/.aws` などの保存済みログイン情報を既定で読めなくなった。sandbox内で aws・git(ssh) を使う自動化は、アップデート前に `sandbox.filesystem.allowRead` の追加が必要。",
@@ -31148,5 +31261,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-11T08:00:05.893565"
+  "generated_at": "2026-12-12T08:00:05.832417"
 }
