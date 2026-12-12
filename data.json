@@ -7384,6 +7384,53 @@
       "appearances": 5
     },
     {
+      "id": 2840,
+      "title": "Dispatch のメモリとチャットは、使っていたPCの Claude Desktop から30日以内に保存する",
+      "point": "保存するには、Dispatch を使っていたPCで同じアカウントにサインインします。「Settings > Desktop app」に出る「Dispatch is going away」カードで「Copy to project」または「Download files」を選びます。Pro・Max・Ultra はプライベートプロジェクトにコピーでき、Team・Enterprise・Free は zip のダウンロードだけです。HIPAA 構成の組織はどちらも使えません。PC上の Dispatch の定期タスクは止まりますが、クラウドに移したものは動き続けます。設定し直す前に重複していないか確認してください。今後スマホから作業するなら、クラウドの Cowork か Projects（ベータ）を使います。Claude Code の Remote Control には影響ありません。",
+      "source_title": "Dispatch in Claude Cowork is now retired（Claude 変更履歴, 2026-12-11）",
+      "source_url": "https://claude.com/changelog/dispatch-is-now-retired",
+      "tags": [
+        "Claude Code",
+        "新機能",
+        "製品機能"
+      ],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 4
+    },
+    {
+      "id": 2843,
+      "title": "OpenTelemetry の error 集計を見直し、`OTEL_LOG_SYSTEM_PROMPTS` は機密を確かめてから有効にする",
+      "point": "スパンに `error.type`・リクエスト設定・ツール名が加わり、失敗したターンのステータスが error になりました。error の件数でアラートを出している場合は、件数が変わる可能性があります。新しい `OTEL_LOG_SYSTEM_PROMPTS`（既定はオフ）を有効にすると、追加したシステムプロンプトが `claude_code.llm_request` スパンの `gen_ai.system_instructions` に記録されます（DevelopersIO が実機で確認）。どの指示で動いたかを追えるようになる一方、プロンプトに秘密が含まれていると、それもトレースに残ります。",
+      "source_title": "Claude Code v2.1.346 の主要アップデート（DevelopersIO）",
+      "source_url": "https://dev.classmethod.jp/articles/20261212-cc-updates-v2-1-346/",
+      "tags": [
+        "Claude Code",
+        "プロンプト"
+      ],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 4
+    },
+    {
+      "id": 2845,
+      "title": "10分を超えるコマンドや、大きな CLAUDE.md で途中で止まっていた作業を v2.1.346 で試し直す",
+      "point": "`claude -p`・Agent SDK・クラウドセッションで、10分を超える timeout を指定したコマンドが早く止まる問題が直りました。大きな CLAUDE.md を書き換えた後の長い会話で「Prompt is too long」が出る問題も直りました。ほかに、`claude agents` でバックグラウンドセッションを消すと、別のセッションが使う worktree まで未コミットの変更ごと消える問題も直っています。worktree を並列で使っているなら、早めに更新する理由になります。",
+      "source_title": "Claude Code v2.1.346 速報（Qiita, 2026-12-12）",
+      "source_url": "https://qiita.com/Sidejob/items/93b0ae78637fdd32cd94",
+      "tags": [
+        "CLAUDE.md",
+        "Claude Code",
+        "API",
+        "プロンプト",
+        "エージェント",
+        "生産性"
+      ],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 4
+    },
+    {
       "id": 2813,
       "title": "ステータスラインの使用率は「Auto-compact window」基準に変わった",
       "point": "2.1.336で `used_percentage` / `remaining_percentage` が自動圧縮の窓に対する割合になった。自作ステータスラインのしきい値表示を見直す。窓の大きさは `/config` の「Auto-compact window」行で確認・変更できる（2.1.334）。",
@@ -9472,6 +9519,19 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2841,
+      "title": "CI の `claude -p` は、v2.1.346 から終了コード1を失敗として扱うようにする",
+      "point": "出力形式が text か JSON のとき、スキルやカスタムコマンドがプロンプトを組み立てられないと（シェルコマンドが失敗した場合など）、終了コードが0から1に変わりました。`if ! result=$(claude -p ...)` のように終了コードで判定し、失敗したら出力を残して止める書き方が勧められています。",
+      "source_title": "Claude Code v2.1.346の破壊的変更まとめ（Qiita, 2026-12-12）",
+      "source_url": "https://qiita.com/picnic/items/2c7b5d0ef4bd54324475",
+      "tags": [
+        "プロンプト"
+      ],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 3
     },
     {
       "id": 2830,
@@ -12872,6 +12932,20 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2847,
+      "title": "Bedrock の Claude Managed Agents（プレビュー）は、まずコンソールのガイド付き作成で試す",
+      "point": "Amazon Bedrock コンソールで「Agent solutions > Claude Managed Agents」を開き、「Create agent and session」を選ぶと、コードを書かずにエージェントとセッションを作れます。その前に、エージェント用の IAM ロール（`ManagedAgentsExecutionRole: enabled` タグが必要）と、同じリージョンのプライベート ECR に置いたツールランナーのイメージを用意しておきます。認証は AWS 署名（SigV4）で、Anthropic の API キーは要りません。プレビュー中は API や IAM アクション名が変わる可能性があります。",
+      "source_title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)（AWS ブログ, 2026-12-11）",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+      "tags": [
+        "API",
+        "エージェント"
+      ],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 2
     },
     {
       "id": 2833,
@@ -17514,6 +17588,62 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2842,
+      "title": "サンドボックスで Claude Code 本体が読み取り専用になったので、`npm ci` などはサンドボックスの外で実行する",
+      "point": "macOS と Linux では、プロジェクトの依存に Claude Code や Agent SDK が入っていると、サンドボックスの中からは更新できません。Linux では、`PATH` 上に独自の `bwrap`・`socat` があってもシステム標準のものが使われるようになりました（CHANGELOG に breaking と明記）。独自のものを使い続けるには、管理設定の `sandbox.bwrapPath`・`sandbox.socatPath` で指定します。",
+      "source_title": "Claude Code v2.1.346 の主要アップデート（DevelopersIO）",
+      "source_url": "https://dev.classmethod.jp/articles/20261212-cc-updates-v2-1-346/",
+      "tags": [
+        "Claude Code",
+        "API",
+        "エージェント"
+      ],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 1
+    },
+    {
+      "id": 2844,
+      "title": "`claude mcp get` の出力からトークンを読み取るのをやめ、シークレットは環境変数で渡す",
+      "point": "`Authorization` などのヘッダー値と環境変数の値が `[REDACTED]` と表示されるようになりました。出力をパースして値を取り出していたスクリプトは動かなくなります。CI ではシークレット管理機能から環境変数で直接渡すように変えます。",
+      "source_title": "Claude Code v2.1.346の破壊的変更まとめ（Qiita）",
+      "source_url": "https://qiita.com/picnic/items/2c7b5d0ef4bd54324475",
+      "tags": [
+        "自動化",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 1
+    },
+    {
+      "id": 2846,
+      "title": "macOS のサンドボックスで git clone させたいときは `sandbox.allowNewRepositories` を有効にする",
+      "point": "有効にすると、サンドボックス内のコマンドがプロジェクトの中で git リポジトリを clone・作成できます。サンドボックスを有効にしたまま、リポジトリ操作も Claude に任せたい場合に使います。動作を確かめた記事はまだ見つかっていません。",
+      "source_title": "CCログ超訳 v2.1.346",
+      "source_url": "https://claude-code-log.com/",
+      "tags": [],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 1
+    },
+    {
+      "id": 2848,
+      "title": "Claude のステータスページの稼働率は「成功したリクエストの割合」で見るようになった",
+      "point": "12/11 から、ステータスページの稼働率は成功したリクエストの割合で計算され、API のモデルクラスごと、claude.ai、Claude Code に分けて表示されます。障害が起きたときは、自分が使っている面の数値を見ると影響を判断しやすくなります（Releasebot の要約によるもので、Anthropic の原文とは照らし合わせていません）。",
+      "source_title": "Releasebot：Claude Updates（2026-12-11）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude",
+      "tags": [
+        "Claude Code",
+        "API",
+        "モデル",
+        "新機能"
+      ],
+      "first_date": "2026-12-13",
+      "last_date": "2026-12-13",
+      "appearances": 1
     },
     {
       "id": 2832,
@@ -29525,6 +29655,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-13",
+      "highlights": [
+        "Claude Code v2.1.346 には CI や自動化スクリプトに効く変更があります。主なものは次の4つです。サンドボックスの中では Claude Code 本体が読み取り専用になります。`claude -p` は、プロンプトを組み立てられないと終了コード1で終わります。`claude mcp get` は秘密の値を `[REDACTED]` と表示します。OpenTelemetry では、失敗したターンが error として記録されます。更新する前に、スクリプトと監視の設定を確認してください。",
+        "Cowork の Dispatch がすべての人に対して廃止されました（12/11）。メモリとチャットは自動では移りません。通知が出てから少なくとも30日間は、Claude Desktop の「Settings > Desktop app」から保存できます。"
+      ]
+    },
+    {
       "date": "2026-12-12",
       "highlights": [
         "Claude Code v2.1.345：auto mode でスキル・コマンド・エージェントのフックによる承認が無視され、sandbox 内の Bash も自動承認されなくなった。auto mode の自動化がフックや `sandbox.autoAllowBashIfSandboxed` 頼みなら、更新前に許可ルールを見直す。",
@@ -31261,5 +31398,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-12T08:00:05.832417"
+  "generated_at": "2026-12-13T08:00:06.114194"
 }
