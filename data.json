@@ -1488,6 +1488,17 @@
       "appearances": 15
     },
     {
+      "id": 2854,
+      "title": "最初の指示に「目標・制約・完了基準・資料」をまとめ、完了は証拠で判断する",
+      "point": "細かい手順を一つずつ指示するのではなく、最初に「指揮官の意図」を渡します。完了基準は「見た目を良く」のような曖昧な言葉にせず、合否を判定できる項目のチェックリストにします。そのうえで、テストやブラウザでの確認など、Claude が自分で結果を確かめられる手段を用意します。「終わるまで続けて」のような強調文は逆効果になりうる、とも書かれています。",
+      "source_title": "Anthropicのエンジニアだと思われるほど上手にClaudeを使う方法（asi.tokyo, 12/12）",
+      "source_url": "https://asi.tokyo/2026/12/12/anthropic%E3%81%AE%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%A0%E3%81%A8%E6%80%9D%E3%82%8F%E3%82%8C%E3%82%8B%E3%81%BB%E3%81%A9%E4%B8%8A%E6%89%8B%E3%81%ABclaude%E3%82%92%E4%BD%BF%E3%81%86/",
+      "tags": [],
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-14",
+      "appearances": 14
+    },
+    {
       "id": 2792,
       "title": "Code Modeは「MCP呼び出しが多い作業」でオン、単純なコード検索ではオフ",
       "point": "環境変数 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`（セッション単位またはユーザー設定）で有効化。Claudeが短いJavaScriptでツール呼び出しを連結し、必要な結果だけを返す。筆者の単独テスト（Opus 5.5 / Pro）では、MCPを18回呼ぶ作業で約18%、27回で約30%のコスト減。一方、llama.cppのコード検索では約10%増えた。Windowsでは Git for Windows が必要。実験機能のため、更新のたびに測り直すこと。",
@@ -2706,6 +2717,20 @@
       "appearances": 10
     },
     {
+      "id": 2857,
+      "title": "Claude Code v2.1.345 から、プランモードを使うかどうかは Claude が判断するようになった",
+      "point": "Explore エージェントと Plan エージェントを使うかどうかを Claude が決め、プランモードを勧めるのは進め方がはっきりしないときだけになりました。また、Claude が質問した後は、同じ返事で予定していた残りの操作は実行されず、回答を踏まえて判断し直します。計画を必ず確かめたい作業では、これまでどおり Shift+Tab などで自分からプランモードに切り替えてください。",
+      "source_title": "Releasebot：Claude Code Updates（v2.1.345, 12/11 確認）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "Claude Code",
+        "エージェント"
+      ],
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-14",
+      "appearances": 9
+    },
+    {
       "id": 2682,
       "title": "サブエージェントに重い作業を任せ、短い結果だけを返させる",
       "point": "サブエージェントは独自のコンテキスト・システムプロンプト・権限を持つ。テストログやファイル読み込みなどメイン会話を汚す作業を任せ、報告の長さに上限を設ける（長い報告ではノイズを移しただけになる）。",
@@ -3198,6 +3223,20 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 9
+    },
+    {
+      "id": 2856,
+      "title": "`/goal` で完了基準まで走らせ、雑務は Haiku のサブエージェントに任せる",
+      "point": "`/goal` に完了基準を設定すると、基準を満たすまで Claude が作業を続けます。調べ物や単純な作業は軽いモデル（Haiku）のサブエージェントに回すと、時間と使用量を抑えられます。受信トレイの確認や価格の監視のような繰り返しの作業には、`/loop` を組み合わせる例も紹介されています。",
+      "source_title": "Anthropicのエンジニアだと思われるほど上手にClaudeを使う方法（asi.tokyo, 12/12）",
+      "source_url": "https://asi.tokyo/2026/12/12/anthropic%E3%81%AE%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%A0%E3%81%A8%E6%80%9D%E3%82%8F%E3%82%8C%E3%82%8B%E3%81%BB%E3%81%A9%E4%B8%8A%E6%89%8B%E3%81%ABclaude%E3%82%92%E4%BD%BF%E3%81%86/",
+      "tags": [
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-14",
+      "appearances": 8
     },
     {
       "id": 2763,
@@ -5850,6 +5889,33 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2855,
+      "title": "CLAUDE.md に行を足す前に「消したらミスが起きるか」を問い、手順はスキルに移す",
+      "point": "ミスから学んだことを CLAUDE.md に足していくと、ファイルが太ります。残すのは、消すと実際にミスが起きる行だけにします。一連の手順はスキルに変えるよう Claude に頼み、必要なときだけ読み込ませます。大文字での強調や、Claude がリポジトリを読めば分かる情報も削ります。",
+      "source_title": "Anthropicのエンジニアだと思われるほど上手にClaudeを使う方法（asi.tokyo, 12/12）",
+      "source_url": "https://asi.tokyo/2026/12/12/anthropic%E3%81%AE%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%A0%E3%81%A8%E6%80%9D%E3%82%8F%E3%82%8C%E3%82%8B%E3%81%BB%E3%81%A9%E4%B8%8A%E6%89%8B%E3%81%ABclaude%E3%82%92%E4%BD%BF%E3%81%86/",
+      "tags": [
+        "CLAUDE.md"
+      ],
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-14",
+      "appearances": 5
+    },
+    {
+      "id": 2859,
+      "title": "新しい言語やフレームワークを覚えたいときは `/output-style learning` を使う",
+      "point": "「Learn by Doing」と呼ばれる出力スタイルです。有効にすると、Claude Code は課題・文脈・進め方のヒントを示した後で止まり、ユーザーがコードを書くのを待ちます。提出したコードにまず講評を返し、その後で作業を続けます。記事は v2.1.269 以降が必要としています（学習用の出力スタイル自体は以前からあり、今回の記事が新機能として扱っている根拠は確かめられていません）。",
+      "source_title": "Claude Code推出边做边学新模式（搜狐, 12/13）",
+      "source_url": "https://www.sohu.com/a/1114066636_121885030",
+      "tags": [
+        "Claude Code",
+        "新機能"
+      ],
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-14",
+      "appearances": 5
     },
     {
       "id": 2818,
@@ -9521,6 +9587,30 @@
       "appearances": 4
     },
     {
+      "id": 2852,
+      "title": "単体版 Claude Design は 12/14 に閉鎖されるので、今日中に「Move to Claude」か ZIP で残す",
+      "point": "移行できるのはプロジェクトのオーナーだけです。移したプロジェクトは Claude の中の Design アーティファクトになり、元のプロジェクトは読み取り専用になります。移行は取り消せません。「Move to Claude」は有料プランに順に提供されているので、表示されない場合や Free プランの場合は ZIP でダウンロードします。閉鎖後は、どの方法でも単体版のプロジェクトを読んだり変えたりできなくなります。",
+      "source_title": "Claude Design has moved into Claude（Claude 変更履歴）",
+      "source_url": "https://claude.com/changelog/claude-design-has-moved-into-claude",
+      "tags": [],
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-14",
+      "appearances": 3
+    },
+    {
+      "id": 2853,
+      "title": "Claude Science の単体アプリは 12/16 まで使えるので、残したい作業を Claude に写す",
+      "point": "Claude Science は、Claude（Web・デスクトップ）に Claude Science プラグインを追加して使う形に変わりました。単体アプリは 12/16 まで使えます（Enterprise は 2027/1/8 まで）。過去のチャット・プロジェクト・アーティファクトは自動では移らず、アプリを使っていたPCに残ります。必要なものを自分で選んで Claude に写します。組織によっては管理者の許可が要ります。",
+      "source_title": "Claude Design is moving into Claude（AI Codex, 12/5）",
+      "source_url": "https://www.aicodex.to/articles/claude-design-moves-into-claude",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-14",
+      "appearances": 3
+    },
+    {
       "id": 2841,
       "title": "CI の `claude -p` は、v2.1.346 から終了コード1を失敗として扱うようにする",
       "point": "出力形式が text か JSON のとき、スキルやカスタムコマンドがプロンプトを組み立てられないと（シェルコマンドが失敗した場合など）、終了コードが0から1に変わりました。`if ! result=$(claude -p ...)` のように終了コードで判定し、失敗したら出力を残して止める書き方が勧められています。",
@@ -12932,6 +13022,17 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2858,
+      "title": "自動メモリに「いつもこうして」と覚えさせた指示が、再び確認なしで実行されるようになった",
+      "point": "v2.1.345 から、「コミットしたら必ず push して」のように覚えさせた指示を、毎回確認せずに実行できるようになりました（以前の挙動に戻った形です）。自動メモリをオフにした後も、開いている会話でメモリが保存され続ける不具合も直っています。勝手に実行されると困る指示は、メモリに残さないか、権限設定で止めてください。",
+      "source_title": "Releasebot：Claude Code Updates（v2.1.345）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [],
+      "first_date": "2026-12-14",
+      "last_date": "2026-12-14",
+      "appearances": 2
     },
     {
       "id": 2847,
@@ -29655,6 +29756,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-14",
+      "highlights": [
+        "単体版 Claude Design（claude.ai/design）は本日 12/14 に閉鎖されます。残したいプロジェクトは、オーナーが「Move to Claude」で移すか、ZIP でダウンロードします。どちらの方法でもチャットとコメントは移らないので、必要な指示（色コードやフィードバックなど）は先に書き写してください。",
+        "最初の指示で「目標・制約・完了基準・資料」をまとめて渡し、完了は Claude の言葉ではなく証拠で判断します。asi.tokyo の記事（12/12）が、Anthropic 流の使い方の中心として挙げている方法です。"
+      ]
+    },
+    {
       "date": "2026-12-13",
       "highlights": [
         "Claude Code v2.1.346 には CI や自動化スクリプトに効く変更があります。主なものは次の4つです。サンドボックスの中では Claude Code 本体が読み取り専用になります。`claude -p` は、プロンプトを組み立てられないと終了コード1で終わります。`claude mcp get` は秘密の値を `[REDACTED]` と表示します。OpenTelemetry では、失敗したターンが error として記録されます。更新する前に、スクリプトと監視の設定を確認してください。",
@@ -31398,5 +31506,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-13T08:00:06.114194"
+  "generated_at": "2026-12-14T08:00:06.341459"
 }
