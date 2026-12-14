@@ -1670,6 +1670,20 @@
       "appearances": 14
     },
     {
+      "id": 2871,
+      "title": "出力の形を揃えたいときは、入力か出力のサンプルを見せる",
+      "point": "形式や構成を説明するより、サンプルを1つ見せたほうが Claude は形を正確に写します（few-shot）。同じ記事は、大きな課題を段階に分けて各回の出力を確かめる「プロンプトチェーン」も勧めています。なお、最近の Anthropic の案内は「最初のメッセージで仕事全体を伝える」方向なので、分け方は作業の性質で選んでください。",
+      "source_title": "How to Master Claude: Prompt Engineering Tips and Tricks（iTech Post, 12/14）",
+      "source_url": "https://www.itechpost.com/articles/238034/20261214/how-master-claude-prompt-engineering-tips-tricks-better-ai-results.htm",
+      "tags": [
+        "API",
+        "プロンプト"
+      ],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 13
+    },
+    {
       "id": 2709,
       "title": "作業ごとにモデルの階層を決める",
       "point": "大量処理は軽量モデル、日常業務は中位モデル、難しい判断は最上位モデル、のように用途で割り当てるとコストと品質のバランスが取れる。",
@@ -4643,6 +4657,19 @@
       "appearances": 7
     },
     {
+      "id": 2870,
+      "title": "プロンプトでは役割と背景（目的・読み手・文体）をセットで渡す",
+      "point": "「編集者として」「プログラミングの講師として」のように役割を与え、目的・読み手・文体などの背景も添えます。主題・読み手・トーン・長さ・構成を明記するほど、方向のぶれが減ります。無関係な依頼を1つのプロンプトに混ぜない、矛盾する条件を出さない、といった失敗例も挙げられています。",
+      "source_title": "How to Master Claude: Prompt Engineering Tips and Tricks（iTech Post, 12/14）",
+      "source_url": "https://www.itechpost.com/articles/238034/20261214/how-master-claude-prompt-engineering-tips-tricks-better-ai-results.htm",
+      "tags": [
+        "プロンプト"
+      ],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 6
+    },
+    {
       "id": 2788,
       "title": "Claude 認定試験は 12/7 以降の受験なら「Updated Dec 7」版の試験ガイドで学習する",
       "point": "3つの試験が 12/7 から70問（採点対象60問＋採点対象外10問）に変わった。時間・合格点・受験料は変わらない。Developer Foundations は「Eval, Testing, and Debugging」の比率が 2.6% から 10% に上がるなど、配分の変化が大きい。",
@@ -5889,6 +5916,17 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2868,
+      "title": "サンドボックスは既定で SSH・クラウドの認証情報を読めない。必要なパスだけ `allowRead` で許可する",
+      "point": "v2.1.341 から、サンドボックス内のコマンドは保存済みの SSH やクラウドのログイン情報を既定で読めません。git の push や aws コマンドが急に失敗したら、`sandbox.filesystem.allowRead` で必要なパスだけを許可します（まとめて許可する `sandbox.credentials.preset` もあります）。macOS では v2.1.346 の `sandbox.allowNewRepositories` で、サンドボックス内からリポジトリを clone・作成できます。",
+      "source_title": "What's New in Claude Code This Week (Dec 7-13)（AI Parabellum）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-7-13/",
+      "tags": [],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 5
     },
     {
       "id": 2855,
@@ -7448,6 +7486,19 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2865,
+      "title": "単体版 Claude Design は閉鎖済み。残っているプロジェクトは「Move to Claude」か ZIP で救出する",
+      "point": "claude.ai/design は 12/14 以降は読み取り専用になり、新しいプロジェクトは作れません。移していないプロジェクトのオーナーは、閉鎖後も直して移すためにファイルを編集できる、と報じられています。元データはいずれ Anthropic の保持方針に従って削除されます。チャットとコメントはどちらの方法でも移らないので、必要なものは手で書き写してください。",
+      "source_title": "Claude Design closes its site on December 14（Rostel High Tech）",
+      "source_url": "https://www.rostelhightech.com/en/blog/claude-design-fermeture-14-decembre-artefacts",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 4
     },
     {
       "id": 2840,
@@ -9585,6 +9636,19 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2867,
+      "title": "Accept edits モードでは `mv` のたびに確認されるので、無人実行には許可ルールを足す",
+      "point": "v2.1.340 から、Accept edits モードでもファイル移動（`mv`）の前に毎回確認が入ります。ヘッドレス実行、バックグラウンド、スケジュール実行では確認に答える人がいないため、`Bash(mv *)` のような許可ルールが必要です。対象のフォルダを絞ったルールにしておくと安全です。",
+      "source_title": "What's New in Claude Code This Week (Dec 7-13)（AI Parabellum）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-7-13/",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 3
     },
     {
       "id": 2852,
@@ -13022,6 +13086,19 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2866,
+      "title": "更新内容は `/changelog` で確かめ、エラー文の単語で検索する",
+      "point": "v2.1.345 で `/release-notes` の代わりに `/changelog` が入りました（`/release-notes` もまだ使えます）。前回の更新以降の変更だけが表示され、検索欄にエラーメッセージの単語を入れて該当する修正を探せます。週に5回ほど更新が出ているので、挙動が変わったと感じたらまずここを見ます。",
+      "source_title": "What's New in Claude Code This Week (Dec 7-13)（AI Parabellum）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-7-13/",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 2
     },
     {
       "id": 2858,
@@ -17689,6 +17766,57 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2863,
+      "title": "VS Code では「なぜビルドが失敗した？」と聞くだけで、Claude がターミナル出力を読む",
+      "point": "VS Code 拡張に、統合ターミナルで実行した最近のコマンドとその出力、開いているタブの一覧を参照するツールが加わりました。エラーログやスタックトレースをコピーして貼る手間が要りません。拡張 2.1.339 以降が必要で、機能自体は Claude Code 2.1.345 で入りました。公式の変更履歴の日付は、一覧では 12/12、個別ページでは 12/13 と表示が分かれています。",
+      "source_title": "Ask about your VS Code terminal（Claude 変更履歴）",
+      "source_url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs",
+      "tags": [
+        "Claude Code"
+      ],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 1
+    },
+    {
+      "id": 2864,
+      "title": "ターミナル参照ツールは `ask` / `deny` ルールで、確認を必須にするか止める",
+      "point": "Manual と Accept edits モードでは参照の前に確認されますが、Auto（既定）・Plan・Bypass モードでは確認なしで参照することがあります。ターミナルに API キーなどが出る環境では、`permissions.ask` に `mcp__claude-vscode__getTerminalCommands`、必要なら `permissions.deny` に `mcp__claude-vscode__getOpenEditors` を入れます。記事によると、ルールは deny → ask → allow の順に評価され、`mcp__` のルールに括弧を付けると無視されるので、ツール名だけを書きます（この点は公式文書では確かめていません）。また Read フックでは標準出力の秘密情報は除けない、と指摘しています。",
+      "source_title": "Claude Code VS Code Terminal MCP Tools（DEV Community, 12/14）",
+      "source_url": "https://dev.to/naditu/claude-code-vs-code-terminal-mcp-tools-why-auto-mode-skips-prompts-and-read-hooks-miss-stdout-401b",
+      "tags": [
+        "API",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 1
+    },
+    {
+      "id": 2869,
+      "title": "Claude の選択式の質問には、どの選択肢の上にも自分の言葉で答えられる",
+      "point": "v2.1.339 から、Claude が出す選択式の質問で、どの選択肢にも自由に文字を入力して答えられます。Esc を押すと、入力した文はプロンプト欄に移ります。選択肢がどれも合わないときに、質問を閉じて打ち直す必要がなくなりました。",
+      "source_title": "What's New in Claude Code This Week (Dec 7-13)（AI Parabellum）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-7-13/",
+      "tags": [
+        "プロンプト"
+      ],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 1
+    },
+    {
+      "id": 2872,
+      "title": "結果がずれたら作り直さず、直す点を具体的に伝える",
+      "point": "新しく依頼し直すより、「どこを・どう直すか」を具体的に返したほうが、それまでの文脈を活かして早く仕上がります。Projects やカスタム指示に前提を入れておけば、毎回の説明も減らせます。",
+      "source_title": "How to Master Claude: Prompt Engineering Tips and Tricks（iTech Post, 12/14）",
+      "source_url": "https://www.itechpost.com/articles/238034/20261214/how-master-claude-prompt-engineering-tips-tricks-better-ai-results.htm",
+      "tags": [],
+      "first_date": "2026-12-15",
+      "last_date": "2026-12-15",
+      "appearances": 1
     },
     {
       "id": 2842,
@@ -29756,6 +29884,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-15",
+      "highlights": [
+        "VS Code 拡張の Claude が、統合ターミナルの最近のコマンドと出力、開いているタブを自分で参照できるようになりました。「なぜビルドが失敗した？」と聞くだけで、エラーを貼り付けなくて済みます。ただし Auto・Plan・Bypass モードでは確認なしで参照することがあるため、秘密情報が出るターミナルでは権限ルールで制御してください。",
+        "単体版 Claude Design（claude.ai/design）は 12/14 で閉鎖されました。以後は読み取り専用です。まだ移していないプロジェクトは、オーナーが「Move to Claude」か ZIP ダウンロードで残します。"
+      ]
+    },
+    {
       "date": "2026-12-14",
       "highlights": [
         "単体版 Claude Design（claude.ai/design）は本日 12/14 に閉鎖されます。残したいプロジェクトは、オーナーが「Move to Claude」で移すか、ZIP でダウンロードします。どちらの方法でもチャットとコメントは移らないので、必要な指示（色コードやフィードバックなど）は先に書き写してください。",
@@ -31506,5 +31641,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-14T08:00:06.341459"
+  "generated_at": "2026-12-15T08:00:05.999494"
 }
