@@ -1670,6 +1670,23 @@
       "appearances": 14
     },
     {
+      "id": 2879,
+      "title": "`/doctor prompt-audit` で CLAUDE.md の「念押し」を洗い出し、短い版と比べてから削る",
+      "point": "EveryDev.ai によると、Claude Code は最新モデル向けにシステムプロンプトを8割以上削っても、コーディングの成績は落ちなかったとされます。また Anthropic の 12/8 の投稿では、ルールを1つ足しただけでコストが約23%増え、結果は良くならなかった例が示されています。勧められている手順は、CLAUDE.md をコピーし、「二度確認せよ」「考えを書き出せ」「IMPORTANT」「MUST」のような行を削って、解決済みの小さなバグで同じ修正をやり直し、差分・トークン数・時間を比べることです。承認の要否など境界を決めるルールは残します。",
+      "source_title": "Claude Code cut over 80% of its system prompt. What can you cut?（EveryDev.ai, 12/15）",
+      "source_url": "https://www.everydev.ai/newsletter/issues/2026-12-15",
+      "tags": [
+        "CLAUDE.md",
+        "Claude Code",
+        "API",
+        "プロンプト",
+        "モデル"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 13
+    },
+    {
       "id": 2871,
       "title": "出力の形を揃えたいときは、入力か出力のサンプルを見せる",
       "point": "形式や構成を説明するより、サンプルを1つ見せたほうが Claude は形を正確に写します（few-shot）。同じ記事は、大きな課題を段階に分けて各回の出力を確かめる「プロンプトチェーン」も勧めています。なお、最近の Anthropic の案内は「最初のメッセージで仕事全体を伝える」方向なので、分け方は作業の性質で選んでください。",
@@ -3239,6 +3256,19 @@
       "appearances": 9
     },
     {
+      "id": 2882,
+      "title": "`rm` でホームフォルダやディスク全体を消す操作は、スクリプト内でも止められるようになった",
+      "point": "2.1.347 で、macOS・Linux・WSL ではホームフォルダ、ディスク全体、最上位のシステムフォルダを対象にした `rm` が、スクリプトの中でも拒否されます。ただし自前のランナー（self-hosted runner）や一時的な設定フォルダの場合は対象外なので、CI では引き続きサンドボックスや deny ルールで守ってください。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 8
+    },
+    {
       "id": 2856,
       "title": "`/goal` で完了基準まで走らせ、雑務は Haiku のサブエージェントに任せる",
       "point": "`/goal` に完了基準を設定すると、基準を満たすまで Claude が作業を続けます。調べ物や単純な作業は軽いモデル（Haiku）のサブエージェントに回すと、時間と使用量を抑えられます。受信トレイの確認や価格の監視のような繰り返しの作業には、`/loop` を組み合わせる例も紹介されています。",
@@ -3971,6 +4001,19 @@
       "first_date": "2026-04-01",
       "last_date": "2026-04-01",
       "appearances": 8
+    },
+    {
+      "id": 2885,
+      "title": "Salesforce in Claude が正式提供に。Team・Enterprise で営業・マーケのスキルが増えた",
+      "point": "ベータだった Salesforce 連携が正式提供になり、Marketing・Revenue Cloud・B2B Commerce 向けの新しいスキルが加わりました。Team と Enterprise が対象です。商談や顧客の情報を Claude に読ませて分析や資料作りに使う流れが、正式な機能として使えます。",
+      "source_title": "Claude 変更履歴：Salesforce in Claude is now generally available（12/15）",
+      "source_url": "https://claude.com/changelog",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 7
     },
     {
       "id": 2829,
@@ -13088,6 +13131,61 @@
       "appearances": 3
     },
     {
+      "id": 2877,
+      "title": "同僚が作ったツールは Explore で探し、「Make your own」で自分用のコピーを直す",
+      "point": "Explore は、Claude で作られたダッシュボード・計算ツール・タスク管理などを探して再利用するページです（ベータ）。Team と Enterprise には組織専用のページがあり、Team は既定でオン、Enterprise はオーナーが有効にする必要があります。「Make your own」で非公開のコピーを作り、Claude に頼んで手直しすれば元のツールは変わりません。管理者は役立つツールをページ上部に固定できます。12/15 からは、公開用のプロフィールとユーザー名が Ultra に加えて Max でも使えます（一部地域）。公開ページ（claude.ai/explore）は EU・英国では使えません。",
+      "source_title": "Anthropic launches Explore for sharing Claude creations（9to5Mac, 12/15）",
+      "source_url": "https://9to5mac.com/2026/12/15/anthropic-launches-explore-for-sharing-claude-tools-at-work/",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 2
+    },
+    {
+      "id": 2878,
+      "title": "Claude Desktop の Code タブから SSH 先のマシンで Claude Code を動かす",
+      "point": "SSH セッションが正式提供になり、自分で管理するリモートマシン上で Claude Code を実行できます。ビルド環境やデータがサーバー側にある場合、手元に持ってこずにそのまま作業させられます。同梱 Claude Code 2.1.345 の Desktop 更新では「SSH 先も新しいバージョンに更新しないとセッションが使えなくなる」とされているため、接続前に SSH 先の Claude Code も更新しておくと安全です（この点は Releasebot の要約で確認したもので、公式文書では確かめていません）。",
+      "source_title": "Claude 変更履歴：SSH sessions in Claude Desktop are now generally available（12/15）",
+      "source_url": "https://claude.com/changelog",
+      "tags": [
+        "Claude Code",
+        "新機能",
+        "製品機能"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 2
+    },
+    {
+      "id": 2881,
+      "title": "ターミナルの許可確認は `ctrl+x y` で常に許可、`ctrl+x o` で一度だけ許可",
+      "point": "Claude Code 2.1.347 から、コマンドの許可確認にキーボードだけで答えられます。毎回使う安全なコマンドは「常に許可」、様子を見たいものは「一度だけ」と使い分けると、許可ルールが増えすぎません。",
+      "source_title": "Claude Code Updates（Releasebot）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "Claude Code"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 2
+    },
+    {
+      "id": 2883,
+      "title": "ターミナルの作業は `/desktop` で Claude Desktop に引き継ぐ",
+      "point": "2.1.347 で `/desktop` コマンドが加わり、API キーや Console アカウントでサインインしている人もセッションを Claude Desktop に移せるようになりました（`claude --desktop` でも起動）。移す前に確認が出ます。差分を画面で見ながら続けたいときに使えます。",
+      "source_title": "Claude Code Adds Safety and Desktop（JQJO, 12/15）",
+      "source_url": "https://jqjo.com/2026-12-15/us/technology/en/Claude-Code-Adds-Safety-and-Desktop/1348464",
+      "tags": [
+        "API",
+        "製品機能"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 2
+    },
+    {
       "id": 2866,
       "title": "更新内容は `/changelog` で確かめ、エラー文の単語で検索する",
       "point": "v2.1.345 で `/release-notes` の代わりに `/changelog` が入りました（`/release-notes` もまだ使えます）。前回の更新以降の変更だけが表示され、検索欄にエラーメッセージの単語を入れて該当する修正を探せます。週に5回ほど更新が出ているので、挙動が変わったと感じたらまずここを見ます。",
@@ -17766,6 +17864,47 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2876,
+      "title": "スマホのホーム画面ウィジェットは「何を・どう見せたいか」を伝えて Claude に作らせる",
+      "point": "iPhone・iPad・Android の Claude アプリで「次の会議のメモを出すウィジェット」のように頼むと、Claude が専用のウィジェットを作ります。接続済みのアプリやサイトを情報源にでき、気に入らない点は会話で直せます。完成したものはホーム画面のウィジェット追加画面か、チャットから直接置けます。Android 12 以降、iOS・iPadOS 26.4 以降が対象です。ETV Bharat によると、アプリを閉じていても自動更新されますが、その分は使用量にカウントされ、7日間アプリを開かないと更新が止まります（この2点は公式の文書では確かめていません）。",
+      "source_title": "Claude now lets you create widgets on iOS and Android（TechCrunch, 12/15）",
+      "source_url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+      "tags": [],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 1
+    },
+    {
+      "id": 2880,
+      "title": "`/eval-builder` で、過去のプルリクエストを使ってレビュー設定の効き目を試す",
+      "point": "Claude Code 2.1.347 で `/eval-builder` が加わり、過去のプルリクエストに対して `/code-review` を走らせて、見つけるべき問題を見つけられるかを確かめられます。REVIEW.md のルールを変えたときに、効果を実際の PR で比べる用途に向きます。有料プランのみのベータです。",
+      "source_title": "Claude Code Adds Safety and Desktop（JQJO, 12/15）",
+      "source_url": "https://jqjo.com/2026-12-15/us/technology/en/Claude-Code-Adds-Safety-and-Desktop/1348464",
+      "tags": [
+        "Claude Code",
+        "新機能"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 1
+    },
+    {
+      "id": 2884,
+      "title": "MCP サーバーからのイベントで Claude Code を動かす（ベータ）",
+      "point": "Claude Code が MCP サーバーから届くイベントに反応できるようになりました（ベータ）。Anthropic は試験中としてフィードバックを募っています。具体的な設定方法は変更履歴の一覧には載っていないため、使う前に個別ページや公式文書を確認してください（詳細は確かめていません）。",
+      "source_title": "Claude 変更履歴：MCP events are now in beta in Claude Code（12/15）",
+      "source_url": "https://claude.com/changelog",
+      "tags": [
+        "Claude Code",
+        "API",
+        "新機能",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-16",
+      "last_date": "2026-12-16",
+      "appearances": 1
     },
     {
       "id": 2863,
@@ -29884,6 +30023,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-16",
+      "highlights": [
+        "Claude にスマホのホーム画面ウィジェットを作らせられるようになりました（Pro・Max・Ultra、ベータ）。欲しい表示を言葉で伝えるだけで作れ、接続したアプリの情報も使えます。ただし自動更新は使用量を消費し、7日間アプリを開かないと更新が止まると報じられています。",
+        "Claude Desktop の Code タブで、SSH 先のマシン上で Claude Code を動かす機能が正式提供になりました。手元の PC ではなく、自分で管理するサーバーや開発機で作業させられます。"
+      ]
+    },
+    {
       "date": "2026-12-15",
       "highlights": [
         "VS Code 拡張の Claude が、統合ターミナルの最近のコマンドと出力、開いているタブを自分で参照できるようになりました。「なぜビルドが失敗した？」と聞くだけで、エラーを貼り付けなくて済みます。ただし Auto・Plan・Bypass モードでは確認なしで参照することがあるため、秘密情報が出るターミナルでは権限ルールで制御してください。",
@@ -31641,5 +31787,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-15T08:00:05.999494"
+  "generated_at": "2026-12-16T08:00:05.125085"
 }
