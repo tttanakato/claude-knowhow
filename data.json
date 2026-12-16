@@ -1109,6 +1109,19 @@
       "appearances": 18
     },
     {
+      "id": 2890,
+      "title": "`/code-review` で軽微な指摘も見たいときは `--include-nits`・`--include-pre-existing` を付ける",
+      "point": "ターミナルとクラウドの `/code-review` は、Opus 5.5 と Fable（effort が max 未満）のとき、見落としたバグを探すことを優先し、軽微な指摘を表示しなくなりました。スタイルの指摘や、変更前からあった問題も確認したい場合は `--include-nits` または `--include-pre-existing` を付けます。クラウドで `/code-review <番号>` がその PR ではなくチェックアウト中のブランチをレビューする不具合も修正されています。",
+      "source_title": "Claude Code Updates（Releasebot, 12/16 初出）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude-code",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 17
+    },
+    {
       "id": 2245,
       "title": "自動コンパクトの「Prompt is too long」と`--resume`の文脈欠落を修正",
       "point": "自動コンパクト時にプロンプト超過エラーが出る問題と、コンパクション後に`--resume`でファイルや文脈が落ちる問題が2.1.288で修正された。長い作業を中断・再開する運用で効果が大きい。再開後の文脈が正しいかは自分でも確認したい。",
@@ -1670,6 +1683,20 @@
       "appearances": 14
     },
     {
+      "id": 2897,
+      "title": "エージェントを増やす前に「共有キュー・相互チェック・はっきりしたルール」を用意する",
+      "point": "Anthropic の報告によると、社内では約43,000のエージェントが同時に動き、約4分の3は10体以上のチームで働いています。教訓として、①作業を共有キューに出して担当を募ると重複が減る、②エージェント同士で成果を確かめさせる（出力の約3分の1が確認に使われた）、③判断を任せず明確なルールを渡す（多数で動くと指示を広く解釈して慎重になりすぎる）、が挙げられています。あるチームは1日に61,435回も権限を求めており、メッセージや作業の量は成果の量ではないと注意しています。",
+      "source_title": "Evidence from scaling agents at Anthropic（Anthropic, 12/15）",
+      "source_url": "https://www.anthropic.com/institute/scaling-agents",
+      "tags": [
+        "API",
+        "エージェント"
+      ],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 13
+    },
+    {
       "id": 2879,
       "title": "`/doctor prompt-audit` で CLAUDE.md の「念押し」を洗い出し、短い版と比べてから削る",
       "point": "EveryDev.ai によると、Claude Code は最新モデル向けにシステムプロンプトを8割以上削っても、コーディングの成績は落ちなかったとされます。また Anthropic の 12/8 の投稿では、ルールを1つ足しただけでコストが約23%増え、結果は良くならなかった例が示されています。勧められている手順は、CLAUDE.md をコピーし、「二度確認せよ」「考えを書き出せ」「IMPORTANT」「MUST」のような行を削って、解決済みの小さなバグで同じ修正をやり直し、差分・トークン数・時間を比べることです。承認の要否など境界を決めるルールは残します。",
@@ -2102,6 +2129,17 @@
       "first_date": "2026-04-01",
       "last_date": "2026-04-01",
       "appearances": 12
+    },
+    {
+      "id": 2891,
+      "title": "auto mode がパイプや `&&` 付きのコマンドを止めたら、そのセッション中は許可し続けられる",
+      "point": "これまで auto mode にブロックされたパイプや `&&` を含むコマンドは「1回だけ許可」しか選べませんでしたが、2.1.348 からセッション中ずっと許可できます。同じ組み合わせのコマンドを繰り返す作業で、毎回の承認が不要になります。また、承認したばかりの計画の手順を auto mode が止めてしまう不具合も直りました。",
+      "source_title": "Key Updates in Claude Code v2.1.348（クラスメソッド, 12/16）",
+      "source_url": "https://dev.classmethod.jp/en/articles/20261216-cc-updates-v2-1-348/",
+      "tags": [],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 11
     },
     {
       "id": 2693,
@@ -3254,6 +3292,19 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 9
+    },
+    {
+      "id": 2889,
+      "title": "厳守ルールは MEMORY.md ではなく CLAUDE.md に書く",
+      "point": "2.1.348 から、自動メモリの MEMORY.md は「そのとおりに従う指示」としては Claude に渡されなくなりました。MEMORY.md は Claude が自分で書く覚え書きの位置づけで、「必ず〜する」「〜は禁止」のようなルールは CLAUDE.md に移すのが推奨です。あわせて、2.1.341〜2.1.346 で始めた会話で、覚えさせたパスワードやコードを Claude が自動メモリから消してしまう不具合も直りました。",
+      "source_title": "Key Updates in Claude Code v2.1.348（クラスメソッド, 12/16）",
+      "source_url": "https://dev.classmethod.jp/en/articles/20261216-cc-updates-v2-1-348/",
+      "tags": [
+        "CLAUDE.md"
+      ],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 8
     },
     {
       "id": 2882,
@@ -4698,6 +4749,21 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 7
+    },
+    {
+      "id": 2896,
+      "title": "Claude Code の Web 版・Desktop 版で、作業内容を声で伝えて声で返事をもらう",
+      "point": "Claude Code の Web 版と Desktop 版で音声会話がベータ提供になりました（Pro・Max・Ultra・Team）。ターミナルの `/voice`（音声入力）とは別で、コーディング中に作業を口頭で説明し、Claude の返事を音声で聞けます。The Neuron によると、ターミナルとモバイルでの対応は発表されていません。開始方法の詳しい手順は確かめていません。",
+      "source_title": "Claude 変更履歴：Voice conversations in Claude Code（12/15）",
+      "source_url": "https://claude.com/changelog",
+      "tags": [
+        "Claude Code",
+        "新機能",
+        "製品機能"
+      ],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 6
     },
     {
       "id": 2870,
@@ -7529,6 +7595,17 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2895,
+      "title": "Claude Science の作業は claude.ai/move-claude-science から Claude に移す",
+      "point": "Claude Science の単体デスクトップアプリは、Pro・Max・Ultra・Team で 12/16 に使えなくなりました（Enterprise は 2027/1/8 まで）。作業データはアカウントではなくアプリを入れたコンピュータに保存されているため、そのコンピュータで claude.ai/move-claude-science を開いて、プロジェクト・チャット・ファイル・プロジェクトのメモリを移します。期限後も移せるとされています。SSH 先は Claude 側で接続し直しが必要で、Modal と NVIDIA BioNeMo NIM の接続は引き継がれません。Team・Enterprise では作業を共有して同僚が続きから進められます。",
+      "source_title": "Making Claude Science easier to use and share（Anthropic, 12/15）",
+      "source_url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+      "tags": [],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 4
     },
     {
       "id": 2865,
@@ -13131,6 +13208,49 @@
       "appearances": 3
     },
     {
+      "id": 2892,
+      "title": "`UserPromptSubmit` フックで、プロンプトに添付された画像を受け取る",
+      "point": "`UserPromptSubmit` フックの入力に `attachments` が加わり、添付された画像や文書を受け取れます。画像にはファイルパスが付くので、送った画像を自動保存するといったフックが作れます。ただしクラスメソッドの検証では、パスを貼ったりテキストで入力した場合は `attachments` に入らず、PDF には `file_path` がありませんでした。確実に保存できるのは今のところ画像だけです。",
+      "source_title": "Key Updates in Claude Code v2.1.348（クラスメソッド, 12/16）",
+      "source_url": "https://dev.classmethod.jp/en/articles/20261216-cc-updates-v2-1-348/",
+      "tags": [
+        "プロンプト"
+      ],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 2
+    },
+    {
+      "id": 2894,
+      "title": "コンテナに `.credentials.json` をマウントしているなら、中でサインアウトしない",
+      "point": "2.1.348 の破壊的変更として、`.credentials.json` をマウントしたコンテナ内でサインアウトすると、ホスト側もサインアウトし、ホストに保存したプラグインのシークレットも消えます。開発用コンテナで Claude Code を使っている場合は、更新前にこの点を確認してください。VS Code と `claude -p` では、Claude プランで始めた会話が Console の API キーで続く前に止まるようにもなりました（続けるには `/fork` や `--fork-session`）。",
+      "source_title": "Key Updates in Claude Code v2.1.348（クラスメソッド, 12/16）",
+      "source_url": "https://dev.classmethod.jp/en/articles/20261216-cc-updates-v2-1-348/",
+      "tags": [
+        "Claude Code",
+        "API",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 2
+    },
+    {
+      "id": 2898,
+      "title": "API のトレースで、advisor ツールと Managed Agents の要約（compaction）のトークン使用量を見る",
+      "point": "Claude Platform の API トレースが、advisor ツールがモデルを呼ぶ処理と、Managed Agents の会話要約（compaction）にも対応しました。それぞれのモデルとトークン使用量が、モデル呼び出しのスパン（`anthropic.model_request`）に記録されます。compaction の使用量をこれまで compaction 側のスパンから読んでいたクエリは、書き換えが必要です。",
+      "source_title": "Claude Platform release notes（12/16）",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "tags": [
+        "API",
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 2
+    },
+    {
       "id": 2877,
       "title": "同僚が作ったツールは Explore で探し、「Make your own」で自分用のコピーを直す",
       "point": "Explore は、Claude で作られたダッシュボード・計算ツール・タスク管理などを探して再利用するページです（ベータ）。Team と Enterprise には組織専用のページがあり、Team は既定でオン、Enterprise はオーナーが有効にする必要があります。「Make your own」で非公開のコピーを作り、Claude に頼んで手直しすれば元のツールは変わりません。管理者は役立つツールをページ上部に固定できます。12/15 からは、公開用のプロフィールとユーザー名が Ultra に加えて Max でも使えます（一部地域）。公開ページ（claude.ai/explore）は EU・英国では使えません。",
@@ -17864,6 +17984,17 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2893,
+      "title": "無人の `claude -p` には `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` を設定しておく",
+      "point": "この環境変数を設定すると、`~/.claude.json` が壊れていても `claude -p` が止まらず、最新の正常なバックアップから復元して続行します。CI や定期実行など、人が見ていない自動実行が設定ファイルの破損で止まるのを防げます。",
+      "source_title": "Key Updates in Claude Code v2.1.348（クラスメソッド, 12/16）",
+      "source_url": "https://dev.classmethod.jp/en/articles/20261216-cc-updates-v2-1-348/",
+      "tags": [],
+      "first_date": "2026-12-17",
+      "last_date": "2026-12-17",
+      "appearances": 1
     },
     {
       "id": 2876,
@@ -30023,6 +30154,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-17",
+      "highlights": [
+        "Claude Code 2.1.348 で、自動メモリの MEMORY.md は「必ず従う指示」として扱われなくなりました。厳守させたいルールが MEMORY.md にある場合は、CLAUDE.md に移してください。",
+        "`/code-review` は Opus 5.5・Fable（max 未満の effort）で軽微な指摘を隠し、見落としたバグ探しに集中するようになりました。細かい指摘も見たいときは `--include-nits` を付けます。"
+      ]
+    },
+    {
       "date": "2026-12-16",
       "highlights": [
         "Claude にスマホのホーム画面ウィジェットを作らせられるようになりました（Pro・Max・Ultra、ベータ）。欲しい表示を言葉で伝えるだけで作れ、接続したアプリの情報も使えます。ただし自動更新は使用量を消費し、7日間アプリを開かないと更新が止まると報じられています。",
@@ -31787,5 +31925,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-16T08:00:05.125085"
+  "generated_at": "2026-12-17T08:00:05.936525"
 }
