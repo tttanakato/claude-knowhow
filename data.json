@@ -1899,6 +1899,21 @@
       "appearances": 13
     },
     {
+      "id": 2911,
+      "title": "Claude Code の音声会話（ベータ）は「Talk to Claude」から始め、危険なコマンドは声でなく承認で止める",
+      "point": "Desktop・Web の Claude Code セッションで「Talk to Claude」を選ぶと、口頭で依頼し音声で返事を受け取れます（Pro・Max・Ultra・Team）。Claude は作業の進み具合を声で伝え、機密に関わるコマンドは実行前に人の承認が必要なままです。",
+      "source_title": "Anthropic adds beta voice conversations to Claude Code（Dataconomy, 12/17）",
+      "source_url": "https://dataconomy.com/2026/12/17/anthropic-adds-beta-voice-conversations-to-claude-code/",
+      "tags": [
+        "Claude Code",
+        "新機能",
+        "製品機能"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 12
+    },
+    {
       "id": 2775,
       "title": "作ったツールはアーティファクトとして共有して公開する（例: Claude Wrapped 2026）",
       "point": "個人プロジェクト「Claude Wrapped 2026」が claude.ai のアーティファクトとして共有され、Show HN に登場。ちょっとしたツールはアーティファクトの共有リンクだけで公開できる好例（記事自体は機能詳細は不明としている）。",
@@ -2310,6 +2325,20 @@
       "first_date": "2026-05-04",
       "last_date": "2026-05-04",
       "appearances": 11
+    },
+    {
+      "id": 2909,
+      "title": "同時に動かすサブエージェントの数は `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` で調整する",
+      "point": "同時実行サブエージェントの既定上限が20から64（メモリ4GB以下は32）に増えました。メモリやAPIの利用枠が気になる環境では、この環境変数で下げられます。クラウド・`-p`・Agent SDK では、バックグラウンドのコマンドが2時間の上限に達しても、Claude が長いジョブを待ち続けたり再開したりできるようになりました。クラッシュ後に再開したセッションでは「コマンドや編集が既に実行済みかもしれない」と Claude に伝わるようになっています。gradually.ai はこれらを 2.1.351 の項目としています（GitHub 上の Issue では 2.1.349 として扱われており、版の割り当ては確かめきれていません）。",
+      "source_title": "Claude Code Changelog（gradually.ai）",
+      "source_url": "https://www.gradually.ai/en/changelogs/claude-code/",
+      "tags": [
+        "API",
+        "エージェント"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 10
     },
     {
       "id": 2822,
@@ -4052,6 +4081,17 @@
       "first_date": "2026-04-01",
       "last_date": "2026-04-01",
       "appearances": 8
+    },
+    {
+      "id": 2910,
+      "title": "Team プランでは 12/17 から Claude Duet が自動で有効に。使わない組織はオーナーが無効化を確認する",
+      "point": "Team プランの対応国・地域では、オーナーが何も選んでいなければ 12/17 に Claude Duet が有効になりました。朝のまとめや定期チェックは週の上限を使います（5時間ごとの枠は消費しない）。EEA・英国・スイスはまだ対象外です。",
+      "source_title": "Claude Duet を正式提供（窓の杜）",
+      "source_url": "https://forest.watch.impress.co.jp/docs/news/2164391.html",
+      "tags": [],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 7
     },
     {
       "id": 2885,
@@ -6025,6 +6065,32 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2904,
+      "title": "相手方の修正が入った契約書は Claude for Word に変更履歴モードで直させ、1件ずつ承認・却下する",
+      "point": "Claude for Word が相手方の修正（markup）に対して行った編集を、変更履歴としてまとめて表示するようになりました。変更履歴モードで「相手方の修正を見直して」と頼むと、各編集が tracked change として返り、1件ずつ受け入れ・却下できます。Pro・Max・Team・Enterprise が対象です。",
+      "source_title": "Claude Updates（Releasebot, 12/16 付・12/17 初出）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude",
+      "tags": [],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 5
+    },
+    {
+      "id": 2905,
+      "title": "社内ネットワークの MCP サーバーは、Enterprise で正式提供された MCP トンネルで接続する",
+      "point": "MCP トンネルが Claude Enterprise で一般提供になり、受信側のファイアウォールを開けずにプライベートネットワーク内の MCP サーバーへ接続できます。申し込みは Anthropic のアカウント担当経由で、トンネルのソフトは自社インフラ側で動かします。HIPAA 対応組織では使えず、リサーチプレビューのトンネルは自動では移行されません。あわせて、サードパーティ（3P）構成の Claude Desktop で、管理対象の MCP サーバーとファイルを送受信できるようになりました（`mcpFileUploadsEnabled`・`mcpFileDownloadsEnabled`、既定はオフ）。",
+      "source_title": "Claude Updates（Releasebot, 12/16 付・12/17 初出）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude",
+      "tags": [
+        "API",
+        "MCP/プラグイン",
+        "製品機能"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 5
     },
     {
       "id": 2868,
@@ -13208,6 +13274,34 @@
       "appearances": 3
     },
     {
+      "id": 2906,
+      "title": "Enterprise 管理者は「セキュリティ態勢」で Claude for Microsoft 365 の設定を推奨構成と比べる",
+      "point": "Enterprise のセキュリティセンターが Excel・Word・PowerPoint・Outlook の Claude にも対応しました。アクセス、Office アプリ間の連携、コード実行、Microsoft Purview の秘密度ラベルの設定を、Anthropic の推奨構成と並べて確認できます。場所は「組織の設定」→「セキュリティ態勢（Security posture）」です。",
+      "source_title": "Claude Updates（Releasebot, 12/16 付・12/17 初出）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 2
+    },
+    {
+      "id": 2907,
+      "title": "Claude Code 2.1.349：MCP サーバーのイベント購読（ベータ）を試し、認証はその場のサインイン画面で済ませる",
+      "point": "Pro・Max・Ultra で、MCP サーバーからのイベントを購読する機能がオプトインのベータとして入りました。また、ツール呼び出しの途中で MCP サーバーや claude.ai のコネクタが認証を求めたとき、サインインの画面が出るようになりました。",
+      "source_title": "Claude Code Changelog（gradually.ai）",
+      "source_url": "https://www.gradually.ai/en/changelogs/claude-code/",
+      "tags": [
+        "Claude Code",
+        "新機能",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 2
+    },
+    {
       "id": 2892,
       "title": "`UserPromptSubmit` フックで、プロンプトに添付された画像を受け取る",
       "point": "`UserPromptSubmit` フックの入力に `attachments` が加わり、添付された画像や文書を受け取れます。画像にはファイルパスが付くので、送った画像を自動保存するといったフックが作れます。ただしクラスメソッドの検証では、パスを貼ったりテキストで入力した場合は `attachments` に入らず、PDF には `file_path` がありませんでした。確実に保存できるのは今のところ画像だけです。",
@@ -17984,6 +18078,52 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2902,
+      "title": "画面共有・配信の前に Claude Desktop の「配信モード」をオンにする",
+      "point": "Claude Desktop の設定「デスクトップアプリ」から有効にするベータ機能です。メールアドレス、IPアドレス、請求情報、最近のログイン履歴、APIキーを伏せ、チャットに貼ったキーや Claude の出力内の文字列も対象になります。パターン一致で検出するため、無関係な文字列が隠れることもあります。名前・都市・メモリ、Claude が開くWebサイトは隠れないので、配信前の目視確認は引き続き必要です。対象プラン・OSは記事に記載がなく確かめていません。",
+      "source_title": "Claudeまで「配信モード」追加（ゲームビジネス, 12/17）",
+      "source_url": "https://www.gamebusiness.jp/article/2026/12/17/29186.html",
+      "tags": [
+        "API",
+        "新機能",
+        "製品機能"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 1
+    },
+    {
+      "id": 2903,
+      "title": "提案されたプラグインは「Sign in with Claude」でその場で登録し、不要になったら設定から解除する",
+      "point": "Claude のアカウントで外部アプリ・Webサイト・プラグインに登録・ログインできるベータ機能です（Free・Pro・Max・Ultra・Team、Web と Desktop）。Airtable、Zapier、Supabase など22社が対応。渡るのはアプリ専用ID・メール・氏名などで、チャット・プロジェクト・ファイル・メモリは渡らず、Claude の利用枠も使いません。解除は設定の「アカウント」→「Claudeでサインインした外部アプリ」。モバイルと Enterprise では接続と同時の登録は使えません。開発者は Claude Console でアプリを作れば、自社サイトや MCP サーバーに組み込めます。",
+      "source_title": "Sign in with Claude をベータ公開（テクノエッジ, 12/17）",
+      "source_url": "https://www.techno-edge.net/article/2026/12/17/6052.html",
+      "tags": [
+        "API",
+        "新機能",
+        "MCP/プラグイン",
+        "製品機能"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 1
+    },
+    {
+      "id": 2908,
+      "title": "Claude API を使った開発中は、内蔵の「Claude Platform」プラグインに API ドキュメントを探させる",
+      "point": "2.1.349 で、Claude API のドキュメントを検索する内蔵プラグイン「Claude Platform」が加わりました（Pro・Max・Ultra の対話型ターミナル）。不要なら `/plugin` でオフにできます。また `CLAUDE_CODE_WEB_SEARCH_MODEL` で、Web検索と結果の要約に使うモデルを選べるようになりました。",
+      "source_title": "Claude Code Changelog（gradually.ai）",
+      "source_url": "https://www.gradually.ai/en/changelogs/claude-code/",
+      "tags": [
+        "API",
+        "モデル",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-18",
+      "appearances": 1
     },
     {
       "id": 2893,
@@ -30154,6 +30294,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-18",
+      "highlights": [
+        "Claude Desktop に「配信モード」（ベータ）が追加。画面共有や配信のときに、メールアドレス・APIキー・請求情報などを自動で伏せます。ただし名前や住所などは対象外で、すべて検出できるとは限りません。",
+        "「Sign in with Claude」（ベータ）で、Claude が提案したプラグインにその場で登録・接続できるようになりました。連携先に渡るのは ID・メール・氏名などで、チャットやファイル、メモリは渡りません。"
+      ]
+    },
+    {
       "date": "2026-12-17",
       "highlights": [
         "Claude Code 2.1.348 で、自動メモリの MEMORY.md は「必ず従う指示」として扱われなくなりました。厳守させたいルールが MEMORY.md にある場合は、CLAUDE.md に移してください。",
@@ -31925,5 +32072,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-17T08:00:05.936525"
+  "generated_at": "2026-12-18T08:00:06.215777"
 }
