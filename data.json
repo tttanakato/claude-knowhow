@@ -1899,6 +1899,21 @@
       "appearances": 13
     },
     {
+      "id": 2922,
+      "title": "`/doctor prompt-audit` で CLAUDE.md を棚卸しし、「think hard」や IMPORTANT を削る",
+      "point": "12/16 に Claude Code チームの Lydia Hallie が更新したベストプラクティスを解説した記事です。要点は「工夫の場所がプロンプトから設定に移った」こと。CLAUDE.md からはコードを見れば分かる説明・「think hard」（effort 設定で代替）・大文字の IMPORTANT/MUST・手順書（スキルへ移す）を削り、テストコマンドなどコードから読めない事実と、ルールの理由を残します。`/context` で CLAUDE.md が使う量も確かめられます。",
+      "source_title": "Claude Code Best Practices in 2026（TechCrates, 12/18）",
+      "source_url": "https://www.techcrates.com/claude-code-best-practices/",
+      "tags": [
+        "CLAUDE.md",
+        "Claude Code",
+        "プロンプト"
+      ],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 12
+    },
+    {
       "id": 2911,
       "title": "Claude Code の音声会話（ベータ）は「Talk to Claude」から始め、危険なコマンドは声でなく承認で止める",
       "point": "Desktop・Web の Claude Code セッションで「Talk to Claude」を選ぶと、口頭で依頼し音声で返事を受け取れます（Pro・Max・Ultra・Team）。Claude は作業の進み具合を声で伝え、機密に関わるコマンドは実行前に人の承認が必要なままです。",
@@ -3321,6 +3336,19 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 9
+    },
+    {
+      "id": 2917,
+      "title": "音声モードで資料・文書・表計算の作成を頼み、作業中も話し続ける",
+      "point": "音声モードが会話だけでなく作業の依頼にも使えるようになりました（Pro・Max・Ultra・Team）。対応言語は全プランで、音声入力が23→60言語、音声モードが15→50言語に拡大。日本語も対象ですが、英語以外はベータです。",
+      "source_title": "Impress Watch（12/18）",
+      "source_url": "https://www.watch.impress.co.jp/docs/news/2165910.html",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 8
     },
     {
       "id": 2889,
@@ -6067,6 +6095,19 @@
       "appearances": 6
     },
     {
+      "id": 2915,
+      "title": "デスクトップの「クイックライト」で、Claude の画面を開かずに他アプリへ音声入力する",
+      "point": "Mac・Windows・Linux の Claude デスクトップアプリの設定で有効にするベータ機能です。入力したい場所をクリックし、ショートカットを押している間に話すと、言い直しなどを整えた書き言葉で入ります。別のショートカットで「この返信を書いて」「選択した文を短く・柔らかく」と頼めますが、Claude が勝手に送信することはありません。音声はショートカットを押している間だけ聞き取り、スクリーンショットは撮りません。音声は保存されませんが、依頼内容と整えたテキストは保存されます。ターミナルとパスワード欄では動きません。ショートカットのキー名は記事に記載がなく確かめていません。",
+      "source_title": "AnthropicがClaudeの音声機能を強化（テクノエッジ, 12/18）",
+      "source_url": "https://www.techno-edge.net/article/2026/12/18/6055.html",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 5
+    },
+    {
       "id": 2904,
       "title": "相手方の修正が入った契約書は Claude for Word に変更履歴モードで直させ、1件ずつ承認・却下する",
       "point": "Claude for Word が相手方の修正（markup）に対して行った編集を、変更履歴としてまとめて表示するようになりました。変更履歴モードで「相手方の修正を見直して」と頼むと、各編集が tracked change として返り、1件ずつ受け入れ・却下できます。Pro・Max・Team・Enterprise が対象です。",
@@ -7661,6 +7702,30 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2921,
+      "title": "終了・更新・クラッシュで止まったタスクは、Claude Desktop が24時間以内なら自動で続ける",
+      "point": "Desktop v19.39161.1 で、終了・更新・クラッシュで途切れたタスクや定期実行が、24時間以内なら起動時または開いたときに続きから動きます。完全に止めたいときは Stop を押します。Code タブのセッション一覧には、このPCで消えたセッションを戻すボタンが加わり、Code セッションの同時4件の上限もなくなりました。なお、DH・DSA 鍵のみのサーバーや Azure DevOps・AWS CodeCommit への git over SSH は 2027/1/4 以降に使えなくなる可能性があり、https:// への切り替えが勧められています。",
+      "source_title": "Claude Updates（Releasebot, 12/17 付・12/18 初出）",
+      "source_url": "https://releasebot.io/updates/anthropic/claude",
+      "tags": [
+        "製品機能"
+      ],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 4
+    },
+    {
+      "id": 2924,
+      "title": "秘密ファイルと取り返せない操作は deny に入れ、`/sandbox` と併用する",
+      "point": "リポジトリの `.claude/settings.json` の `permissions.deny` に `Read(.env)`、`Bash(git clean *)`、`Bash(npm publish *)` などを置き、`Read(~/.ssh/**)`・`Read(~/.aws/**)` はユーザー設定側へ。ルールは起動したフォルダから適用されるので、リポジトリのルートで起動します。古い広い allow ルール（`Bash(git push *)` は `--force` にも一致）は `/permissions` で消します。なお、クラウドのスレッドは `.claude/settings.json` を読まないため、deny やフックが効かない点に注意が必要です。",
+      "source_title": "TechCrates（12/18）",
+      "source_url": "https://www.techcrates.com/claude-code-best-practices/",
+      "tags": [],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 4
     },
     {
       "id": 2895,
@@ -9822,6 +9887,17 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2920,
+      "title": "プロキシや独自証明書の環境では、`/v1/messages` の照合を「前方一致」に直す",
+      "point": "Pro・Max・Ultra のセッションがプロキシ経由のとき、一部のリクエストが `/v1/messages/` 配下のパスに送られるようになりました。完全一致のルールだと一部が通らず、明確なエラーでなく不安定な動作として現れるおそれがあります。2027年1月5日からは有料プラン全体が対象です。",
+      "source_title": "DEV Community",
+      "source_url": "https://dev.to/madebybrain/claude-code-21352-mcp-parameter-rules-and-a-proxy-path-change-21h0",
+      "tags": [],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 3
     },
     {
       "id": 2867,
@@ -13272,6 +13348,19 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2923,
+      "title": "完了条件は Stop フックで強制する：テスト失敗なら exit 2 で Claude を作業に戻す",
+      "point": "`.claude/settings.json` の Stop フックでチェック用スクリプトを走らせます。exit 0 なら終了、exit 2 なら stderr の内容を添えて作業に戻し、それ以外の終了コードは壊れたフックとして扱われ再試行されません。フックは10分でタイムアウトするため、遅い検査はCIへ。フックとスクリプト自体は `Edit(/.claude/hooks/**)` などの deny で保護し、一度わざとテストを壊して戻ることを確かめます。",
+      "source_title": "TechCrates（12/18）",
+      "source_url": "https://www.techcrates.com/claude-code-best-practices/",
+      "tags": [
+        "自動化"
+      ],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 2
     },
     {
       "id": 2906,
@@ -18078,6 +18167,47 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2916,
+      "title": "外国語の相手との会話は、スマホの「ライブ翻訳」（ベータ）で1台を共有して通訳させる",
+      "point": "iPhone・Android の Claude アプリで、1台のスマホを2人で使い、それぞれの言語に訳して読み上げます。Pro・Max・Ultra が対象で、音声モードの50言語に対応します。Anthropic は、翻訳していることを相手に伝え、重要な内容は確かめるよう勧めています。",
+      "source_title": "テクノエッジ（12/18）",
+      "source_url": "https://www.techno-edge.net/article/2026/12/18/6055.html",
+      "tags": [
+        "API",
+        "新機能"
+      ],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 1
+    },
+    {
+      "id": 2918,
+      "title": "積み重ねたブランチは `/code-review --stack` でまとめてレビューする",
+      "point": "Claude Code 2.1.352 で、ブランチとその下に積んだブランチを1回でレビューし、指摘をブランチごとにまとめる `--stack` が加わりました。`--comment` を付けると、各指摘がそれぞれのブランチのプルリクエストに書き込まれます。あわせて `/diff` が、`/add-dir` で加えたものも含めてリポジトリごとのタブを表示するようになりました。`claude -p` と VS Code の `/code-review` は、Opus 5.5・Fable で最大 effort 未満のとき細かい指摘を隠すので、必要なら `--include-nits` を付けます。",
+      "source_title": "Claude Code 2.1.352（ai-tldr.dev）",
+      "source_url": "https://ai-tldr.dev/releases/anthropic-claude-code-2-1-352/",
+      "tags": [
+        "Claude Code",
+        "モデル"
+      ],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 1
+    },
+    {
+      "id": 2919,
+      "title": "MCP ツールは「引数単位」の deny / ask ルールで、危険な対象だけを止める",
+      "point": "2.1.352 から、設定ファイルで MCP ツールの1つの引数に対して deny・ask ルールを書けます（例：`mcp__github__create_pull_request(repo:acme*)`）。ツール全体を禁止せずに、特定リポジトリへのPR作成だけ確認させる、といった絞り方ができます。管理者向けには、プラグインを審査済みのコピーへ移す `pluginRedirects` も追加されました。",
+      "source_title": "Claude Code 2.1.352: MCP parameter rules and a proxy path change（DEV Community）",
+      "source_url": "https://dev.to/madebybrain/claude-code-21352-mcp-parameter-rules-and-a-proxy-path-change-21h0",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-19",
+      "last_date": "2026-12-19",
+      "appearances": 1
     },
     {
       "id": 2902,
@@ -30294,6 +30424,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-19",
+      "highlights": [
+        "Claude デスクトップアプリに音声入力「クイックライト（quick write）」がベータ追加。ほぼどのアプリやWebサイトでも、ショートカットを押しながら話せば文字が入り、別のショートカットで返信の下書きや選択文の手直しも頼めます。Free・Pro・Max・Ultra が対象で、Team・Enterprise は未対応です。",
+        "Claude Code 2.1.352 で、MCP ツールの「引数1つ」単位で deny / ask ルールを書けるように。例：`mcp__github__create_pull_request(repo:acme*)`。プロキシ経由の利用者は `/v1/messages` の照合ルールの見直しが必要です。"
+      ]
+    },
+    {
       "date": "2026-12-18",
       "highlights": [
         "Claude Desktop に「配信モード」（ベータ）が追加。画面共有や配信のときに、メールアドレス・APIキー・請求情報などを自動で伏せます。ただし名前や住所などは対象外で、すべて検出できるとは限りません。",
@@ -32072,5 +32209,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-18T08:00:06.215777"
+  "generated_at": "2026-12-19T08:00:05.971922"
 }
