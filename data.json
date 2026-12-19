@@ -1899,6 +1899,33 @@
       "appearances": 13
     },
     {
+      "id": 2929,
+      "title": "auto mode が deny ルールを先に読むように：`ctrl+x d` で止まった操作をその場で拒否",
+      "point": "2.1.353 から auto mode が `permissions.deny`・`autoMode.soft_deny`・`autoMode.hard_deny` のルールを全プロバイダーで把握し、ブロックに引っかかる回数が減ります。ブロックされたサイトやコマンドで止まったときは `ctrl+x d` で拒否して作業を続けられます。取り返しのつかない操作は、プロンプトではなく deny ルールに書くのが引き続き基本です。",
+      "source_title": "ai-tldr.dev（12/18）",
+      "source_url": "https://ai-tldr.dev/releases/anthropic-claude-code-2-1-353/",
+      "tags": [
+        "プロンプト"
+      ],
+      "first_date": "2026-12-20",
+      "last_date": "2026-12-20",
+      "appearances": 12
+    },
+    {
+      "id": 2933,
+      "title": "次期 Opus は LLM の事前学習研究をブロック：該当業務は旧モデルへのフォールバックを準備する",
+      "point": "Anthropic は 12/18、次期 Opus で LLM の事前学習データ・トークナイザー・アーキテクチャ・オプティマイザー・スケーリングに関する研究を全モデル規模でブロックすると発表しました。金融モデルや推薦・不正検知など LLM 以外の機械学習は対象外です。ブロックされた依頼は表示付きで以前のモデルに切り替わり、アプリでは自動、API では開発者がオプトインする必要があります。正当な作業も誤って止まることがあると Anthropic 自身が認めており、適用除外の手続きは記事に記載がなく確かめていません。開始日も未定です。",
+      "source_title": "Anthropic expands Claude safeguards on AI research（Al Arabiya / Reuters, 12/19）",
+      "source_url": "https://english.alarabiya.net/business/technology/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research",
+      "tags": [
+        "API",
+        "モデル"
+      ],
+      "first_date": "2026-12-20",
+      "last_date": "2026-12-20",
+      "appearances": 12
+    },
+    {
       "id": 2922,
       "title": "`/doctor prompt-audit` で CLAUDE.md を棚卸しし、「think hard」や IMPORTANT を削る",
       "point": "12/16 に Claude Code チームの Lydia Hallie が更新したベストプラクティスを解説した記事です。要点は「工夫の場所がプロンプトから設定に移った」こと。CLAUDE.md からはコードを見れば分かる説明・「think hard」（effort 設定で代替）・大文字の IMPORTANT/MUST・手順書（スキルへ移す）を削り、テストコマンドなどコードから読めない事実と、ルールの理由を残します。`/context` で CLAUDE.md が使う量も確かめられます。",
@@ -3336,6 +3363,20 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 9
+    },
+    {
+      "id": 2930,
+      "title": "`/rewind` と `find` の消失バグ修正のため、2.1.353 へ早めに更新する",
+      "point": "チェックポイントのないまま再開したセッションで、前の会話だけが編集したファイルを `/rewind` が上書き・削除する問題が直りました。`-prune` と `-delete` を組み合わせた `find` は、除外したはずのフォルダのファイルを消した事例があったため拒否されるようになりました。2.1.348・2.1.352 の不具合（管理設定の不正値で macOS のサンドボックスが有効になる、`pluginRedirects` の前にプラグインデータが消えるなど）も修正されています。Claude Opus 4.1 の提供終了の警告も表示されますが、日付は確かめていません。",
+      "source_title": "Claude Code 2.1.353 makes MCP server skills GA（Meteora Web）",
+      "source_url": "https://meteoraweb.com/en/news/claude-code-2-1-353-mcp-server-skills-generally-available-dozens-of-bug-fixes",
+      "tags": [
+        "モデル",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-20",
+      "last_date": "2026-12-20",
+      "appearances": 8
     },
     {
       "id": 2917,
@@ -4817,6 +4858,17 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 7
+    },
+    {
+      "id": 2931,
+      "title": "クイックライトは「右キーを押しながら話す」：有効化と3つのショートカット",
+      "point": "デスクトップアプリ 19.28495.0 以降で、「設定 → デスクトップアプリ → どこでも音声入力」をオンにします（Free でも可、Team・Enterprise は未対応）。macOS 14 以降、Windows、Linux は X11 のみ（Wayland 不可）です。ショートカットは、音声入力が右 Command（Win/Linux は右 Ctrl）、声で依頼が右 Command＋右 Option（右 Ctrl＋右 Shift）、文字で依頼が右 Option（右 Alt）。文を選んでから依頼すると短く・柔らかく書き直せます（リンクや太字などの書式は消えます）。音声入力は2分で自動停止し、Esc で取り消し。コードエディタでは複数行がコピーボタン表示になり、Google ドキュメントでは Claude の入力欄に貼ってから編集します。使った分は利用上限に数えられます。",
+      "source_title": "デスクトップ版Claude、ほぼすべてのアプリで音声入力できる「クイックライト」（Forbes JAPAN, 12/19）",
+      "source_url": "https://forbesjapan.com/articles/detail/109906",
+      "tags": [],
+      "first_date": "2026-12-20",
+      "last_date": "2026-12-20",
+      "appearances": 6
     },
     {
       "id": 2896,
@@ -9889,6 +9941,20 @@
       "appearances": 4
     },
     {
+      "id": 2928,
+      "title": "MCP サーバー由来のスキルが GA に：チーム共通の手順は MCP サーバー経由で配る",
+      "point": "Claude Code 2.1.353 で、MCP サーバーが提供するスキルが一般提供になりました。各メンバーのリポジトリにスキルを置かなくても、社内の MCP サーバーから同じ手順を配れます。あわせて `claude -p --output-format json` に `earlier_results` が加わり、バックグラウンド作業で新しいターンが始まっても前のターンの答えを受け取れます。具体的な設定手順は解説記事に載っておらず、確かめていません。",
+      "source_title": "Claude Code 2.1.353（ai-tldr.dev, 12/18）",
+      "source_url": "https://ai-tldr.dev/releases/anthropic-claude-code-2-1-353/",
+      "tags": [
+        "Claude Code",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-20",
+      "last_date": "2026-12-20",
+      "appearances": 3
+    },
+    {
       "id": 2920,
       "title": "プロキシや独自証明書の環境では、`/v1/messages` の照合を「前方一致」に直す",
       "point": "Pro・Max・Ultra のセッションがプロキシ経由のとき、一部のリクエストが `/v1/messages/` 配下のパスに送られるようになりました。完全一致のルールだと一部が通らず、明確なエラーでなく不安定な動作として現れるおそれがあります。2027年1月5日からは有料プラン全体が対象です。",
@@ -13348,6 +13414,47 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2932,
+      "title": "クイックライトの履歴は「設定 → プライバシー」で消す：「認識させたい単語」は最大30語",
+      "point": "音声は入力後に残りませんが、整形や依頼をした場合は、開始時の文・応答・日付・アプリの種類がクイックライトの一覧に残り、「設定 → プライバシー」で削除するまで保持されます（削除後も一定期間は Anthropic 側に写しが残ります）。キーを押すと「認識させたい単語」（最大30語）が送られ、約0.7秒後から音声が送られます。スクリーンショットは撮らず、ウィンドウの文字を読む前には確認があります（アプリやサイトごとに「常に許可」も可）。業務 PC では IT 部門の承認が必要な場合があります。",
+      "source_title": "pasqualepillitteri.it（12/19）",
+      "source_url": "https://pasqualepillitteri.it/en/news/44284/claude-quick-write-dictation-live-translation",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-12-20",
+      "last_date": "2026-12-20",
+      "appearances": 2
+    },
+    {
+      "id": 2934,
+      "title": "AI ネイティブな開発工程は「4〜6人・受け入れケース10件・テスト2分」から小さく始める",
+      "point": "Anthropic が 12/17 に公開した Claude Code の実践指針の解説です。目安は、4〜6人のチーム（ポッド）から始める、受け入れ基準となるケースを最低10件用意する、テストの実行は2分程度に収める、の3つ。新製品 Claude Ship（Code Review を含む）は GitHub 管理のリポジトリと Team/Enterprise が条件で、ZDR・HIPAA 構成では使えません。Claude Approvals は観察のみの observe-only モードから試せます。効果の数字（権限確認84%減など）は発表元の自己申告です。",
+      "source_title": "AIネイティブな開発工程への道筋、AnthropicがClaude Codeの実践指針を公開（trends.codecamp.jp, 12/19）",
+      "source_url": "https://trends.codecamp.jp/blogs/media/trends-original-38681d64ad06e53e2d6cfb07",
+      "tags": [
+        "Claude Code",
+        "API"
+      ],
+      "first_date": "2026-12-20",
+      "last_date": "2026-12-20",
+      "appearances": 2
+    },
+    {
+      "id": 2935,
+      "title": "新モデルは公開ベンチマークより「自社タスクの精度と費用」で比べる",
+      "point": "Anthropic の記事「How to evaluate new models: four best practices from six teams」（12/17）を受けた解説で、企業が Opus 5.5 を金融・コーディングの評価やトークン効率で試した事例を紹介しています。編集部は、公開ベンチマークだけに頼らず自社の作業で精度と費用を測ることを勧めています。4つのベストプラクティスの中身は解説記事に載っておらず、確かめていません（元記事で確認が必要）。",
+      "source_title": "Claude Opus 5.5を企業はどう試したか（trends.codecamp.jp, 12/19）",
+      "source_url": "https://trends.codecamp.jp/blogs/media/trends-original-5cd00e598b69948a60808696",
+      "tags": [
+        "API",
+        "モデル"
+      ],
+      "first_date": "2026-12-20",
+      "last_date": "2026-12-20",
+      "appearances": 2
     },
     {
       "id": 2923,
@@ -30424,6 +30531,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-20",
+      "highlights": [
+        "Claude Code 2.1.353 で、MCP サーバーから配られるスキルが一般提供（GA）に。あわせて auto mode が deny ルールを事前に把握するようになり、`ctrl+x d` でブロックされたサイトやコマンドをその場で拒否して作業を続けられます。`/rewind` や `find -prune -delete` まわりのデータ消失につながる修正も入っているので、早めの更新がすすめられています。",
+        "デスクトップの「クイックライト」はショートカットを覚えると速い：Mac は右 Command を押している間だけ音声入力、右 Command＋右 Option で声による依頼（Windows/Linux は右 Ctrl、右 Ctrl＋右 Shift）。初期設定ではオフで、「設定 → デスクトップアプリ → どこでも音声入力（Dictate anywhere）」で有効にします。"
+      ]
+    },
+    {
       "date": "2026-12-19",
       "highlights": [
         "Claude デスクトップアプリに音声入力「クイックライト（quick write）」がベータ追加。ほぼどのアプリやWebサイトでも、ショートカットを押しながら話せば文字が入り、別のショートカットで返信の下書きや選択文の手直しも頼めます。Free・Pro・Max・Ultra が対象で、Team・Enterprise は未対応です。",
@@ -32209,5 +32323,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-19T08:00:05.971922"
+  "generated_at": "2026-12-20T08:00:06.217994"
 }
