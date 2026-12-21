@@ -2213,6 +2213,22 @@
       "appearances": 12
     },
     {
+      "id": 2955,
+      "title": "`/advisor` は 1月5日に止まる：`/model` で強いモデル1つにするか、大きいモデルのサブエージェントに任せる",
+      "point": "公式ドキュメントによると、advisor は Claude サブスクリプションと Console アカウントで 2027年1月5日 UTC、AWS Marketplace 経由の Enterprise と Claude Platform on AWS・Google Cloud（Anthropic 管理）では 1月20日 UTC に止まります。Lydia Hallie 氏は理由として、呼ぶたびに会話全体をキャッシュなしで読み直すのでトークンを多く使う点を挙げ、代わりに大きいモデルで動くサブエージェントを頼む方法を案内しています。どうしても続けたい場合は `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`（2.1.353 以降）がありますが、廃止予定の機能を前提に仕組みを作るのは避けた方が安全です。設定ファイルの `advisorModel` や、advisor 前提のルールを書いた CLAUDE.md・AGENTS.md も見直しておきます。",
+      "source_title": "Escalate hard decisions with the advisor tool（Claude Code Docs）",
+      "source_url": "https://code.claude.com/docs/en/advisor",
+      "tags": [
+        "CLAUDE.md",
+        "API",
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 11
+    },
+    {
       "id": 2891,
       "title": "auto mode がパイプや `&&` 付きのコマンドを止めたら、そのセッション中は許可し続けられる",
       "point": "これまで auto mode にブロックされたパイプや `&&` を含むコマンドは「1回だけ許可」しか選べませんでしたが、2.1.348 からセッション中ずっと許可できます。同じ組み合わせのコマンドを繰り返す作業で、毎回の承認が不要になります。また、承認したばかりの計画の手順を auto mode が止めてしまう不具合も直りました。",
@@ -3402,6 +3418,19 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 9
+    },
+    {
+      "id": 2954,
+      "title": "音声モードでスライド・文書・表の作成を頼み、作りながら話し続ける",
+      "point": "声でスライドや文書、スプレッドシートを頼むと、Claude が作っている間も会話を続けられます。つないだツール（カレンダーなど）も裏で使えるので、手がふさがっている時の予定確認にも使えます。作業の依頼は Pro・Max・Ultra・Team でベータ、音声モードの50言語対応は全プランです（英語以外はベータ）。機能の発表は 12/17 で、Day 20 はその使い方の紹介です。",
+      "source_title": "Claude voice mode now does work（AGI Hunt, Advent of Claude Day 20）",
+      "source_url": "https://agihunt.info/p/1a295641a1955ca83c620235da6",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 8
     },
     {
       "id": 2930,
@@ -7809,6 +7838,19 @@
       "appearances": 5
     },
     {
+      "id": 2960,
+      "title": "複数リポジトリの作業は親フォルダで起動し、`/diff` のタブでまとめて差分を見る",
+      "point": "`/diff` はセッション中のリポジトリごとにタブを出します（`/add-dir` で足したものも含む）。親フォルダで Claude Code を起動すれば、複数リポジトリの変更を1か所で確かめられます。記事では、使用量を使わずに試す方法として、空のリポジトリを2つ作り1行ずつ変えて `/diff` を開く手順を紹介しています。",
+      "source_title": "aiparabellum（12/21）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-14-20/",
+      "tags": [
+        "Claude Code"
+      ],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 4
+    },
+    {
       "id": 2941,
       "title": "auto mode が使えない環境は Manual・Accept edits か、`dontAsk`＋許可ルールに切り替える",
       "point": "2/16 以降、サーバー側チェックが届かない環境では、確認が必要な操作は「確認を求める」か「実行されない」になります。対話で使う人は Manual か Accept edits モードへ、スクリプトや SDK アプリは `dontAsk` モードと明示的な許可ルールの組み合わせへ切り替えるのが代替案です。Desktop の管理者は「Server-side Auto mode checks」の設定を確かめるか、`autoModeEnabled` で auto mode を止められます。なお、クライアント側チェックは別リクエストとして課金されるため、サーバー側に移ると別料金のリクエストがなくなる、と記事は試算しています（金額は記事独自の仮定なので参考程度に）。",
@@ -10007,6 +10049,17 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2956,
+      "title": "auto mode が止めた操作は `ctrl+x d` で拒否して先へ、`ctrl+x y`・`ctrl+x o` で常に／一度だけ許可",
+      "point": "本当に実行させたくないコマンドは `ctrl+x d` で拒否するとそのまま作業が続きます。`ctrl+x y` は常に許可、`ctrl+x o` は一度だけ許可です。2.1.348 以降は、パイプや `&&` でつないだコマンドもセッション中まとめて `ctrl+x y` で許可できます。",
+      "source_title": "What's New in Claude Code This Week (December 14-20, 2026)（aiparabellum, 12/21）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-14-20/",
+      "tags": [],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 3
     },
     {
       "id": 2939,
@@ -13499,6 +13552,32 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 2952,
+      "title": "`claude-cli://` ディープリンクで、手順書・アラートから正しいリポジトリと質問入りの Claude Code を開く",
+      "point": "`claude-cli://open` に、`q`（URL エンコードした質問文、最大5,000文字）、`repo`（GitHub の `owner/name`。最後に使ったクローンを開く）、`cwd`（絶対パス）を付けます。質問文は入力欄に入るだけで、Enter を押すまで送られません。使う前に、その PC で一度対話セッションで何か送信してリンクの受け口を登録しておく必要があります。GitHub 上の Markdown では `claude-cli://` のリンクが消えるので、GitHub ではコードブロックにして貼ります。登録を止めたいときは設定 `disableDeepLinkRegistration` を使います。過去にこの仕組みの脆弱性が 2.1.118 で直されているため、古い版のままにしないことも大切です。",
+      "source_title": "Claude Code deep links: one claude-cli:// URL carries repo and prompt（AGI Hunt, Advent of Claude Day 20）",
+      "source_url": "https://agihunt.info/en/p/1a294da4fbd81358e344333a2e2",
+      "tags": [
+        "Claude Code"
+      ],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 2
+    },
+    {
+      "id": 2959,
+      "title": "MCP ツールは引数単位の deny / ask ルールで、危ない対象だけを止める",
+      "point": "`mcp__github__create_pull_request(repo:acme*)` のように、MCP ツールの引数1つを対象にルールを書けます（2.1.352 以降）。ツール全体を止めずに、特定のリポジトリなど注意が必要な対象だけを止められます。",
+      "source_title": "aiparabellum（12/21）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-14-20/",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 2
     },
     {
       "id": 2943,
@@ -18373,6 +18452,44 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2953,
+      "title": "iOS・macOS アプリから Claude API を呼ぶなら、API キーを埋め込まず App Attest を使う",
+      "point": "アプリに入れた API キーは取り出せるため、公開しているのと同じです。App Attest では、Apple が「改ざんされていない正規のアプリ」であることを確かめ、Anthropic が1時間有効のトークン（メッセージ送信とトークン数え上げだけに使える）を発行します。キーもプロキシも不要で、利用料は開発者のワークスペースに付きます。Console に Team ID とバンドル ID を登録し、発行されたクライアント ID を `.appAttest(clientID:)` に渡します。シミュレーターでは使えないため、開発中だけ `.apiKey` を使います。ベータで、OS 27・Xcode 27・実機が必要です。",
+      "source_title": "Claude Platform's App Attest（AGI Hunt, Advent of Claude Day 20）",
+      "source_url": "https://agihunt.info/en/p/1a295c8d982b86cdc85a9102ebb",
+      "tags": [
+        "API",
+        "新機能"
+      ],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 1
+    },
+    {
+      "id": 2957,
+      "title": "削除の確認では「Runs in」行で、どのフォルダで `rm -rf` が動くかを必ず見る",
+      "point": "2.1.353 から、相対パスの `rm -rf` を単独で実行するとき、Bash の許可確認に「Runs in」行（実行するフォルダ）が出ます。違うフォルダでの削除を防ぐための行なので、読まずに Yes を押さないようにします。記事の検証では、`&&` などでつないだコマンドには出ませんでした。",
+      "source_title": "aiparabellum（12/21）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-14-20/",
+      "tags": [],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 1
+    },
+    {
+      "id": 2958,
+      "title": "`CLAUDE_CONFIG_DIR` を設定したら、`@~/.claude/CLAUDE.md` を読み込む行を足して個人ルールを戻す",
+      "point": "2.1.347 から、`CLAUDE_CONFIG_DIR` を設定すると `~/.claude` の指示が読み込まれなくなりました（破壊的変更）。個人用の指示が急に効かなくなった場合は、新しい設定フォルダの CLAUDE.md に `@~/.claude/CLAUDE.md` の取り込みを書き、`rules` を `~/.claude/rules` へリンクします。あわせて、`Bash(rm *)` のような許可ルールは `xargs` 経由のコマンドには効かなくなっています。",
+      "source_title": "aiparabellum（12/21）",
+      "source_url": "https://aiparabellum.com/whats-new-in-claude-code-dec-14-20/",
+      "tags": [
+        "CLAUDE.md"
+      ],
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "appearances": 1
     },
     {
       "id": 2944,
@@ -30672,6 +30789,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-22",
+      "highlights": [
+        "Claude Code の `/advisor` は 2027年1月5日 UTC に止まります（AWS Marketplace 経由の Enterprise などは 1月20日）。公式の推奨は「`/model` で強いモデルを1つ選ぶ」こと。重い判断だけ上位モデルに任せたいときは、大きいモデルで動くサブエージェントを頼む方法が案内されています。",
+        "`claude-cli://open?repo=…&q=…` のディープリンクを手順書やアラートに貼ると、クリック1つで正しいリポジトリと質問文が入った Claude Code が開きます（Advent of Claude Day 20）。"
+      ]
+    },
+    {
       "date": "2026-12-21",
       "highlights": [
         "auto mode は 2027年2月16日 18:00 UTC からサーバー側の安全チェックだけで動きます。Claude Code 2.1.345 以降・Claude Desktop 19.9903.1 以降へ更新し、CI やスクリプト、セルフホストランナーにある別のインストールも忘れずに更新します。`CLAUDE_CODE_AUTO_MODE_SERVER=0` は削除が必要です。更新後は `/status` の「Auto mode server」行で効いているかを確かめられます。",
@@ -32471,5 +32595,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-21T08:00:05.589890"
+  "generated_at": "2026-12-22T08:00:05.253040"
 }
