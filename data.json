@@ -2255,6 +2255,21 @@
       "appearances": 12
     },
     {
+      "id": 2981,
+      "title": "Managed Agents は専門エージェントの名簿で分担させ、厳しく管理するなら inline agents を切る",
+      "point": "Day 22 の紹介です。調整役のエージェントに名簿を渡すと、モデル・プロンプト・ツールが別々の専門エージェントに作業を任せられます。会話の履歴は別ですが、サンドボックス・ファイル・認証情報（vault）は全員で共有します。既定では、名簿にないエージェントもその場で作れます。決めた担当だけに限るなら `\"inline_agents\": {\"type\": \"disabled\"}` にします。任せられるのは1段だけです。全員がトークンを使うので、予算はセッションを作る時に決めます（後から足せません）。",
+      "source_title": "Multiagent orchestration（Claude Platform Docs）",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+      "tags": [
+        "プロンプト",
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 11
+    },
+    {
       "id": 2955,
       "title": "`/advisor` は 1月5日に止まる：`/model` で強いモデル1つにするか、大きいモデルのサブエージェントに任せる",
       "point": "公式ドキュメントによると、advisor は Claude サブスクリプションと Console アカウントで 2027年1月5日 UTC、AWS Marketplace 経由の Enterprise と Claude Platform on AWS・Google Cloud（Anthropic 管理）では 1月20日 UTC に止まります。Lydia Hallie 氏は理由として、呼ぶたびに会話全体をキャッシュなしで読み直すのでトークンを多く使う点を挙げ、代わりに大きいモデルで動くサブエージェントを頼む方法を案内しています。どうしても続けたい場合は `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`（2.1.353 以降）がありますが、廃止予定の機能を前提に仕組みを作るのは避けた方が安全です。設定ファイルの `advisorModel` や、advisor 前提のルールを書いた CLAUDE.md・AGENTS.md も見直しておきます。",
@@ -2450,6 +2465,37 @@
       "first_date": "2026-05-04",
       "last_date": "2026-05-04",
       "appearances": 11
+    },
+    {
+      "id": 2978,
+      "title": "Opus 5.6 のプロンプトは、出た症状にだけ対処の文を足す",
+      "point": "12/23 の解説記事が、Anthropic のガイドを「症状・対処・費用」に整理しています。API のシステムプロンプト向けの内容で、記事は Claude Code では足す必要がないとしています。   - 数字だけ聞くと計算を間違える →「答える前に順に計算する」と書く（出力の増加はごくわずか）   - 調べすぎる → 検索語を狭くし、出力を小さくさせる（文書・調査の作業で費用が10〜33%減。Web調査の点数は少し下がり、コーディングには勧められていない）   - 計画を言わずに動き出す → 先に計画を1〜2文で言わせる（出力が約10%増）   - テストやビルドが遅い → 遅いコマンドの後に「分割して並列に」と伝える（時間が約15%減）   - 許可を求める回数を減らす文は、ほかの指示に従いにくくする副作用がある。必須の承認はプロンプトに頼らず、アプリ側で強制する",
+      "source_title": "How to prompt Claude Opus 5.6: Anthropic's fixes, in plain words（munderdiffl.in, 12/23）",
+      "source_url": "https://munderdiffl.in/blog/prompting-claude-opus-5-6/",
+      "tags": [
+        "Claude Code",
+        "API",
+        "プロンプト",
+        "モデル",
+        "生産性"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 10
+    },
+    {
+      "id": 2982,
+      "title": "Claude Code の音声通話中も、権限と計画の承認は画面で行う",
+      "point": "Day 22 の紹介です。デスクトップ版と claude.ai/code で「Talk to Claude」を押すと、話した内容がセッションに渡り、返事が声で返ります。権限の確認と計画の承認は声ではできず、画面で答えます。画面から離れると、そこで作業が止まる点に注意します。Pro・Max・Ultra・Team のベータです。",
+      "source_title": "Desktop application（Claude Code Docs）",
+      "source_url": "https://code.claude.com/docs/en/desktop",
+      "tags": [
+        "Claude Code",
+        "新機能"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 10
     },
     {
       "id": 2965,
@@ -2951,6 +2997,19 @@
       "first_date": "2026-06-08",
       "last_date": "2026-06-08",
       "appearances": 10
+    },
+    {
+      "id": 2984,
+      "title": "AI の脆弱性報告は重大度で絞り、修正案は「出発点」として人が確かめる",
+      "point": "Anthropic が OSS Scanner（OSS 向けの無料スキャン）の2か月分の結果を公開しました。報告 85,077件のうち、修正済みは 21,337件（25%）です。Claude の修正案の使われ方は、そのまま17%、少し直して49%、大幅な書き直しが34%でした。重大・高の報告は、抜き取り100件中99件が基準を満たしました。繰り返し実行すると結果が約11%変わるため、1回のスキャンで「問題なし」とは言い切れません。参加プロジェクトは、最低重大度の設定と、GitHub の非公開アドバイザリでの受け取りを選べるようになりました。",
+      "source_title": "Anthropic Reports OSS Scanner Patch Gains and Automation Limits（Unite.AI, 12/22）",
+      "source_url": "https://www.unite.ai/anthropic-reports-oss-scanner-patch-gains-and-automation-limits/",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 9
     },
     {
       "id": 2967,
@@ -4289,6 +4348,20 @@
       "first_date": "2026-04-01",
       "last_date": "2026-04-01",
       "appearances": 8
+    },
+    {
+      "id": 2977,
+      "title": "Messages API の長い応答は Resumable Messages で続きから再開し、再開回数に上限を付ける",
+      "point": "応答が `max_tokens`、サーバーの時間切れ、`pause_turn` で止まったとき、再開用のトークンが返ることがあり、それを送ると続きから書かせられます。ベータヘッダー `resumption-2026-10-08` と `resumption={\"type\": \"enabled\"}` を付けて使います。Python SDK の `BetaAutoResumeMiddleware(max_resumes=3)` なら、自動で再開して1つの応答にまとめます。注意点は次の4つです。   - 再開は毎回新しいリクエストで、それまでの出力も入力として課金される   - トークンの期限は24時間   - 再試行すると、サーバー側のツールがもう一度動くことがある   - 短い応答ではトークンが返らないことがある",
+      "source_title": "Resumable Messages（Claude Platform Docs）",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+      "tags": [
+        "API",
+        "新機能"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 7
     },
     {
       "id": 2972,
@@ -7934,6 +8007,20 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2980,
+      "title": "保存済みログインの「Always allow」は影響の小さいサイトだけにし、メールや管理者アカウントには使わない",
+      "point": "12/22 に公式アカウントが改めて発表しました。既定の「Ask every time」は毎回パスキーで承認します。「Always allow」は確認なしでサインインでき、暗号鍵は Anthropic が持ちます。解説記事は、送金・本人確認・主なメール・パスワード管理・管理者アカウントには使わないよう勧めています。   - 保存したパスワードは90日で切れる   - ログインを削除しても、すでに入っているサイトからはサインアウトされない（クラウドブラウザは最後の利用から最大7日）   - 米国の Pro・Max・Ultra 向けベータで、**日本からは保存済みログインの表示・管理ができず**、Windows 版と Claude in Chrome も未対応",
+      "source_title": "Claude Saved Logins Are Live in Beta（DEV Community, 12/23）",
+      "source_url": "https://dev.to/paullovelace/claude-saved-logins-are-live-in-beta-passkey-approval-90-day-expiry-and-the-always-allow-risk-2ff5",
+      "tags": [
+        "API",
+        "新機能"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 4
     },
     {
       "id": 2960,
@@ -13665,6 +13752,19 @@
       "appearances": 3
     },
     {
+      "id": 2983,
+      "title": "3D Builds は最初に寸法を伝え、直したい場所を丸で囲んで指示する",
+      "point": "Day 22 の追加のコツです。大きさの制約を最初に書き、修正は場所を丸で囲んで変更点を伝えます。正確な寸法は「Parts」で指定します。Pro・Max・Ultra のベータです。",
+      "source_title": "The Claude Code Daily（12/22分）",
+      "source_url": "https://www.claudecodedaily.com/",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 2
+    },
+    {
       "id": 2966,
       "title": "Opus 5.6 の確認しすぎは、CLAUDE.md で「変更分のテストは1回、全体は最後に1回」と決めて抑える",
       "point": "Opus 5.6 は以前より自分で確認する回数が多く、時間が延びることがあります。Anthropic のガイドは、CLAUDE.md に「変えた部分のテストは1回、全テストは最後に1回」「通ったテストの再実行や性能比較は頼まれた時だけ」と書く方法を勧めています。再現しにくい不具合や移行など危険な変更は例外にし、必要なだけ確認させます。頼んでいない作業は、実行せず最後に一覧で出させます。",
@@ -18578,6 +18678,33 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2979,
+      "title": "アーティファクトでカメラとマイクを使い、動きや声に反応するアプリを作る",
+      "point": "Web 版とデスクトップ版の全プランで使えます（Enterprise は管理者が有効にする必要あり）。体の動きで操作するゲームや、声・音楽に反応するアプリを、別の場所に公開しなくても試せます。許可はアーティファクトごとに求められるので、他人が作ったものは用途を確かめてから許可します。Opus 5.6 でなくても作れます。",
+      "source_title": "Anthropic's Claude Artifacts Now Access Your Camera and Microphone（AlphaSignal, 12/22）",
+      "source_url": "https://alphasignal.ai/news/anthropic-s-claude-artifacts-now-access-your-camera-and-microphone",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 1
+    },
+    {
+      "id": 2985,
+      "title": "デスクトップ版で Opus 5.6 / Sonnet 5.6 が灰色なら、更新して再起動する",
+      "point": "Anthropic の Addy Osmani 氏が案内した対処です。Enterprise は管理者が有効にするまで使えないので、直らなければ管理者に確かめます。5.6 が指示を無視するという報告も認識していて、調査のためセッション ID の提供を求めています。起きた時は ID を控えて報告します。",
+      "source_title": "The Claude Code Daily（12/22分）",
+      "source_url": "https://www.claudecodedaily.com/",
+      "tags": [
+        "API",
+        "モデル"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24",
+      "appearances": 1
     },
     {
       "id": 2973,
@@ -30929,6 +31056,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-24",
+      "highlights": [
+        "Claude API の長い応答は、途中で止まっても続きから再開できる — 新しいベータ機能 Resumable Messages。再開のたびに前の出力が入力として課金されるので、回数の上限を決めて使う",
+        "Opus 5.6 のプロンプトは全部書き直さず、困った症状にだけ対処の文を足す — 効果と副作用の数字が公式ガイドに載っている"
+      ]
+    },
+    {
       "date": "2026-12-23",
       "highlights": [
         "5.6 に替わると effort は medium に戻る — 5.5 用に保存した effort と自動圧縮の設定は引き継がれないので、`/effort` と `/autocompact` で設定し直す",
@@ -32742,5 +32876,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-23T08:00:05.506726"
+  "generated_at": "2026-12-24T08:00:05.660695"
 }
