@@ -529,6 +529,21 @@
       "appearances": 31
     },
     {
+      "id": 2998,
+      "title": "レビューの自動化は、変更の危険度で「人の承認の人数」を分けてから進める",
+      "point": "解説記事が紹介する Claude Code チームの分け方は、低（文書など）は自動検査が通れば人の承認なし、中（通常の変更）は1人、高（最も危険なコード）は2人です。AI の承認は人数に数えず、CI の設定ファイルには必ず人が入ります。`/code-review` は全プランで使え、`/code-review medium` のように深さを指定できます。PR ごとの自動レビューと承認は Team・Enterprise 向けです。Anthropic は、取り消しになった PR が6月から9月で40%以上減ったとしていますが、社内の数字で、レビュー自動化だけの効果とは示されていません。",
+      "source_title": "Claude Codeの使い方12選（AI Heartland, 12/24）",
+      "source_url": "https://ai-heartland.com/explain/boris-claude-code-usage/",
+      "tags": [
+        "Claude Code",
+        "API",
+        "自動化"
+      ],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 30
+    },
+    {
       "id": 1169,
       "title": "メモリーとProjectsを組み合わせて\"育つAI\"にする",
       "point": "Chat Memoryが全ユーザーに開放され、会話中に好み・文脈・事実を自動で記録する。Projects（前提情報の固定）とメモリー（会話から学んだことの蓄積）を併用すると、使い込むほど賢くなる。",
@@ -858,6 +873,35 @@
       "first_date": "2026-06-26",
       "last_date": "2026-06-26",
       "appearances": 23
+    },
+    {
+      "id": 2993,
+      "title": "Projects とクラウドに大きな仕事を任せる前に、引き継がれない設定と使用量を確かめる",
+      "point": "作者は仕事の約95%を Projects に渡し、ほぼすべてをクラウドで動かしています。同じようにする前に、公式ドキュメントの次の点を確かめます。   - クラウドのスレッドは `CLAUDE.md` とスキルを読むが、`.mcp.json` のサーバーと、`.claude/settings.json` のフック・許可ルール・環境変数は読まない   - フックや社内環境が必要な作業は、自分の PC で動かすスレッド（Remote Control）に回す   - スレッドは1つずつが1セッション分の使用量になり、単独のセッションより早く上限に届く（特に Pro）   - コードは github.com が前提で、GitHub Enterprise Server・GitLab・Bitbucket は対象外",
+      "source_title": "Claude Code開発者「今の私の使い方」12選を紹介（ITmedia AI＋, 12/24）",
+      "source_url": "https://www.itmedia.co.jp/aiplus/article/2612/24/2000004363/",
+      "tags": [
+        "CLAUDE.md",
+        "MCP/プラグイン",
+        "製品機能"
+      ],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 21
+    },
+    {
+      "id": 2996,
+      "title": "後回しになりがちな保守作業は、週1回のスケジュールタスクに1本ずつ移す",
+      "point": "作者が毎週任せているのは、使われていないコードの削除、クラッシュを探すファジング、不安定なテストの修正、CI の高速化、ドキュメントの更新などです。`/schedule` か claude.ai/code/routines で作ります。実行のたびに使用量を消費するので、1本だけ作って使用量を見てから増やします。`/schedule` は API キーでは使えず、claude.ai のサブスクリプションでのログインが必要です。",
+      "source_title": "How Boris Cherny Uses Claude Code Now（explainx.ai, 12/24）",
+      "source_url": "https://explainx.ai/blog/boris-cherny-how-i-use-claude-code-12-tips-december-2026",
+      "tags": [
+        "API",
+        "自動化"
+      ],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 21
     },
     {
       "id": 2724,
@@ -2465,6 +2509,17 @@
       "first_date": "2026-05-04",
       "last_date": "2026-05-04",
       "appearances": 11
+    },
+    {
+      "id": 2990,
+      "title": "手順を細かく書かず、目標・根拠にするデータ・合格の基準・頻度を伝える",
+      "point": "同僚に頼むように、短く、ただし曖昧にせず書きます。例は「CI のデータを使い、不安定なテストの根本原因を漏れなく直す。これを毎週続ける」です。任せる範囲を広げてよいかは、報告だけを読んで何を試したか分かるかで判断します。分からなければ、先に `verify` の手順を直します。",
+      "source_title": "Claude Codeの使い方12選（AI Heartland, 12/24）",
+      "source_url": "https://ai-heartland.com/explain/boris-claude-code-usage/",
+      "tags": [],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 10
     },
     {
       "id": 2978,
@@ -5099,6 +5154,19 @@
       "appearances": 7
     },
     {
+      "id": 2997,
+      "title": "Windows の auto mode は 2.1.358 で `rm` の判定が改善。それでも消えて困る物は別の手段で守る",
+      "point": "12/24 の更新で、Git Bash の `cd out && rm -rf *` のように対象が明記されていない `rm` を、すぐに確認・拒否せず auto mode が調べるようになりました。確認が減る一方、auto mode は安全を保証するものではないと公式も書いています。コミットやバックアップを先に済ませ、触らせたくない操作は deny ルールに入れます。   - 誤って止められた操作は、`/permissions` の「Recently blocked」から許可できる   - 作者は「全プランで無料」と紹介しているが、公式ドキュメントでは Enterprise と API・クラウド経由の利用で、判定の分もトークン使用量に数えられる",
+      "source_title": "Claude Code changelog（公式, 12/24）",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "tags": [
+        "API"
+      ],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 6
+    },
+    {
       "id": 2971,
       "title": "データ保持の条件がある組織は、`ANTHROPIC_DEFAULT_OPUS_MODEL` で Opus 5.5 に留める",
       "point": "Opus 5.6 は原則30日のデータ保持が必要です。保持なし（ZDR）の契約では、5.6 の対象と確認されるまで 5.5 を使います。この環境変数で既定の Opus を固定でき、その場だけ戻すなら `/model claude-opus-5-5` です。Enterprise では管理者が有効にするまで 5.6 は使えません。Bedrock には日本向けの `jp.` がまだなく、`global.` を選ぶと国外で処理される可能性があります。",
@@ -6398,6 +6466,19 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 6
+    },
+    {
+      "id": 2994,
+      "title": "プロジェクト同士のメッセージは「Allow once」から始め、機密を扱うプロジェクトでは切る",
+      "point": "「Docs のプロジェクトに、古いエンドポイントが残るページを聞いて」のように頼むと、別のプロジェクトの Claude に質問や決定事項を送れ、返事は元の会話に届きます。初回は送る文面が表示され、Allow once / Always allow / Deny を選びます。Always allow は、以後その2つのプロジェクトの間で確認なしにやり取りできる設定です。**既定でオン**なので、不要なら「Project settings > General」の「Let this project and other projects message each other」を切ります（Always allow の選択も消えます）。Pro・Max・Ultra のベータです。",
+      "source_title": "Message another project（Claude Code Docs）",
+      "source_url": "https://code.claude.com/docs/en/claude-projects",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 5
     },
     {
       "id": 2915,
@@ -8007,6 +8088,19 @@
       "first_date": "2026-03-05",
       "last_date": "2026-03-05",
       "appearances": 5
+    },
+    {
+      "id": 2995,
+      "title": "自作のプラグインやスキルは `claude plugin eval` で「無しの場合との差」を測る",
+      "point": "「Advent of Claude 2026」Day 23 の紹介です。同じ課題をプラグイン有り・無しで3回ずつ実行して採点し、差を出します。両方とも満点なら、そのプラグインの効果とは言えません。   - `claude plugin eval init` で、Claude と対話しながら課題と採点基準を作る   - 試作中は `--runs 1 --ablation none` で軽く回し、判断する時は既定の3回比較に戻す   - 1課題につき6回動くので、`--max-cost-usd` で費用の上限を付ける（既定は上限なし）   - `--threshold` を下回ると終了コード 1 になるので、CI の合否判定に使える",
+      "source_title": "Plugin commands reference（Claude Code Docs）",
+      "source_url": "https://code.claude.com/docs/en/plugins/cli-reference",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 4
     },
     {
       "id": 2980,
@@ -10234,6 +10328,19 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 2989,
+      "title": "動作確認の手順を `verify` スキルにして、Claude に自分の変更を最後まで試させる",
+      "point": "`.claude/skills/verify/SKILL.md` に、起動方法、正常な入力、空・大きい値・不正な値、ログの確認、「試したこと・試せなかったこと」の報告を書きます。スキルは下位フォルダにも置けるので、部品ごとに確認手順を分けられます。   - 国内の解説記事の小さな試験（小さな CLI、Haiku 5.5）では、数字でない入力まで試したのは、変更だけ頼んだ場合 0/3回、`/verify` を実行した場合 3/3回、自作の手順がある場合 9/9回でした   - 同じ記事では、文章で「verify スキルで確かめて」と頼むと付属スキルが見つからなかったため、`/verify` と直接入力するのが確実です   - 大きなコードベースで同じ結果になるかは未検証です",
+      "source_title": "How Boris Cherny Uses Claude Code Now（explainx.ai, 12/24）",
+      "source_url": "https://explainx.ai/blog/boris-cherny-how-i-use-claude-code-12-tips-december-2026",
+      "tags": [
+        "モデル"
+      ],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 3
     },
     {
       "id": 2968,
@@ -18678,6 +18785,31 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 2991,
+      "title": "性能改善は「速くして」ではなく、測れる数字の目標で頼む",
+      "point": "「CI 時間の90パーセンタイルを5分未満に」「押してから500ミリ秒未満で表示」のように頼み、届くまで繰り返させます。測る手段がないと達成を確かめられないので、1 の確認手段とセットで使います。解説記事は「テストは通り続けること」「数字のために機能を削らないこと」という条件を足すよう勧めています。",
+      "source_title": "How Boris Cherny Uses Claude Code Now（explainx.ai, 12/24）",
+      "source_url": "https://explainx.ai/blog/boris-cherny-how-i-use-claude-code-12-tips-december-2026",
+      "tags": [],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 1
+    },
+    {
+      "id": 2992,
+      "title": "製品・デザイン・脅威モデルの方針を、CLAUDE.md とは別のファイルでリポジトリに置く",
+      "point": "例は `PRODUCT.md`（何を大事にするか）、`DESIGN.md`（見た目と操作の原則）、`SECURITY.md`（守るものと想定する脅威）です。脅威モデルがないと、Claude が最悪の場合を想定しすぎて慎重になりすぎることがあります。`CLAUDE.md` にはコマンドと規約を書き、これらのファイルの場所と読む場面を示します（自動で必ず読まれるとは書かれていません）。作者も試し始めた段階で、効果の実測はありません。",
+      "source_title": "Claude Codeの使い方12選（AI Heartland, 12/24）",
+      "source_url": "https://ai-heartland.com/explain/boris-claude-code-usage/",
+      "tags": [
+        "CLAUDE.md",
+        "モデル"
+      ],
+      "first_date": "2026-12-25",
+      "last_date": "2026-12-25",
+      "appearances": 1
     },
     {
       "id": 2979,
@@ -31056,6 +31188,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-25",
+      "highlights": [
+        "Claude に「自分で動かして確かめる手段」を渡す — 作者の12項目のうち、解説記事が最重要と紹介している項目。確認手順を `verify` スキルにしてリポジトリに置く",
+        "手順ではなく「終わったと言える状態」と数字の目標を渡す — 新しいモデルほど、細かい手順より明確なゴールが効くという助言"
+      ]
+    },
+    {
       "date": "2026-12-24",
       "highlights": [
         "Claude API の長い応答は、途中で止まっても続きから再開できる — 新しいベータ機能 Resumable Messages。再開のたびに前の出力が入力として課金されるので、回数の上限を決めて使う",
@@ -32876,5 +33015,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-24T08:00:05.660695"
+  "generated_at": "2026-12-25T08:00:06.064059"
 }
