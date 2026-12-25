@@ -3605,6 +3605,17 @@
       "appearances": 9
     },
     {
+      "id": 3004,
+      "title": "合格条件はコードより先に1文で書き、わざと壊して検査が落ちるか確かめる",
+      "point": "後から書くと「今のコードの動き」をなぞった条件になりがちなので、チケットや仕様から先に作ります。記事の例では、「合計がちょうど10%下がる」という条件は送料まで割り引くバグを見逃し、「割引額は小計の10%」という条件なら見つけられました。   - 失敗したら、条件ではなく機能のほうを直させる   - auto mode が判断するのは「コマンドを実行してよいか」だけで、機能が正しいかは確かめない   - 1つの検査で分かるのは1つの流れだけなので、条件そのものは人が読む   - 記事の公開元は、例に使われた検査ツール（Kane CLI）の開発元。考え方は普通のテストにも使える",
+      "source_title": "How Boris Cherny Uses Claude Code: 12 Tips and the Check Behind Them（TestMu AI, 12/24）",
+      "source_url": "https://www.testmuai.com/blog/boris-cherny-claude-code/",
+      "tags": [],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 8
+    },
+    {
       "id": 2954,
       "title": "音声モードでスライド・文書・表の作成を頼み、作りながら話し続ける",
       "point": "声でスライドや文書、スプレッドシートを頼むと、Claude が作っている間も会話を続けられます。つないだツール（カレンダーなど）も裏で使えるので、手がふさがっている時の予定確認にも使えます。作業の依頼は Pro・Max・Ultra・Team でベータ、音声モードの50言語対応は全プランです（英語以外はベータ）。機能の発表は 12/17 で、Day 20 はその使い方の紹介です。",
@@ -5152,6 +5163,21 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 7
+    },
+    {
+      "id": 3002,
+      "title": "`/batch` で大きな変更を5〜30個に分ける前に、main へのマージと `.worktreeinclude` を済ませる",
+      "point": "`/batch migrate src/ from JavaScript to TypeScript` のように頼むと、Claude がコードを調べて分割案を出します。承認すると、1つずつ別のエージェントと git worktree で進め、テストを実行して PR を出します。始める前に次の点を確かめます。   - worktree は既定でリモートの既定ブランチから作られる。必要な変更は先に main へ入れる。未プッシュのコミットを使うなら、設定の `worktree.baseRef` を `\"head\"` にする   - `.env` など gitignore 対象のファイルはコピーされない。必要なものを `.worktreeinclude` に書く   - 並列の分だけトークンを使うので、まず1フォルダで試す。`/batch` の成功率や費用の公式な数字は見つかっていない   - git 以外（SVN など）でも、`WorktreeCreate` フックを用意すれば使える（2.1.281 以降）",
+      "source_title": "The Claude Code Daily（12/24分）",
+      "source_url": "https://www.claudecodedaily.com/",
+      "tags": [
+        "Claude Code",
+        "エージェント",
+        "生産性"
+      ],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 6
     },
     {
       "id": 2997,
@@ -8090,6 +8116,17 @@
       "appearances": 5
     },
     {
+      "id": 3009,
+      "title": "自分の文体は「AI の下書きをどう直したか」から取り出してテンプレートにする",
+      "point": "自分の文章と、AI の下書きを直した跡から癖を取り出し、テンプレートと言い換えの辞書にした実験です。直さずに済んだ文は68%（53文中36文）から84%（63文中53文）に増えました。ただし1人が1回直しただけの小さな比較で、癖ありの版だけ別の整形スキルも通しています。AI が書いた感想は本人の気持ちとずれたため、材料に気持ちがない部分は本人が書く欄として残す形に直しています。",
+      "source_title": "自分の文章の癖をtsuzuriに覚えさせたら、直す文は減るのか試してみた（Qiita, 12/25）",
+      "source_url": "https://qiita.com/haruto-kamijo/items/e1a7ed98dc4a5cc717e4",
+      "tags": [],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 4
+    },
+    {
       "id": 2995,
       "title": "自作のプラグインやスキルは `claude plugin eval` で「無しの場合との差」を測る",
       "point": "「Advent of Claude 2026」Day 23 の紹介です。同じ課題をプラグイン有り・無しで3回ずつ実行して採点し、差を出します。両方とも満点なら、そのプラグインの効果とは言えません。   - `claude plugin eval init` で、Claude と対話しながら課題と採点基準を作る   - 試作中は `--runs 1 --ablation none` で軽く回し、判断する時は既定の3回比較に戻す   - 1課題につき6回動くので、`--max-cost-usd` で費用の上限を付ける（既定は上限なし）   - `--threshold` を下回ると終了コード 1 になるので、CI の合否判定に使える",
@@ -10328,6 +10365,33 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 3008,
+      "title": "SKILL.md は「どの手順書を開くか」の案内役にし、変更の影響度で確認の重さを変える",
+      "point": "Kintone 開発用スキルの作例です。入口の `SKILL.md` は依頼に応じて `layout.md`（画面）、`build.md`（開発）、`records.md`（記録）、`handoff.md`（引き継ぎ）などを開かせます。変更の影響を5段階で判定し、大きい変更では期待結果を業務担当者と合わせて試験計画に残し、別のサブエージェントにレビューさせます。判断の記録を残すので、新しいチャットでも相談中か決定済みかを区別して答えられたそうです。著者自身の架空データでの試行で、効果の数値はありません。",
+      "source_title": "ClaudeスキルでKintone開発を標準化する（Qiita, 12/25）",
+      "source_url": "https://qiita.com/NestRec/items/e8fa92f1cbef489def3f",
+      "tags": [
+        "エージェント"
+      ],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 3
+    },
+    {
+      "id": 3010,
+      "title": "休む時間を守りたいなら「設定 > Wellbeing」で Quiet hours を入れる",
+      "point": "Day 24 の紹介です。曜日と時間帯を決めておくと、その間に Claude を開いたときに通知が出ます。「Continue」で続けられるので、強制的に止まるわけではありません。一定時間使うと知らせる休憩リマインダーも同じ画面にあります。Free・Pro・Max・Ultra のベータで、設定は Web 版かデスクトップ版で行い、モバイルにも反映されます。古い画面では「Settings > Time and focus」です。",
+      "source_title": "Set break reminders and quiet hours（Claude Help Center）",
+      "source_url": "https://support.claude.com/en/articles/15672868",
+      "tags": [
+        "新機能",
+        "製品機能"
+      ],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 3
     },
     {
       "id": 2989,
@@ -13857,6 +13921,22 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 3003,
+      "title": "Managed Agents の定期実行は、1回ごとの予算を付け、手動で1回動かしてから任せる",
+      "point": "Day 24 の紹介です。エージェント、環境、最初の指示、cron の時刻、タイムゾーンをまとめて登録すると、時刻が来るたびに新しいセッションが始まります。自分のサーバーは要りません（API のベータ機能）。   - `budget` は**1回ごと**の上限で、合計の上限ではない。単位はセントなので `\"2000\"` は20ドル   - 登録したら手動実行で確かめる。停止中でも手動実行はできる   - 開始は最大9分遅れることがある   - レート制限で失敗した回は再試行されず、次の予定まで動かない。使っているモデルが廃止されると、定期実行が一時停止する（AWS 版は動作が異なる）",
+      "source_title": "Scheduled deployments（Claude Platform Docs）",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments",
+      "tags": [
+        "API",
+        "エージェント",
+        "モデル",
+        "新機能"
+      ],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 2
     },
     {
       "id": 2983,
@@ -18785,6 +18865,45 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 3005,
+      "title": "複雑な変更は、質問しながら読める解説アーティファクトを作らせ、レビューに添える",
+      "point": "初めて触るコードや Claude が作った複雑な仕組みは、操作できるアーティファクトや動画で説明させます。設計のトレードオフや重要な判断を追加で質問し、できたものをコードレビューや設計の議論で共有します。アーティファクトは claude.ai 上の Web ページで、最初は作成者だけが見られます。社内コードを含むときは、共有範囲を確かめてから渡します。作者の Boris Cherny 氏は、対話式のホワイトボードもアーティファクトとして頼めば作れると答えています。",
+      "source_title": "Claude Code開発者によるClaude Codeの最新活用テクニック 2026年12月（Qiita, 12/25）",
+      "source_url": "https://qiita.com/yarai/items/bdd5f21e151e73b10ecf",
+      "tags": [],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 1
+    },
+    {
+      "id": 3006,
+      "title": "以前失敗した頼みごとを一回り大きくして再挑戦し、ずれたら「足りなかった情報」を渡す",
+      "point": "モデルが良くなっても、使う側は昔の失敗の印象で仕事を小さく頼みがちです。「テストを1つ直す」を「全テストを直し、その状態を保つ」に、「一部を作る」を「全体を設計して作り、重要な判断だけ相談する」に広げてみます。だめなら1〜2か月後にもう一度試します。判断がずれたときは、何が見えていれば正しく判断できたかを考え、そのログやツール（MCP）を使えるようにします。作者個人の助言で、効果の実測はありません。",
+      "source_title": "Claude Code開発者によるClaude Codeの最新活用テクニック 2026年12月（Qiita, 12/25）",
+      "source_url": "https://qiita.com/yarai/items/bdd5f21e151e73b10ecf",
+      "tags": [
+        "モデル",
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 1
+    },
+    {
+      "id": 3007,
+      "title": "Projects で自分の PC が必要な作業は、「＋」メニューからローカルフォルダを指定して任せる",
+      "point": "「なくなった」という声に、Anthropic の担当者が今も使えると答えました。**先にプロジェクトを作り**、その会話の「＋」から「Work in a local folder」を選びます。社内環境やローカルのデータベースが必要な作業に向きます。   - フックと許可ルールは、その PC の設定が使われる（クラウドのスレッドでは、リポジトリのフックや許可ルールは使われない）   - 既定は auto mode で、そのフォルダの編集やコマンドは毎回の確認なしに進む   - 同じフォルダで2つのスレッドを動かすと上書きし合うことがあるので、git なら「Worktree」をオンにする   - PC がスリープすると止まる。Claude Code 2.1.302 以降が必要   - 全体をまとめる Claude はクラウドで動き、その分はプランの使用量に含まれる",
+      "source_title": "Let Claude coordinate ongoing work with Projects（Claude Code Docs）",
+      "source_url": "https://code.claude.com/docs/en/claude-projects",
+      "tags": [
+        "Claude Code",
+        "API"
+      ],
+      "first_date": "2026-12-26",
+      "last_date": "2026-12-26",
+      "appearances": 1
     },
     {
       "id": 2991,
@@ -31188,6 +31307,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-26",
+      "highlights": [
+        "大きな一括変更は `/batch` で分担させる。ただし先に main へのマージと `.worktreeinclude` を済ませる — 準備を忘れると、分担した全エージェントが古いコードや設定ファイルのない状態で始まる",
+        "合格条件は、Claude がコードを書く前に1文で厳密に書く — 条件があいまいだと、バグのあるコードでも「合格」になる"
+      ]
+    },
+    {
       "date": "2026-12-25",
       "highlights": [
         "Claude に「自分で動かして確かめる手段」を渡す — 作者の12項目のうち、解説記事が最重要と紹介している項目。確認手順を `verify` スキルにしてリポジトリに置く",
@@ -33015,5 +33141,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-25T08:00:06.064059"
+  "generated_at": "2026-12-26T08:00:06.599998"
 }
