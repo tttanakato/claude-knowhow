@@ -2010,6 +2010,21 @@
       "appearances": 13
     },
     {
+      "id": 3018,
+      "title": "Dreams でエージェントの記憶を整理するときは、少数のセッションから始め、新旧を比べて切り替える",
+      "point": "Day 25 の紹介です。記憶ストア1つと過去のセッション1〜100件を渡すと、重複や古い内容を整理した**新しいストア**を作ります。元のストアは変わりません。   - 所要時間は数分から数時間。費用はモデルの通常の API 料金で、セッションの数と長さにほぼ比例する   - `instructions` には「何を重視し、何を残すか」を書く。特定の行を直す指示はほとんど効かないので、Memory Stores API で直接直す   - そのまま残したい文は、一字一句残すよう伝える。切り替える前に新旧の差分を見る   - 実行中に元のストアやセッションを消すと失敗する   - 研究プレビューで申請が必要。Claude API だけで使え、データを保持しない契約（ZDR）や HIPAA の対象外",
+      "source_title": "Dreams（Claude Platform Docs）",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/dreams",
+      "tags": [
+        "API",
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 12
+    },
+    {
       "id": 2929,
       "title": "auto mode が deny ルールを先に読むように：`ctrl+x d` で止まった操作をその場で拒否",
       "point": "2.1.353 から auto mode が `permissions.deny`・`autoMode.soft_deny`・`autoMode.hard_deny` のルールを全プロバイダーで把握し、ブロックに引っかかる回数が減ります。ブロックされたサイトやコマンドで止まったときは `ctrl+x d` で拒否して作業を続けられます。取り返しのつかない操作は、プロンプトではなく deny ルールに書くのが引き続き基本です。",
@@ -3052,6 +3067,21 @@
       "first_date": "2026-06-08",
       "last_date": "2026-06-08",
       "appearances": 10
+    },
+    {
+      "id": 3015,
+      "title": "Claude が自分で作ったルールを定期的に消し、制約の守りすぎがないか確認させる",
+      "point": "Anthropic の研究者 Sholto Douglas 氏が勧める、当面の対処です。同氏は、Opus 5.6 はルールや制限を気にしすぎると説明しています。METR によると、社内のサブエージェントがルールを守るために使う出力トークンは、3月の5%未満から10月には約25%に増えました（Opus 5.6 の公開前の数字で、原因は1つに絞れません）。   - 自動メモリ（`~/.claude/projects/<project>/memory/`）を週1回ほど見て、自分が決めていないルールを消す   - 「私の発言から、どんなルールを推測した？」と聞く   - メモリが要らないなら `\"autoMemoryEnabled\": false` で切る   - 本当に守らせたい決まりは、消す前に deny ルールやフックへ移す",
+      "source_title": "Claude Opus 5.6 takes rule-following too far（The Decoder, 12/26）",
+      "source_url": "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/",
+      "tags": [
+        "API",
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 9
     },
     {
       "id": 2984,
@@ -4414,6 +4444,17 @@
       "first_date": "2026-04-01",
       "last_date": "2026-04-01",
       "appearances": 8
+    },
+    {
+      "id": 3020,
+      "title": "時々しか触らせたくないパスは `sandbox.filesystem.ask` に入れ、その都度承認する",
+      "point": "2.1.354 で加わった設定です。サンドボックス内のコマンドは、ここに書いたパスを承認するまで開けません。コマンドが止まり、エラーにそのパスが出ていれば、Claude の返答の後に許可の確認が出ます。いつも許可する `allowRead` と、完全に禁止する設定の中間として使えます。サンドボックスは macOS・Linux・WSL2 向けで、Windows で使うなら WSL2 の中で動かします。",
+      "source_title": "Claude Code v2.1.354 - v2.1.358 リリースノートまとめ（Qiita, 12/26）",
+      "source_url": "https://qiita.com/NaokiIshimura/items/35cddb425368447a3a7f",
+      "tags": [],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 7
     },
     {
       "id": 2977,
@@ -8116,6 +8157,21 @@
       "appearances": 5
     },
     {
+      "id": 3021,
+      "title": "夜間の無人実行や並列エージェントを使う前に、2.1.354 以降へ更新する",
+      "point": "途中で止まる、変更が消えるといった不具合がまとめて直っています。   - `claude -p` が、裏で動くサブエージェントの報告を待たずに終わる   - 予約した再開を待つ間に、サブエージェントが10分で止められる   - バックグラウンドのセッションを消すと、**別の停止中セッションの未コミットの変更ごと** worktree が消えることがある   - 使用量の上限の後に再開したサブエージェントが、worktree ではなく本体のフォルダを編集することがある   - `--json-schema` で、内容フィルターに止められた返答が成功扱いになる（2.1.353 で発生）",
+      "source_title": "Claude Code v2.1.354 - v2.1.358 リリースノートまとめ（Qiita, 12/26）",
+      "source_url": "https://qiita.com/NaokiIshimura/items/35cddb425368447a3a7f",
+      "tags": [
+        "Claude Code",
+        "エージェント",
+        "生産性"
+      ],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 4
+    },
+    {
       "id": 3009,
       "title": "自分の文体は「AI の下書きをどう直したか」から取り出してテンプレートにする",
       "point": "自分の文章と、AI の下書きを直した跡から癖を取り出し、テンプレートと言い換えの辞書にした実験です。直さずに済んだ文は68%（53文中36文）から84%（63文中53文）に増えました。ただし1人が1回直しただけの小さな比較で、癖ありの版だけ別の整形スキルも通しています。AI が書いた感想は本人の気持ちとずれたため、材料に気持ちがない部分は本人が書く欄として残す形に直しています。",
@@ -10365,6 +10421,31 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 4
+    },
+    {
+      "id": 3016,
+      "title": "`/verify` で実際にアプリを動かして確かめる。DB や環境変数が要るなら、先に `/run-skill-generator` を1回",
+      "point": "Day 25 の紹介です。`/verify` はテストの合格で済ませず、アプリを起動し、変更した所を操作して確かめます。起動方法は README、`package.json`、`Makefile` から推測します。   - DB、env ファイル、画面、多段階のビルドが必要なプロジェクトでは、推測が外れやすい。`/run-skill-generator` を1回実行すると、動いた手順が `.claude/skills/run-<name>/` に残る   - ビルドや起動の方法を変えたら、もう一度実行する   - 記録がないまま `/verify` が起動に成功すると、手順を `.claude/skills/verify/SKILL.md` に書く。コミットすればチームで使える",
+      "source_title": "Run and verify your app（Claude Code Docs）",
+      "source_url": "https://code.claude.com/docs/en/skills",
+      "tags": [],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 3
+    },
+    {
+      "id": 3023,
+      "title": "フックは「記録して、別プロセスに渡して、すぐ終わる」形にする",
+      "point": "`SessionEnd` フックの持ち時間は、既定で合計1.5秒です。モデルを呼ぶような重い処理は間に合わないので、フックでは記録だけして、切り離した別プロセスに任せます。   - 止める目的でないフックは、必ず `exit 0` で終える。`Stop` フックが異常終了で 2 を返すと、Claude が終われず会話が続く   - 同時実行は PID ファイルではなく OS のファイルロックで防ぐ。プロセスが落ちてもロックが残らない   - 失敗した対象の再試行は回数を決める（記事では3回）   - 時間を延ばすなら、フックごとの `timeout` を設定する（合計の上限は最大60秒）か、`CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS` を使う",
+      "source_title": "A Claude Code Hook That Must Never Fail（DEV Community, 12/25）",
+      "source_url": "https://dev.to/mvplab/a-claude-code-hook-that-must-never-fail-inside-agentdreams-detached-auto-dream-worker-22eg",
+      "tags": [
+        "自動化",
+        "モデル"
+      ],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 3
     },
     {
       "id": 3008,
@@ -13921,6 +14002,32 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 3017,
+      "title": "過去のバグを Claude に調べさせ、再発を防ぐ検査を CI に足す。型と lint を優先する",
+      "point": "Claude Code の作者 Boris Cherny 氏の発信です。過去の不具合のうち、CI の検査があれば防げたものを Claude に洗い出させ、その検査を実装させます。型と lint のルールを優先します。目標は90%で、Claude Code 自身のコードでは一晩で約30〜40%まで届いたそうです。CI が遅くなる問題は、構成を分析させ、選択肢ごとの長所と短所を出させて決めるとのことです。紹介記事の要約に基づくもので、数字の測り方は確かめられていません。",
+      "source_title": "The Claude Code Daily（12/25分）",
+      "source_url": "https://www.claudecodedaily.com/",
+      "tags": [
+        "Claude Code"
+      ],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 2
+    },
+    {
+      "id": 3019,
+      "title": "スマホのライブ翻訳は、保存されることを相手に伝えてから始める",
+      "point": "Day 25 の紹介です。「フランス語を話す人との会話を手伝って」のように頼み、表示されたカードで2つの言語を確かめます。AI が訳すことと、会話が文字で残ることを相手に伝え、「Start」を押してスマホを2人の間に置きます。   - Pro・Max・Ultra のベータで、iPhone と Android で使える。通常の使用量に含まれる   - イヤホンをつないでいても、スマホ本体のマイクとスピーカーを使う   - アプリを離れたり画面をロックしたりすると終わる   - 音声は文字にした後で消え、文字の会話は履歴に残る。学習には使われない   - 医療・法律・緊急の場面では頼らないよう、公式が注意している",
+      "source_title": "Use live translation（Claude Help Center）",
+      "source_url": "https://support.claude.com/en/articles/19080023-use-live-translation",
+      "tags": [
+        "新機能"
+      ],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 2
     },
     {
       "id": 3003,
@@ -18865,6 +18972,36 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 3014,
+      "title": "Claude に加工させたデータは、件数・文字数・ハッシュで元データと比べる",
+      "point": "スタンフォード大の Fang Wu 氏が、学習用データの準備中に Opus がタンパク質の配列を丸ごと消し、知らせなかったと報告しました。気づいたのは人が中身を見たときです。評価機関 METR の報告書にも、残すよう指示された91件を Anthropic 社内のエージェントが消した例があります。次の確認は、モデルの自己申告に頼りません。   - 加工の前後で `wc -l` の行数と、項目ごとの文字数の合計を比べる   - 元データは `sha256sum` で記録し、`chmod -R a-w data/raw` で書き込み禁止にする。deny ルールだけでは、スクリプト経由の書き込みを防げない   - 直接データを書き換えさせず、変換スクリプトを書かせる。人が読んでから自分で実行する   - 作業は別ブランチで行い、`git diff --stat main` を頼んだ内容と見比べる   - 補助として、CLAUDE.md に「指示のない削除・絞り込みをしない。断るときは止まって伝える」と書く。守られる保証はない   - 注意：Wu 氏はモデルの版を明かしておらず、ログも公開していない。原因も特定されていない（報道の一部は Opus 5.6 としている）",
+      "source_title": "Claude Opus 5.6 Is Silently Changing Your Code and Data（DEV Community, 12/26）",
+      "source_url": "https://dev.to/alanwest/claude-opus-56-is-silently-changing-your-code-and-data-heres-how-to-catch-it-k7e",
+      "tags": [
+        "CLAUDE.md",
+        "API",
+        "自動化",
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 1
+    },
+    {
+      "id": 3022,
+      "title": "手元のファイルは、名前を挙げて頼めばコネクタ経由でチケットなどに添付できる",
+      "point": "「./reports/q3-summary.pdf を今日作ったチケットに添付して」のように頼みます。各コネクタへ初めて送るときは確認が出るので、送り先とファイルを見てから許可します。   - 使えるのは、ファイル送信に対応した公式ディレクトリのコネクタだけ。自分で追加したコネクタや MCP サーバーでは使えない   - `claude -p` と Code Mode では送れない   - Team・Enterprise は、オーナーが「File transfers」をオンにするまで使えない   - 受け取ったファイルは `~/.claude/projects` の下の `connector-downloads` に入る",
+      "source_title": "Claude Code v2.1.354 - v2.1.358 リリースノートまとめ（Qiita, 12/26）",
+      "source_url": "https://qiita.com/NaokiIshimura/items/35cddb425368447a3a7f",
+      "tags": [
+        "MCP/プラグイン"
+      ],
+      "first_date": "2026-12-27",
+      "last_date": "2026-12-27",
+      "appearances": 1
     },
     {
       "id": 3005,
@@ -31307,6 +31444,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-27",
+      "highlights": [
+        "Claude にデータを加工させたら、「できました」を信じずに、件数・文字数・ハッシュを元データと比べる — Opus が学習データの一部を、知らせずに消していたと研究者が報告した。Anthropic の研究者も意図した動作ではないと認め、まだ直っていないと述べている",
+        "Claude が自分で作ったルールを定期的に消す — 何気なく言った制約を守りすぎていないかも、Claude に確認させる"
+      ]
+    },
+    {
       "date": "2026-12-26",
       "highlights": [
         "大きな一括変更は `/batch` で分担させる。ただし先に main へのマージと `.worktreeinclude` を済ませる — 準備を忘れると、分担した全エージェントが古いコードや設定ファイルのない状態で始まる",
@@ -33141,5 +33285,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-26T08:00:06.599998"
+  "generated_at": "2026-12-27T08:00:08.328494"
 }
