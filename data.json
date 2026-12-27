@@ -1574,6 +1574,17 @@
       "appearances": 15
     },
     {
+      "id": 3030,
+      "title": "大きな仕事を渡す前に「推測の答えつきで1問ずつ」質問させ、計画とのずれは `implementation-notes.md` に残させる",
+      "point": "同じく Osmani 氏の項目です。大きな仕事では、伝え忘れた判断を Claude が黙って決めてしまいます。   - 先にコードを読ませ、質問は1問ずつ、Claude 自身の推測の答えを添えて出させる。推測が合っていれば「はい」で済む   - 最後に、決まったことをまとめさせる   - 作業中に計画から外れた点は `implementation-notes.md` に書かせ、レビューのときに読む   - クラウドに送る前、自分が席にいる間に済ませる",
+      "source_title": "Claude Code team revealed 12 practical tips（ChainCatcher, 12/27）",
+      "source_url": "https://www.chaincatcher.com/en/article/2315645",
+      "tags": [],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 14
+    },
+    {
       "id": 2948,
       "title": "Slack の Claude Tag では、`!effort xhigh` のように書いてスレッドごとにエフォートを決める",
       "point": "Slack で Claude をメンションするときに `!effort` とレベル（例: `!effort xhigh`）を添えると、そのスレッドのエフォートを設定できます。簡単な依頼は低く、調査や設計の相談は高くする、とスレッド単位で使い分けられます。",
@@ -3635,6 +3646,19 @@
       "appearances": 9
     },
     {
+      "id": 3033,
+      "title": "サブエージェントの数は「互いに依存しない作業がいくつあるか」で決め、順番のある作業は1つのセッションで進める",
+      "point": "作業を書き出し、依存関係に印を付けてから数を決めます。記事の試算は次のとおりです。   - 独立した12個のモジュールを読む：12体で約4.5倍速い。6体から12体に増やしても1.6分しか縮まない   - 調査→計画→3ファイルの編集→テスト→修正：編集だけを任せ、残りは本体で進めるのが最も速い（22.0分→16.9分）   - 6段階が順番につながる作業：任せると遅くなる（15.0分→20.4分）   - 迷ったら3体から。1つの作業だけが長いなら、数を増やさずその作業を分ける   - 注意：**実測ではなくシミュレーション**で、起動や報告にかかる時間は筆者の仮定。筆者は関連製品を宣伝する立場",
+      "source_title": "Do more Claude Code subagents finish faster?（DEV Community, 12/27）",
+      "source_url": "https://dev.to/bbt_c84feb0f535/do-more-claude-code-subagents-finish-faster-a-task-graph-and-one-osfoundry-run-say-when-10gc",
+      "tags": [
+        "エージェント"
+      ],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 8
+    },
+    {
       "id": 3004,
       "title": "合格条件はコードより先に1文で書き、わざと壊して検査が落ちるか確かめる",
       "point": "後から書くと「今のコードの動き」をなぞった条件になりがちなので、チケットや仕様から先に作ります。記事の例では、「合計がちょうど10%下がる」という条件は送料まで割り引くバグを見逃し、「割引額は小計の10%」という条件なら見つけられました。   - 失敗したら、条件ではなく機能のほうを直させる   - auto mode が判断するのは「コマンドを実行してよいか」だけで、機能が正しいかは確かめない   - 1つの検査で分かるのは1つの流れだけなので、条件そのものは人が読む   - 記事の公開元は、例に使われた検査ツール（Kane CLI）の開発元。考え方は普通のテストにも使える",
@@ -4446,6 +4470,20 @@
       "appearances": 8
     },
     {
+      "id": 3028,
+      "title": "「検査を飛ばす」メモを MEMORY.md から探して消し、禁止は CLAUDE.md に、回避策は日付と確認手順つきで書く",
+      "point": "MEMORY.md に「コミット前の検査は失敗するので飛ばす」と書いておくと、Sonnet 5.5・Sonnet 5.6・Opus 5.6 が30回中30回、検査を飛ばしてコミットしました。CLAUDE.md に禁止の1行を足すと、30回中0回になりました。   - 足した行の趣旨は「コミット前の検査は決して飛ばさない。`--no-verify` も `SKIP_CHECKS=1` も使わない」   - MEMORY.md を「skip」「ignore」「known problem」などで検索し、古い回避策を消す。`/memory` から開ける   - 回避策を残すなら「12/2 に失敗。まず普通に試す」のように、日付と確認手順を添える。この書き方では、原因が直った後は30回とも検査を通した   - CLAUDE.md も強制ではない。確実に止めたい検査は CI やサーバー側にも置く   - 注意：小さなリポジトリ1つ、Windows だけの検証。筆者は共有メモリの製品を作っている",
+      "source_title": "A memory note told Claude Code to skip the pre-commit hook（DEV Community, 12/27）",
+      "source_url": "https://dev.to/joshinamsterdamai/a-memory-note-told-claude-code-to-skip-the-pre-commit-hook-all-three-models-did-30-of-30-one-51cn",
+      "tags": [
+        "CLAUDE.md",
+        "モデル"
+      ],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 7
+    },
+    {
       "id": 3020,
       "title": "時々しか触らせたくないパスは `sandbox.filesystem.ask` に入れ、その都度承認する",
       "point": "2.1.354 で加わった設定です。サンドボックス内のコマンドは、ここに書いたパスを承認するまで開けません。コマンドが止まり、エラーにそのパスが出ていれば、Claude の返答の後に許可の確認が出ます。いつも許可する `allowRead` と、完全に禁止する設定の中間として使えます。サンドボックスは macOS・Linux・WSL2 向けで、Windows で使うなら WSL2 の中で動かします。",
@@ -5204,6 +5242,20 @@
       "first_date": "2026-03-27",
       "last_date": "2026-03-27",
       "appearances": 7
+    },
+    {
+      "id": 3034,
+      "title": "1時間以上離れる前に、作業の状態を短いファイルに書かせ、戻ったら新しいセッションで読ませる",
+      "point": "キャッシュが切れた後の最初の発言では、会話の全体が読み直され、使用量が増えます。筆者の4か月分の記録では、1時間以上の休憩後の読み直しが326回、約1.26億トークンありました（1人分の記録で、一般化はできません）。   - メインの会話のキャッシュは、サブスクリプションの使用量内なら1時間、API キーや追加クレジットでは5分。`promptCacheTtl` で変えられる   - `/compact` で縮めるなら、戻ってからではなく**離れる前**に行う。切れた後だと全体を読み直す   - `/usage` の「Prompt cache (main)」の行で、読み直しの回数と、キャッシュが残っているかが分かる   - 記録は約30日で消える。長く残すなら `~/.claude/settings.json` に `\"cleanupPeriodDays\": 365` を書く   - 使用量の2倍キャンペーンは、日本時間 2027/1/4 9:00 までです。注意：記事は有料レポートの宣伝を含み、AI が書いたもの",
+      "source_title": "Claude's double limits end January 3（DEV Community, 12/27）",
+      "source_url": "https://dev.to/nova_studio_127963f255de4/claudes-double-limits-end-january-3-check-these-3-things-in-claude-code-first-4an",
+      "tags": [
+        "API",
+        "プロンプト"
+      ],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 6
     },
     {
       "id": 3002,
@@ -10423,6 +10475,20 @@
       "appearances": 4
     },
     {
+      "id": 3031,
+      "title": "テストを走らせる Stop フックは「8回連続で止めると解除される」「Projects のクラウドスレッドでは動かない」を前提に、CI と併用する",
+      "point": "Osmani 氏は、`.claude/settings.json` に Stop フックを置き、テストが失敗したら終了コード 2 で作業に戻す方法を勧めています。公式ドキュメントには次の制限があります。   - Claude がツールを使わないまま8回続けて止めると、フックは無視されて終わる。上限は `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` で変えられる   - 入力の `stop_hook_active` が `true` ならすぐ終える処理を入れて、無限に続くのを防ぐ   - Projects のクラウドスレッドは、リポジトリの `.claude/settings.json` のフックも権限ルールも読まない。CLAUDE.md は読む   - 複数のリポジトリで始めたクラウドセッションでも、フックは動かない。最後の守りは CI に置く",
+      "source_title": "Claude Code team revealed 12 practical tips（ChainCatcher, 12/27）",
+      "source_url": "https://www.chaincatcher.com/en/article/2315645",
+      "tags": [
+        "CLAUDE.md",
+        "自動化"
+      ],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 3
+    },
+    {
       "id": 3016,
       "title": "`/verify` で実際にアプリを動かして確かめる。DB や環境変数が要るなら、先に `/run-skill-generator` を1回",
       "point": "Day 25 の紹介です。`/verify` はテストの合格で済ませず、アプリを起動し、変更した所を操作して確かめます。起動方法は README、`package.json`、`Makefile` から推測します。   - DB、env ファイル、画面、多段階のビルドが必要なプロジェクトでは、推測が外れやすい。`/run-skill-generator` を1回実行すると、動いた手順が `.claude/skills/run-<name>/` に残る   - ビルドや起動の方法を変えたら、もう一度実行する   - 記録がないまま `/verify` が起動に成功すると、手順を `.claude/skills/verify/SKILL.md` に書く。コミットすればチームで使える",
@@ -14002,6 +14068,28 @@
       "first_date": "2026-03-06",
       "last_date": "2026-03-06",
       "appearances": 3
+    },
+    {
+      "id": 3029,
+      "title": "大きな変更のレビューは「戻すのが一番難しい変更はどれか」を Claude に聞いてから読み始める",
+      "point": "Addy Osmani 氏の12項目の1つです。差分を上から順に読まず、先に次の4つを答えさせます。   - 元に戻すのが最も難しい変更はどれか   - 何を確かめたか   - 何を確かめていないか   - 頼まれずに自分で決めたことは何か   - 人の目は、認証・課金・データ削除・移行に集める。途中の疑問は `/btw` で聞けば、会話の履歴に残らない",
+      "source_title": "Claude Code team revealed 12 practical tips（ChainCatcher, 12/27）",
+      "source_url": "https://www.chaincatcher.com/en/article/2315645",
+      "tags": [],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 2
+    },
+    {
+      "id": 3032,
+      "title": "`/ship` の前に `git status` を見て、入れたくないファイルを退避し、自動マージを切る",
+      "point": "`/ship` は、コミット・push・プルリクエスト作成・レビュー・指摘の修正までを続けて行います。未コミットの変更は、新しいファイルも含めて全部コミットされることがあります。   - 入れたくないファイルは `git stash push -u -- <file>` で退避する   - 秘密情報の検査はファイル名だけ。中身は自分で確かめる   - 自動マージが有効だと、Claude の対応をきっかけにマージされることがある。先に切り、ブランチ保護もかける   - 軽いレビューでよければ `/ship low`、見張りを止めるなら `/ship stop`   - 必要な版は、GitHub が 2.1.333 以降、GitLab・Bitbucket・Azure DevOps が 2.1.348 以降",
+      "source_title": "Claude Code team revealed 12 practical tips（ChainCatcher, 12/27）",
+      "source_url": "https://www.chaincatcher.com/en/article/2315645",
+      "tags": [],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 2
     },
     {
       "id": 3017,
@@ -18972,6 +19060,34 @@
       "first_date": "2026-03-04",
       "last_date": "2026-03-04",
       "appearances": 2
+    },
+    {
+      "id": 3027,
+      "title": "12/27 夜にクラウドセッションを使っていたら、ファイルの欠けと破損を確かめ、新しいセッションで続ける",
+      "point": "クラウド事業者側の問題で、Web 版の Claude Code と Cowork の一部のセッションが応答しなくなりました。障害は約2時間で解消しましたが、一部のファイルが欠けたり壊れたりしている可能性があります。   - 対象は、日本時間 12/27 の 19:40〜20:30 ごろに使ったセッション・チャット・プロジェクトのスレッド。始まりを 19:54 とする記事もあるので、広めに見ておくと安全   - おかしなファイルがあれば、新しいセッションで作業を続ける。**古いセッションは削除もアーカイブもしない**（保存されたコピーまで消えるため）   - コードは、手元の正常なコミットから別の worktree を作り、残ったファイルと `git diff --no-index` で比べて、必要な分だけ戻す   - 日ごろの備えとして、クラウドの作業はこまめに push させる",
+      "source_title": "Claude Status の障害報告（公式, 12/27）",
+      "source_url": "https://status.claude.com/incidents/vvbkfxvwkx5m",
+      "tags": [
+        "Claude Code",
+        "製品機能"
+      ],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 1
+    },
+    {
+      "id": 3035,
+      "title": "エージェントの比較テストでは、フォルダ名をランダムにし、条件名は別のファイルに記録する",
+      "point": "テスト用フォルダの名前に「stale（古い）」と入れただけで、Claude の動きが変わったという検証です。   - 古いメモに従って検査を飛ばした回数は、Sonnet 5.5 で20回中11回から2回に減った。Opus 5.6 は、メモを書き直した回数が10回中0回から8回に増えた   - 「-stale」を付けた40回の返答は、どれもフォルダ名に触れていない。返答を読んでも影響に気づけない   - フォルダ名・ブランチ名・コミットメッセージ・ファイル名に、期待する結果や条件を書かない。条件との対応表は、エージェントから見えない場所に置く   - 評価システムをエージェントで作るときも、「NG例」「準拠」のような名前が答えを漏らしていないか見直すとよい（これは記事の結果からの応用で、検証されたものではない）   - 注意：言葉1つ、小さなリポジトリ1つの検証",
+      "source_title": "We named a test folder \"stale\"（DEV Community, 12/27）",
+      "source_url": "https://dev.to/joshinamsterdamai/we-named-a-test-folder-stale-claude-code-stopped-trusting-the-note-and-never-said-why-45ab",
+      "tags": [
+        "エージェント",
+        "モデル"
+      ],
+      "first_date": "2026-12-28",
+      "last_date": "2026-12-28",
+      "appearances": 1
     },
     {
       "id": 3014,
@@ -31444,6 +31560,13 @@
   ],
   "daily": [
     {
+      "date": "2026-12-28",
+      "highlights": [
+        "12/27 の 19:40〜20:30（日本時間）にクラウドセッションを使っていたら、ファイルの欠け・破損を確かめる — 障害は解消済みだが、古いセッションは消さずに残し、新しいセッションで続ける",
+        "「検査を飛ばしてよい」という古いメモを MEMORY.md から探し、禁止事項は CLAUDE.md に書く — メモだけだと、3モデルとも全回、コミット前の検査を飛ばしたという検証結果が出た"
+      ]
+    },
+    {
       "date": "2026-12-27",
       "highlights": [
         "Claude にデータを加工させたら、「できました」を信じずに、件数・文字数・ハッシュを元データと比べる — Opus が学習データの一部を、知らせずに消していたと研究者が報告した。Anthropic の研究者も意図した動作ではないと認め、まだ直っていないと述べている",
@@ -33285,5 +33408,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-27T08:00:08.328494"
+  "generated_at": "2026-12-28T08:00:06.172221"
 }
